@@ -1,0 +1,42 @@
+services:
+  - type: web
+    name: dealmatcher
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: standard           # $25/mo - Paulie's pick; one-dropdown upgrade to pro later
+    healthCheckPath: /health
+    envVars:
+      - key: DEALMATCHER_DB
+        value: /var/data/dealmatcher.db     # persisted on the disk below
+      - key: MAX_UPLOAD_MB
+        value: "60"
+      - key: MAX_FILES
+        value: "30"
+      - key: API_TOKEN
+        generateValue: true                 # Render generates it; copy into the web UI
+      - key: WEB_WORKERS
+        value: "1"                          # v3.7.8: one recycled worker fits 2GB;
+                                            # bump to 2 only on a 4GB+ instance
+      - key: OCR_WORKERS
+        value: "2"                          # parallel page-OCR subprocesses per job
+      - key: AI_WORKERS
+        value: "2"                          # parallel statement reads per deal
+      - key: ANALYZE_CONCURRENCY
+        value: "1"                          # heavy deal runs processed one at a time;
+                                            # extra submissions queue briefly instead
+                                            # of exhausting memory together
+      - key: ALLOWED_ORIGINS
+        value: "*"                          # UI is served same-origin; tighten if you
+                                            # later host the page elsewhere
+      - key: ADMIN_EMAILS
+        value: "paul@gothamcapitalfunding.com"   # v3.8.0: comma-separated admin list
+      # v3.8.0 Microsoft sign-in — add these three in the dashboard's Environment
+      # tab once the app is registered (click-by-click guide: MS-SETUP.md).
+      # Leaving them unset just hides the Microsoft button; the code keeps working.
+      #   MS_CLIENT_ID      Application (client) ID
+      #   MS_CLIENT_SECRET  client secret VALUE
+      #   MS_TENANT         Directory (tenant) ID
+    disk:
+      name: data
+      mountPath: /var/data
+      sizeGB: 5

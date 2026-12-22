@@ -1,0 +1,4851 @@
+[
+ {
+  "lender": "1Fundr",
+  "source_files": [
+   "1Fundr Guidelines.txt"
+  ],
+  "paper_grade": null,
+  "products": [
+   {
+    "product_type": "MCA",
+    "min_fico": 500,
+    "min_tib_months": 12,
+    "min_monthly_revenue": 15000,
+    "min_annual_revenue": null,
+    "min_funding": null,
+    "max_funding": 200000,
+    "term_min": 2,
+    "term_max": 12,
+    "term_unit": "months",
+    "rate_or_buy_rate": "Buy Rate 1.28-1.40 across 4 tiers",
+    "positions_raw": "1st (Tier 1) / 4th (Tiers 2-4)",
+    "max_negative_days_per_month": 4,
+    "min_deposits_per_month": 8,
+    "avg_daily_balance_req": "$1,000-$2,500 by tier",
+    "product_notes": "4-tier matrix by FICO; max funding is TIER-DEPENDENT (Tier1 $200k 1st / Tier4 $50k 1st). See tiers[]. Four tiers by FICO 660/600/550/500, TIB 3yr/2yr/1yr/1yr, rev $50k/$30k/$15k/$15k. Construction 1st pos $125k/mo, 2nd pos $150k/mo, 600 FICO, 2yr TIB.",
+    "max_nsf_per_month": 8,
+    "tiers": [
+     {
+      "tier": 1,
+      "min_fico": 660,
+      "min_tib_months": 36,
+      "min_monthly_revenue": 50000,
+      "min_deposits": 12,
+      "max_neg_days": 1,
+      "max_nsf": 2,
+      "max_funding_1st": 200000,
+      "max_funding_2nd_4th": 75000,
+      "term": "3-12mo",
+      "buy_rate": "1.28-1.30"
+     },
+     {
+      "tier": 2,
+      "min_fico": 600,
+      "min_tib_months": 24,
+      "min_monthly_revenue": 30000,
+      "min_deposits": 10,
+      "max_neg_days": 2,
+      "max_nsf": 4,
+      "max_funding_1st": 100000,
+      "max_funding_2nd_4th": 75000,
+      "term": "3-9mo",
+      "buy_rate": "1.30-1.35"
+     },
+     {
+      "tier": 3,
+      "min_fico": 550,
+      "min_tib_months": 12,
+      "min_monthly_revenue": 15000,
+      "min_deposits": 8,
+      "max_neg_days": 3,
+      "max_nsf": 6,
+      "max_funding_1st": 100000,
+      "max_funding_2nd_4th": 50000,
+      "term": "3-7mo",
+      "buy_rate": "1.35-1.40"
+     },
+     {
+      "tier": 4,
+      "min_fico": 500,
+      "min_tib_months": 12,
+      "min_monthly_revenue": 15000,
+      "min_deposits": 8,
+      "max_neg_days": 4,
+      "max_nsf": 8,
+      "max_funding_1st": 50000,
+      "max_funding_2nd_4th": 25000,
+      "term": "2-4mo",
+      "buy_rate": "1.35-1.40"
+     }
+    ]
+   }
+  ],
+  "prohibited_industries": [
+   "Trucking",
+   "ATM Operators",
+   "Oil and Gas",
+   "Mining",
+   "Adult Entertainment",
+   "Debt Consolidation",
+   "Gambling",
+   "Non-Profits",
+   "Ticket Brokers",
+   "Pawn Shops",
+   "Check Cashing",
+   "Bail Bonds",
+   "Insurance",
+   "Investment Firms",
+   "Dating/Escorts",
+   "Fortune Telling",
+   "Mortgage/Financial Services",
+   "Time Share",
+   "Foreign Nationals/Companies",
+   "Talent Agencies",
+   "Night Clubs",
+   "Boat Sales",
+   "Mobile Home Dealers",
+   "Car Rentals",
+   "Travel Agencies",
+   "Solar",
+   "Real Estate",
+   "Stand Alone Gas Station"
+  ],
+  "restricted_industries": [
+   "Construction"
+  ],
+  "industry_conditions": "Construction: 1st pos $125k/mo, 2nd pos $150k/mo, 2yr+ TIB, 600 credit, max term 6mo.",
+  "prohibited_states": [],
+  "state_conditions": null,
+  "competitor_payoff_raw": "Min Position 1st (Tier1)/4th (Tiers2-4). Max 1st pos funding by tier.",
+  "bankruptcy_rule": null,
+  "liens_judgments_rule": "Judgements on any MCA prohibited. Tax liens >$25,000 without payment plan prohibited.",
+  "required_docs_stips": null,
+  "submission_emails": [
+   "hello@1fundr.com"
+  ],
+  "special_notes": "Max holdback 25%, max upsell 12%. NYC based.",
+  "ambiguities": [
+   "Tier 1 max 2nd-4th funding shows '$75,0000' (likely $75,000).",
+   "Min position meaning unclear."
+  ],
+  "key_quotes": [
+   "Minimum FICO 660/600/550/500",
+   "Min TIB 3/2/1/1 yrs",
+   "Construction 1st pos $125K, 2nd $150K"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ },
+ {
+  "lender": "Alt Funding",
+  "source_files": [
+   "Alt Funding Guidelines.txt"
+  ],
+  "paper_grade": null,
+  "products": [
+   {
+    "product_type": "MCA",
+    "min_fico": 550,
+    "min_tib_months": 12,
+    "min_monthly_revenue": 30000,
+    "min_annual_revenue": null,
+    "min_funding": null,
+    "max_funding": 1000000,
+    "term_min": 3,
+    "term_max": 12,
+    "term_unit": "months",
+    "rate_or_buy_rate": null,
+    "positions_raw": "1st - 4th Position",
+    "max_negative_days_per_month": 4,
+    "min_deposits_per_month": null,
+    "avg_daily_balance_req": "$1K+",
+    "product_notes": "Standard program. Soft pull, same day funding, up to 14 pts. Syndication allowed.",
+    "max_nsf_per_month": null
+   },
+   {
+    "product_type": "Reverse Consolidation",
+    "min_fico": 550,
+    "min_tib_months": 24,
+    "min_monthly_revenue": null,
+    "min_annual_revenue": null,
+    "min_funding": null,
+    "max_funding": null,
+    "term_min": null,
+    "term_max": 200,
+    "term_unit": "days",
+    "rate_or_buy_rate": "Buy 1.32 / Sell 1.46",
+    "positions_raw": null,
+    "max_negative_days_per_month": 4,
+    "min_deposits_per_month": null,
+    "avg_daily_balance_req": null,
+    "product_notes": "Reverse Consolidation. Tracking/Logistics restricted for this program.",
+    "max_nsf_per_month": null
+   },
+   {
+    "product_type": "MCA",
+    "min_fico": 550,
+    "min_tib_months": 12,
+    "min_monthly_revenue": null,
+    "min_annual_revenue": null,
+    "min_funding": null,
+    "max_funding": null,
+    "term_min": null,
+    "term_max": 100,
+    "term_unit": "days",
+    "rate_or_buy_rate": "Buy 1.21 / Sell 1.30",
+    "positions_raw": null,
+    "max_negative_days_per_month": 4,
+    "min_deposits_per_month": null,
+    "avg_daily_balance_req": null,
+    "product_notes": "Premium Pricing Program.",
+    "max_nsf_per_month": null
+   }
+  ],
+  "prohibited_industries": [],
+  "restricted_industries": [
+   "Construction",
+   "Trucking",
+   "Financial Services",
+   "Real Estate",
+   "Auto Sales",
+   "Attorneys",
+   "Check Cashing",
+   "Bail Bonds"
+  ],
+  "industry_conditions": "Construction: $75k rev/2yr. Trucking: $75k rev/2yr, no 1st position. No 1st pos on trucking/logistics. Cannabis is a PREFERRED industry (not restricted). CA/NY/TX are 'restricted states' = not funded. Financial Services restriction applies to stock/crypto brokers (financial CONSULTANTS accepted). Real Estate restriction applies to fix-and-flip / buying-selling (management and construction accepted).",
+  "prohibited_states": [
+   "CA",
+   "NY",
+   "TX"
+  ],
+  "state_conditions": "Restricted: CA, NY, TX.",
+  "competitor_payoff_raw": "1st-4th position. No 1st on trucking/logistics. Renewals/add-ons at 50% paid down.",
+  "bankruptcy_rule": null,
+  "liens_judgments_rule": null,
+  "required_docs_stips": "Last 3 months bank statements, signed app. Stips: VC, DL, Proof of Ownership, bank verification.",
+  "submission_emails": [
+   "uw@altfunding.com",
+   "contracts@altfunding.com"
+  ],
+  "special_notes": "Rev 11/12/25. Soft credit pull. Same day funding.",
+  "ambiguities": [
+   "Preferred vs restricted labels mixed in layout (Cannabis, Auto Sales, Attorneys unclear)."
+  ],
+  "key_quotes": [
+   "Min 1 Year TIB, FICO 550, $30k avg rev, $1K+ ADB",
+   "Funding up to $1Million, 3-12 months",
+   "Restricted: CA, NY, TX"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ },
+ {
+  "lender": "Altbanq",
+  "source_files": [
+   "Altbanq Guidelines.txt"
+  ],
+  "paper_grade": null,
+  "products": [
+   {
+    "product_type": "Term Loan",
+    "min_fico": 650,
+    "min_tib_months": 12,
+    "min_monthly_revenue": 100000,
+    "min_annual_revenue": null,
+    "min_funding": 100000,
+    "max_funding": 10000000,
+    "term_min": null,
+    "term_max": 24,
+    "term_unit": "months",
+    "rate_or_buy_rate": "Interest from 9% simple",
+    "positions_raw": null,
+    "max_negative_days_per_month": null,
+    "min_deposits_per_month": 10,
+    "avg_daily_balance_req": "Healthy ledger, no NSF activity",
+    "product_notes": "Term loans $100k-$10M, up to 24 months. No hard credit pulls. Same-day funding.",
+    "max_nsf_per_month": null
+   }
+  ],
+  "prohibited_industries": [
+   "Real Estate/Property Management",
+   "Gas Stations",
+   "Bail Bonds",
+   "Auto Sales",
+   "Law Firms",
+   "Non-Profit",
+   "Financial Services",
+   "Business Consulting",
+   "Telemarketing",
+   "Gambling",
+   "Wireless/Cell Phone Stores",
+   "Cannabis",
+   "Financial Aid",
+   "Freight Forwarding",
+   "Credit Protection",
+   "Insurance",
+   "Money Wires/Check Cashing",
+   "Drop Shippers",
+   "Prepaid Phone Cards",
+   "Transportation",
+   "Residential Construction"
+  ],
+  "restricted_industries": [],
+  "industry_conditions": "Preferred: Medical, Manufacturing, Distribution, Auto Repair, Retail, Government Contracts.",
+  "prohibited_states": [],
+  "state_conditions": "Nationwide funding, all 50 states.",
+  "competitor_payoff_raw": null,
+  "bankruptcy_rule": null,
+  "liens_judgments_rule": null,
+  "required_docs_stips": "4 months bank statements, MTD, signed app. No hard credit pulls.",
+  "submission_emails": [
+   "partners@altbanq.com"
+  ],
+  "special_notes": "Formerly SOS Capital. NYC based.",
+  "ambiguities": [
+   "Term loan not classic MCA; positions n/a."
+  ],
+  "key_quotes": [
+   "$100,000-$10,000,000, up to 24 months",
+   "650+ credit",
+   "100k monthly revenue, 10 deposits/month",
+   "9% simple interest"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ },
+ {
+  "lender": "Amsterdam",
+  "source_files": [
+   "Amsterdam Guidelines.txt"
+  ],
+  "paper_grade": null,
+  "products": [
+   {
+    "product_type": "MCA",
+    "min_fico": 500,
+    "min_tib_months": 12,
+    "min_monthly_revenue": 30000,
+    "min_annual_revenue": null,
+    "min_funding": null,
+    "max_funding": null,
+    "term_min": null,
+    "term_max": 10,
+    "term_unit": "months",
+    "rate_or_buy_rate": null,
+    "positions_raw": "Any position, prefer 2nd-3rd",
+    "max_negative_days_per_month": 5,
+    "min_deposits_per_month": 5,
+    "avg_daily_balance_req": "$1.5k avg (or $30k avg true revenue)",
+    "product_notes": "Standard: holdback up to 25%, terms up to 10mo. High Risk: holdback up to 50%, terms up to 7mo. No active reverse. Every deal needs collectibility (merchant processing/commercial AR). TIB 1yr (6mo case-by-case).",
+    "max_nsf_per_month": null
+   }
+  ],
+  "prohibited_industries": [
+   "Non-profit",
+   "Real estate",
+   "Auto sales (incl boat/RV)",
+   "Investment firms",
+   "Religious institutions",
+   "Vape/Smoke Shop (Illinois)",
+   "General Contractors",
+   "Solar",
+   "Cannabis (not CBD)",
+   "Bodegas/Grocery store"
+  ],
+  "restricted_industries": [
+   "Specialized Construction",
+   "Day Care",
+   "Home Healthcare",
+   "Landscaping",
+   "Trucking",
+   "Nail Salon"
+  ],
+  "industry_conditions": "Specialized Construction $50k rev/3yr/$10k ADB/commercial AR; Day Care $50k/4yr/commercial location; Home Healthcare $50k/$5k ADB; Landscaping $50k/commercial AR; Trucking $100k/5yr/no factoring; Nail Salon 3yr. Preferred: Restaurants, Doctors, Dentists, Chiropractors, Auto Repair, Retail, Security.",
+  "prohibited_states": [
+   "CA",
+   "UT",
+   "TX"
+  ],
+  "state_conditions": "Not licensed in CA, UT. Staying away from TX. Wholesale in NY declined (fraud).",
+  "competitor_payoff_raw": "Would consider any position but prefer 2nd-3rd. Will not consider merchant in an active reverse.",
+  "bankruptcy_rule": null,
+  "liens_judgments_rule": null,
+  "required_docs_stips": "Every deal must have collectibility (merchant processing, commercial AR, etc.).",
+  "submission_emails": [],
+  "special_notes": "Amsterdam Underwriting Guidelines. Prior extraction mistakenly used Bitty's data; rebuilt from source.",
+  "ambiguities": [],
+  "key_quotes": [
+   "Minimum Fico score of 500",
+   "$30k average true revenue and/or $1.5k average daily balance",
+   "Minimum of one year in business (consider over six months)",
+   "would consider any position but prefer 2nd-3rd",
+   "over 5 negative days excessive, under 5 deposits monthly low",
+   "Not licensed in California/Utah; staying away from Texas"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ },
+ {
+  "lender": "Bitty",
+  "source_files": [
+   "Bitty Guidelines.txt"
+  ],
+  "paper_grade": "Gold/Silver/Bronze/Copper",
+  "products": [
+   {
+    "product_type": "MCA",
+    "min_fico": 450,
+    "min_tib_months": 6,
+    "min_monthly_revenue": 5000,
+    "min_annual_revenue": null,
+    "min_funding": 2000,
+    "max_funding": 250000,
+    "term_min": 80,
+    "term_max": 130,
+    "term_unit": "payments",
+    "rate_or_buy_rate": "1.55 (Gold/Silver), 1.59 (Bronze/Copper)",
+    "positions_raw": null,
+    "max_negative_days_per_month": 6,
+    "min_deposits_per_month": null,
+    "avg_daily_balance_req": null,
+    "product_notes": "Negative-day auto-declines are multi-month: 7+ in recent month, 14+ over 2 months, 21+ over 3 months. New $2k-$50k; Renewal up to $250k. Grades by FICO 650/600/551/450. Copper needs $10k/mo. Core Bitty allows Cannabis; Big Bitty allows Auto Dealer.",
+    "max_nsf_per_month": null
+   }
+  ],
+  "prohibited_industries": [
+   "Bail Bonds",
+   "Debt Collections",
+   "Health Supplements",
+   "Not-for-profit",
+   "Religious/Civic Organizations",
+   "Crypto",
+   "Gambling",
+   "Money Service Businesses",
+   "Psychic Services",
+   "Sexual content"
+  ],
+  "restricted_industries": [
+   "Cannabis (Core Bitty Only)",
+   "Auto Dealer New/Used (Big Bitty Only)"
+  ],
+  "industry_conditions": "Preferred/Standard/Prohibited tiers. Cannabis via Core Bitty; Auto Dealer via Big Bitty.",
+  "prohibited_states": [],
+  "state_conditions": null,
+  "competitor_payoff_raw": null,
+  "bankruptcy_rule": null,
+  "liens_judgments_rule": "No unresolved cash advance UCCs, funding Judgments.",
+  "required_docs_stips": "Business checking + location/website required.",
+  "submission_emails": [],
+  "special_notes": "BITTY UNDERWRITING GUIDE March 2025. Core Bitty vs Big Bitty variants.",
+  "ambiguities": [
+   "Term in payments not months.",
+   "Standard industry tier conditions unclear.",
+   "Structurally identical to Amsterdam file."
+  ],
+  "key_quotes": [
+   "New $2,000-$50,000, Renewal up to $250,000",
+   "Gold 650+, Copper 450+",
+   "PROHIBITED: Bail Bonds, Crypto, Gambling, MSB, Psychic, Sexual content"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ },
+ {
+  "lender": "Biz2Credit",
+  "source_files": [
+   "Biz2Credit Guidelines.txt"
+  ],
+  "paper_grade": "A&B Paper",
+  "products": [
+   {
+    "product_type": "General",
+    "min_fico": 640,
+    "min_tib_months": 24,
+    "min_monthly_revenue": 40000,
+    "min_annual_revenue": null,
+    "min_funding": null,
+    "max_funding": null,
+    "term_min": 10,
+    "term_max": 18,
+    "term_unit": "months",
+    "rate_or_buy_rate": "A Paper 1.22-1.32 (12-18mo); B Paper 1.28-1.32 (10-15mo)",
+    "positions_raw": null,
+    "max_negative_days_per_month": null,
+    "min_deposits_per_month": null,
+    "avg_daily_balance_req": null,
+    "product_notes": "Min FICO 640, 2yr TIB, 3mo statements $40k+, max 4 NSFs in last 3 months. Financials upfront for $250k+.",
+    "max_nsf_per_month": null
+   }
+  ],
+  "prohibited_industries": [
+   "Adult entertainment",
+   "Attorneys",
+   "Cannabis",
+   "Car services",
+   "Construction",
+   "Mortgage Brokers",
+   "Real estate investors",
+   "Sole props",
+   "Solar",
+   "Used car dealership"
+  ],
+  "restricted_industries": [
+   "Trucking",
+   "Lawyers",
+   "Crypto",
+   "General construction"
+  ],
+  "industry_conditions": "Trucking needs FedEx/Amazon/UPS contracts. Lawyers - family court reviewable. General construction - specialty (HVAC/Electricians/Plumbing) reviewable.",
+  "prohibited_states": [],
+  "state_conditions": null,
+  "competitor_payoff_raw": "Provide other lenders' names/balances and competing offers if available.",
+  "bankruptcy_rule": null,
+  "liens_judgments_rule": "Signed 8821 required over $150K.",
+  "required_docs_stips": "Signed app, 3mo statements ($40k+), max 4 NSFs. Site visit over $50k. Over $150K: tax return, 8821, lease. Over $300K: tax return/MTD. Over $500K: AR.",
+  "submission_emails": [],
+  "special_notes": "Feb 2026. Since 2007. $9 billion funded.",
+  "ambiguities": [
+   "'Sole props' is a structure not industry.",
+   "Attorneys auto-decline vs family court reviewable.",
+   "No submission email in text."
+  ],
+  "key_quotes": [
+   "3mo statements $40k+, max 4 NSFs, 2yr TIB, FICO 640",
+   "A Paper 1.22-1.32, B Paper 1.28-1.32",
+   "Trucking needs FedEx/Amazon/UPS"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ },
+ {
+  "lender": "BizCap Funding",
+  "source_files": [
+   "BizCap Funding Guidelines.txt"
+  ],
+  "paper_grade": null,
+  "products": [
+   {
+    "product_type": "MCA",
+    "min_fico": null,
+    "min_tib_months": 12,
+    "min_monthly_revenue": 50000,
+    "min_annual_revenue": null,
+    "min_funding": null,
+    "max_funding": null,
+    "term_min": null,
+    "term_max": null,
+    "term_unit": null,
+    "rate_or_buy_rate": null,
+    "positions_raw": "1st position / 2nd position+",
+    "max_negative_days_per_month": null,
+    "min_deposits_per_month": null,
+    "avg_daily_balance_req": null,
+    "product_notes": "1st position needs $100K+/mo revenue; 2nd position+ needs $50K+/mo. 1 year in business.",
+    "max_nsf_per_month": null
+   }
+  ],
+  "prohibited_industries": [],
+  "restricted_industries": [
+   "Other financing companies"
+  ],
+  "industry_conditions": "Only restricted SIC is other financing companies.",
+  "prohibited_states": [],
+  "state_conditions": null,
+  "competitor_payoff_raw": "1st position $100K+/mo; 2nd position+ $50K+/mo.",
+  "bankruptcy_rule": null,
+  "liens_judgments_rule": null,
+  "required_docs_stips": null,
+  "submission_emails": [],
+  "special_notes": "Very short guideline (4 lines).",
+  "ambiguities": [
+   "No FICO stated.",
+   "No funding amounts/terms/rates.",
+   "min_monthly_revenue set to $50k (2nd+ floor); $100k for 1st."
+  ],
+  "key_quotes": [
+   "1st position - $100K+ a month",
+   "2nd position+ - $50K+ a month",
+   "1 year in business",
+   "only restricted SIC is other financing companies"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ },
+ {
+  "lender": "Bizfund",
+  "source_files": [
+   "Bizfund Guidelines.txt"
+  ],
+  "paper_grade": "Platinum/A+/Core",
+  "products": [
+   {
+    "product_type": "MCA",
+    "min_fico": 600,
+    "min_tib_months": 24,
+    "min_monthly_revenue": 100000,
+    "min_annual_revenue": null,
+    "min_funding": null,
+    "max_funding": 1000000,
+    "term_min": null,
+    "term_max": 24,
+    "term_unit": "months",
+    "rate_or_buy_rate": "Platinum buy 1.38-1.22; A+ 1.31-1.22; Core 1.24-1.18",
+    "positions_raw": "1st position",
+    "max_negative_days_per_month": 3,
+    "min_deposits_per_month": 5,
+    "avg_daily_balance_req": null,
+    "product_notes": "1st position: FICO 600, 2yr TIB, max NSF 0. Max funded $1MM.",
+    "max_nsf_per_month": 0
+   },
+   {
+    "product_type": "MCA",
+    "min_fico": 500,
+    "min_tib_months": 12,
+    "min_monthly_revenue": 100000,
+    "min_annual_revenue": null,
+    "min_funding": null,
+    "max_funding": 750000,
+    "term_min": null,
+    "term_max": 12,
+    "term_unit": "months",
+    "rate_or_buy_rate": null,
+    "positions_raw": "2nd position",
+    "max_negative_days_per_month": 3,
+    "min_deposits_per_month": 5,
+    "avg_daily_balance_req": null,
+    "product_notes": "2nd position: max NSF 3, max funded $750K.",
+    "max_nsf_per_month": 3
+   },
+   {
+    "product_type": "MCA",
+    "min_fico": 500,
+    "min_tib_months": 12,
+    "min_monthly_revenue": 45000,
+    "min_annual_revenue": null,
+    "min_funding": null,
+    "max_funding": 500000,
+    "term_min": null,
+    "term_max": 10,
+    "term_unit": "months",
+    "rate_or_buy_rate": null,
+    "positions_raw": "3rd position",
+    "max_negative_days_per_month": 5,
+    "min_deposits_per_month": 5,
+    "avg_daily_balance_req": null,
+    "product_notes": "3rd position: max NSF 5, max funded $500K. Core covers 1st-5th.",
+    "max_nsf_per_month": 5
+   },
+   {
+    "product_type": "MCA",
+    "min_fico": 500,
+    "min_tib_months": 12,
+    "min_monthly_revenue": 45000,
+    "min_annual_revenue": null,
+    "min_funding": null,
+    "max_funding": 400000,
+    "term_min": null,
+    "term_max": 8,
+    "term_unit": "months",
+    "rate_or_buy_rate": null,
+    "positions_raw": "4th position",
+    "max_negative_days_per_month": 5,
+    "min_deposits_per_month": 5,
+    "avg_daily_balance_req": null,
+    "product_notes": "4th position: max funded $400K.",
+    "max_nsf_per_month": 5
+   },
+   {
+    "product_type": "MCA",
+    "min_fico": 500,
+    "min_tib_months": 12,
+    "min_monthly_revenue": 45000,
+    "min_annual_revenue": null,
+    "min_funding": null,
+    "max_funding": 300000,
+    "term_min": null,
+    "term_max": 6,
+    "term_unit": "months",
+    "rate_or_buy_rate": null,
+    "positions_raw": "5th position",
+    "max_negative_days_per_month": 5,
+    "min_deposits_per_month": 5,
+    "avg_daily_balance_req": null,
+    "product_notes": "5th position: max funded $300K.",
+    "max_nsf_per_month": 5
+   }
+  ],
+  "prohibited_industries": [
+   "Adult Entertainment",
+   "Assisted/Senior Living",
+   "Bail Bonds",
+   "Cell Phones",
+   "Check-Cashing",
+   "Collection Agencies",
+   "Credit Repair",
+   "Debt Consolidation",
+   "Drug Paraphernalia",
+   "Equestrian/Racing",
+   "Law Firms",
+   "Financial Institutions",
+   "Non-Profits",
+   "Recycling",
+   "Real Estate",
+   "Religious Organizations",
+   "Roofing",
+   "Trucking"
+  ],
+  "restricted_industries": [
+   "Agricultural",
+   "Auto Sales",
+   "Cannabis",
+   "Construction",
+   "Fast Food Franchises",
+   "Foreign Ownership",
+   "Interior Design",
+   "Pool Contractors",
+   "Property Management",
+   "Publicly Traded Co.",
+   "Solar",
+   "Staffing",
+   "Wholesalers (CA only)",
+   "Import/Export (CA only)",
+   "Clothing Stores (CA only)"
+  ],
+  "industry_conditions": "Non-preferred considered for Platinum only or large syndication. Construction requires 700 CS, 7yr TIB. Restaurants min 5yr TIB.",
+  "prohibited_states": [
+   "PR",
+   "ND"
+  ],
+  "state_conditions": "Restricted: PR, ND. Licensed in Canada.",
+  "competitor_payoff_raw": "Max up to 3 positions. No recent funding >=$50K within 30 days. Zero NSF/neg/OD within 30 days. 2+ positions must provide balances.",
+  "bankruptcy_rule": "Discharged BK 2 months; Dismissed BK 6 months.",
+  "liens_judgments_rule": "No prior judgements from an MCA.",
+  "required_docs_stips": "Signed app 51%+, 3 statements (CA 4). DL, VC, bank verification.",
+  "submission_emails": [
+   "accounting@bizfund.com",
+   "Leor@bizfund.com"
+  ],
+  "special_notes": "Platinum/A+ 1st-2nd only, max upsell 8%. Core max upsell 12%.",
+  "ambiguities": [
+   "Buy-rate tiers map to terms not positions.",
+   "Min funding not stated."
+  ],
+  "key_quotes": [
+   "MAX FUNDED $1MM/$750K/$500K/$400K/$300K",
+   "MIN FICO 600/500",
+   "Max up to 3 positions"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ },
+ {
+  "lender": "Blackbridge",
+  "source_files": [
+   "Blackbridge Guidelines.txt"
+  ],
+  "paper_grade": null,
+  "products": [
+   {
+    "product_type": "MCA",
+    "min_fico": 500,
+    "min_tib_months": 12,
+    "min_monthly_revenue": 20000,
+    "min_annual_revenue": null,
+    "min_funding": 10000,
+    "max_funding": 100000,
+    "term_min": 2,
+    "term_max": 10,
+    "term_unit": "months",
+    "rate_or_buy_rate": "1.29-1.44",
+    "positions_raw": "1st - 5th position",
+    "max_negative_days_per_month": 5,
+    "min_deposits_per_month": 5,
+    "avg_daily_balance_req": null,
+    "product_notes": "New $10k-$100k; Renewals 50% paid in, $100k max. Neg days avg 5/mo, max 7 recent month. Funds ITIN merchants w/ valid US DL.",
+    "max_nsf_per_month": null
+   }
+  ],
+  "prohibited_industries": [
+   "Childcare",
+   "Not-for-profit",
+   "Religious",
+   "Auto sales"
+  ],
+  "restricted_industries": [],
+  "industry_conditions": null,
+  "prohibited_states": [
+   "TX",
+   "VT"
+  ],
+  "state_conditions": "All US states except TX, VT. No Canada/PR/USVI.",
+  "competitor_payoff_raw": "Renewals: 50% paid in, $100k max.",
+  "bankruptcy_rule": "No past defaults or open bankruptcies.",
+  "liens_judgments_rule": null,
+  "required_docs_stips": "3-4 months business bank statements.",
+  "submission_emails": [
+   "subs@bbigm.com"
+  ],
+  "special_notes": "Case-by-case exceptions considered. Same-day response.",
+  "ambiguities": [
+   "Neg days 'avg 5/mo' but 'no more than 7 recent month' - recorded 7."
+  ],
+  "key_quotes": [
+   "$10,000-$100,000",
+   "Buy rates 1.29-1.44",
+   "Neg days avg 5/mo, max 7 recent",
+   "Credit 500+",
+   "All US except TX and VT"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ },
+ {
+  "lender": "Can Capital",
+  "source_files": [
+   "Can Capital Guidelines.txt"
+  ],
+  "paper_grade": null,
+  "products": [
+   {
+    "product_type": "MCA",
+    "min_fico": 600,
+    "min_tib_months": 36,
+    "min_monthly_revenue": null,
+    "min_annual_revenue": null,
+    "min_funding": null,
+    "max_funding": 250000,
+    "term_min": 6,
+    "term_max": 18,
+    "term_unit": "months",
+    "rate_or_buy_rate": null,
+    "positions_raw": "1st Only",
+    "max_negative_days_per_month": null,
+    "min_deposits_per_month": 3,
+    "avg_daily_balance_req": null,
+    "product_notes": "Up to $250k single location. Daily/weekly. Soft pull. Orig fee 2.99%. Renewal at 45% repaid. UCC at $150k+.",
+    "max_nsf_per_month": null
+   }
+  ],
+  "prohibited_industries": [
+   "Cannabis/CBD",
+   "Real Estate",
+   "Transportation/Trucking",
+   "Non-Profit",
+   "Auto Dealerships",
+   "Adult Entertainment/Gambling",
+   "Financial Services",
+   "Legal Services"
+  ],
+  "restricted_industries": [],
+  "industry_conditions": "Preferred: Medical, Retail, Veterinary, Auto Repair, Manufacturing, Food/Liquor Stores.",
+  "prohibited_states": [],
+  "state_conditions": null,
+  "competitor_payoff_raw": "<=1 Active Competitor Balances / Net 50% Rule.",
+  "bankruptcy_rule": "Bankruptcy > 24 months ago.",
+  "liens_judgments_rule": "Open Tax Liens/Judgements <=$175,000.",
+  "required_docs_stips": "3mo statements <=150k, 12mo if >150k. Submit via Partner Portal.",
+  "submission_emails": [],
+  "special_notes": "Partner Portal/API. ~2hr review.",
+  "ambiguities": [
+   "Min monthly revenue shown as '3 Deposits' not dollar figure.",
+   "No email; Portal only."
+  ],
+  "key_quotes": [
+   "FICO 600+, TIB 3+ Years",
+   "Up to $250,000 single location",
+   "1st Only, 6-18 months",
+   "<=1 Active Competitor Balances / Net 50%"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ },
+ {
+  "lender": "Capital Domain",
+  "source_files": [
+   "Capital Domain Guidelines.txt"
+  ],
+  "paper_grade": null,
+  "products": [
+   {
+    "product_type": "MCA",
+    "min_fico": null,
+    "min_tib_months": 12,
+    "min_monthly_revenue": 50000,
+    "min_annual_revenue": null,
+    "min_funding": 50000,
+    "max_funding": 2000000,
+    "term_min": null,
+    "term_max": 12,
+    "term_unit": "months",
+    "rate_or_buy_rate": "Buy 1.21, upsell up to 15 pts",
+    "positions_raw": "Any position assuming affordability (30% max holdback)",
+    "max_negative_days_per_month": 5,
+    "min_deposits_per_month": 5,
+    "avg_daily_balance_req": "Positive balance",
+    "product_notes": "Min term 75 days. FICO not a determinant. Position min rev: 1st $50k, 2nd $65k, 3rd $80k. Renewals 50% paid in; add-ons 35%.",
+    "max_nsf_per_month": 5
+   }
+  ],
+  "prohibited_industries": [
+   "Non-Profit",
+   "Collection Agencies",
+   "Churches",
+   "Gambling",
+   "Casinos",
+   "Auction",
+   "Consignment",
+   "Insurance Brokers",
+   "Financial Institutions",
+   "Law Firms",
+   "Online Supplements",
+   "Jewelry Sales",
+   "Pawn Shops",
+   "Live Animals",
+   "Pet Adoption",
+   "Adult Entertainment",
+   "Non-US Businesses",
+   "Staffing",
+   "Credit Repair",
+   "Marijuana",
+   "Home Based Marketing"
+  ],
+  "restricted_industries": [
+   "Trucking",
+   "Farms",
+   "Nail Salons",
+   "Taxis/Transportation",
+   "Tire Sales",
+   "Wholesale Produce",
+   "Flooring",
+   "Recycling",
+   "Gas Stations w/ C-Store",
+   "Gas & Oil",
+   "Garment",
+   "Wireless Stores",
+   "Home Healthcare",
+   "Auto Detailing",
+   "Residential Construction",
+   "Commercial Construction"
+  ],
+  "industry_conditions": "Restricted-industry matrix (TIB mo / min monthly rev / positions, all 1st-4th unless noted): Trucking 12/$100k (SAFER, own 3 trucks); Farms 24/$100k (full-year statements); Nail Salons 12/$75k; Taxis-Transportation 12/$100k (vehicle permits); Tire Sales 12/$100k; Wholesale Produce 12/$100k; Flooring 24/$100k; Recycling 12/$100k; Gas Station w/C-Store 24/$100k; Gas & Oil 12/$100k; Garment 12/$100k; Wireless Stores 12/$100k; Home Healthcare 12/$100k; Auto Detailing 12/$75k; Residential Construction 24/$100k; Commercial Construction 12/$100k (WIP/AR over $75k). Max retrieval: 1st 20%, 2nd 25%, 3rd+ 30%.",
+  "prohibited_states": [],
+  "state_conditions": null,
+  "competitor_payoff_raw": "Renewals 50% paid in; add-ons 35% paid in.",
+  "bankruptcy_rule": "Ch7 dismissed 1yr; Ch11 2yr; Ch12 auto decline; Ch13 1yr.",
+  "liens_judgments_rule": "Auto decline for judgment/prior default with funder; unreleased sales tax liens.",
+  "required_docs_stips": "Signed app + 3mo statements (12mo seasonal). Over $100k: tax return or P&L/BS/AR/AP.",
+  "submission_emails": [],
+  "special_notes": "Auto declines: child support, bouncing payments, Corporate Turnaround/MCA Recovery in statements, non-citizen, 3+ ISOs in 30 days.",
+  "ambiguities": [
+   "Ownership stated 50%/80%/51% inconsistently.",
+   "No email (phone only)."
+  ],
+  "key_quotes": [
+   "Min $50,000 / Max $2,000,000",
+   "1st $50k / 2nd $65k / 3rd $80k rev",
+   "FICO not used as determinant"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ },
+ {
+  "lender": "Capybara",
+  "source_files": [
+   "Capybara Guidelines.txt"
+  ],
+  "paper_grade": "B-D paper (A must be pristine)",
+  "products": [
+   {
+    "product_type": "MCA",
+    "min_fico": 525,
+    "min_tib_months": 12,
+    "min_monthly_revenue": null,
+    "min_annual_revenue": null,
+    "min_funding": null,
+    "max_funding": null,
+    "term_min": null,
+    "term_max": null,
+    "term_unit": null,
+    "rate_or_buy_rate": null,
+    "positions_raw": "No max position stated",
+    "max_negative_days_per_month": null,
+    "min_deposits_per_month": null,
+    "avg_daily_balance_req": "No more than 5 low days (<$500/day)",
+    "product_notes": "Max NSFs 7-10. Min ownership 50%. Max loan depends on file. Full financials over $150k.",
+    "max_nsf_per_month": 7
+   }
+  ],
+  "prohibited_industries": [],
+  "restricted_industries": [
+   "Bank/lending institutions",
+   "Law firms",
+   "Real estate",
+   "Trucking/transportation",
+   "Staffing",
+   "House flipping/Airbnb",
+   "Auto sales",
+   "Logistics",
+   "Brokerages",
+   "Non-profits",
+   "Construction"
+  ],
+  "industry_conditions": "Construction: 5+ years, $200k avg rev, credit above 650.",
+  "prohibited_states": [
+   "VA",
+   "UT",
+   "CA",
+   "TX",
+   "PR"
+  ],
+  "state_conditions": "Restricted: VA, UT, CA, TX. Scrutinize AK/HI. No Canada/PR.",
+  "competitor_payoff_raw": null,
+  "bankruptcy_rule": null,
+  "liens_judgments_rule": null,
+  "required_docs_stips": "Full financials over $150k.",
+  "submission_emails": [],
+  "special_notes": "Works more with B-D paper.",
+  "ambiguities": [
+   "Min deposits shown as '$25k' (dollar for count field).",
+   "Max NSFs range 7-10.",
+   "Industries labeled 'restricted' not hard-prohibited."
+  ],
+  "key_quotes": [
+   "Min credit 525",
+   "Max NSFs 7-10",
+   "Construction 5+ yrs, $200k rev, 650+ credit",
+   "Restricted: VA, UT, CA, TX"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ },
+ {
+  "lender": "Cobalt",
+  "source_files": [
+   "Cobalt Guidelines.txt"
+  ],
+  "paper_grade": null,
+  "products": [
+   {
+    "product_type": "MCA",
+    "min_fico": null,
+    "min_tib_months": 12,
+    "min_monthly_revenue": 40000,
+    "min_annual_revenue": null,
+    "min_funding": null,
+    "max_funding": null,
+    "term_min": null,
+    "term_max": 240,
+    "term_unit": "days",
+    "rate_or_buy_rate": "Buy 1.30-1.38, commission up to 12%",
+    "positions_raw": null,
+    "max_negative_days_per_month": null,
+    "min_deposits_per_month": 5,
+    "avg_daily_balance_req": null,
+    "product_notes": "General: 1yr+ TIB, $40k+ rev, 5+ deposits, max 5 NSF, soft pulls. Up to 240 days. 5% orig fee. UCC on every file.",
+    "max_nsf_per_month": 5
+   },
+   {
+    "product_type": "MCA",
+    "min_fico": null,
+    "min_tib_months": 24,
+    "min_monthly_revenue": 125000,
+    "min_annual_revenue": null,
+    "min_funding": null,
+    "max_funding": null,
+    "term_min": null,
+    "term_max": 240,
+    "term_unit": "days",
+    "rate_or_buy_rate": null,
+    "positions_raw": null,
+    "max_negative_days_per_month": null,
+    "min_deposits_per_month": 5,
+    "avg_daily_balance_req": null,
+    "product_notes": "High risk tier: $125k-$150k/mo rev (excl transfers/returns), 2yr TIB.",
+    "max_nsf_per_month": 5
+   },
+   {
+    "product_type": "MCA",
+    "min_fico": null,
+    "min_tib_months": 60,
+    "min_monthly_revenue": 500000,
+    "min_annual_revenue": null,
+    "min_funding": null,
+    "max_funding": null,
+    "term_min": null,
+    "term_max": 240,
+    "term_unit": "days",
+    "rate_or_buy_rate": null,
+    "positions_raw": null,
+    "max_negative_days_per_month": null,
+    "min_deposits_per_month": 5,
+    "avg_daily_balance_req": null,
+    "product_notes": "Highest tier: $500k rev, 5yr+ TIB. K1/Tax Return for $200k+.",
+    "max_nsf_per_month": 5
+   },
+   {
+    "product_type": "MCA",
+    "min_fico": null,
+    "min_tib_months": 24,
+    "min_monthly_revenue": 150000,
+    "min_annual_revenue": null,
+    "min_funding": null,
+    "max_funding": null,
+    "term_min": null,
+    "term_max": 240,
+    "term_unit": "days",
+    "rate_or_buy_rate": null,
+    "positions_raw": null,
+    "max_nsf_per_month": 5,
+    "max_negative_days_per_month": null,
+    "min_deposits_per_month": 5,
+    "avg_daily_balance_req": null,
+    "product_notes": "High-risk industry tier: $150,000/mo minimum revenue, 2 years TIB."
+   }
+  ],
+  "prohibited_industries": [],
+  "restricted_industries": [
+   "Real Estate",
+   "Check Cashing",
+   "Jewelry",
+   "Bail Bonds",
+   "Lawyers",
+   "Texas Files"
+  ],
+  "industry_conditions": "High risk industries require AR report or CC processing and elevated rev/TIB.",
+  "prohibited_states": [],
+  "state_conditions": "Texas files treated high-risk.",
+  "competitor_payoff_raw": null,
+  "bankruptcy_rule": null,
+  "liens_judgments_rule": null,
+  "required_docs_stips": "3-4mo statements. DL, VC, bank verification. High-risk & $200k+: K1/Tax Return, AR/CC.",
+  "submission_emails": [
+   "deals@cobaltfunding.com",
+   "jbok@cobaltfunding.com"
+  ],
+  "special_notes": "Direct funder, ~1hr decisions. Guaranteed 30/60/90 EPAs.",
+  "ambiguities": [
+   "OCR-garbled rate table.",
+   "High-risk shows both $150k and $125k - recorded $125k."
+  ],
+  "key_quotes": [
+   "1+ YR TIB, $40,000+ REV",
+   "5+ DEPOSITS, NO MORE THAN 5 NSFS",
+   "High risk $125k-$150k/mo",
+   "$500k rev tier, 5+ yrs"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ },
+ {
+  "lender": "Credibly",
+  "source_files": [
+   "Credibly Guidelines.txt"
+  ],
+  "paper_grade": null,
+  "products": [
+   {
+    "product_type": "General",
+    "min_fico": null,
+    "min_tib_months": null,
+    "min_monthly_revenue": null,
+    "min_annual_revenue": null,
+    "min_funding": null,
+    "max_funding": null,
+    "term_min": null,
+    "term_max": null,
+    "term_unit": null,
+    "rate_or_buy_rate": null,
+    "positions_raw": null,
+    "max_negative_days_per_month": null,
+    "min_deposits_per_month": null,
+    "avg_daily_balance_req": null,
+    "product_notes": "ISO Guide is a submission-process doc; no numeric underwriting criteria stated. Offers Working Capital Loans (WCLs). Response within 8 business hours.",
+    "max_nsf_per_month": null
+   }
+  ],
+  "prohibited_industries": [],
+  "restricted_industries": [],
+  "industry_conditions": "12mo statements for certain industries (external Prohibited Industries List referenced).",
+  "prohibited_states": [],
+  "state_conditions": "Unable to serve WCLs (Working Capital Loans) in: CO, DE, GA, MI, MT, NV, NJ, ND, OK, OR, SD, TX, VT. Restriction is WCL-specific, not all products.",
+  "competitor_payoff_raw": null,
+  "bankruptcy_rule": null,
+  "liens_judgments_rule": null,
+  "required_docs_stips": "Gov ID/Green Card, 51% ownership docs, website, 3mo statements PDF (4 for CA/NY, 12 for certain industries).",
+  "submission_emails": [
+   "customerservice@credibly.com",
+   "funding@credibly.com",
+   "renewals@credibly.com"
+  ],
+  "special_notes": "Submit via Partner Portal. CC funding@credibly.com on signed contract.",
+  "ambiguities": [
+   "No numeric credit-box values in this doc (process/ISO guide).",
+   "State restriction specific to WCLs.",
+   "Prohibited industries via external list.",
+   "State list applies to WCL product only; confirm whether MCA is also excluded."
+  ],
+  "key_quotes": [
+   "Unable to serve WCLs in: CO,DE,GA,MI,MT,NV,NJ,ND,OK,OR,SD,TX,VT",
+   "51% ownership",
+   "3 months statements PDF (4 for CA/NY, 12 for certain industries)"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ },
+ {
+  "lender": "Cromwell",
+  "source_files": [
+   "Cromwell Guidelines.txt"
+  ],
+  "paper_grade": "B-D Paper",
+  "products": [
+   {
+    "product_type": "MCA",
+    "min_fico": 500,
+    "min_tib_months": null,
+    "min_monthly_revenue": 20000,
+    "min_annual_revenue": null,
+    "min_funding": 15000,
+    "max_funding": 5000000,
+    "term_min": null,
+    "term_max": 10,
+    "term_unit": "months",
+    "rate_or_buy_rate": "1.399-7pts; 1.459-10pts; 1.499-12pts. Fees 7%.",
+    "positions_raw": "1st to 6th positions",
+    "max_negative_days_per_month": null,
+    "min_deposits_per_month": 3,
+    "avg_daily_balance_req": null,
+    "product_notes": "Up to 10 months. Daily/Weekly ACH. Manual login. No personal/trust/POD accounts.",
+    "max_nsf_per_month": null
+   }
+  ],
+  "prohibited_industries": [
+   "Churches",
+   "Collections/credit repair",
+   "Gambling/lottery",
+   "Investments/funding groups",
+   "Trucking Factored",
+   "Non-US entities",
+   "PR merchants",
+   "Pornography/strip clubs",
+   "Bail Bonds"
+  ],
+  "restricted_industries": [],
+  "industry_conditions": "Listed as 'restricted' but stated as hard exclusions/auto declines.",
+  "prohibited_states": [
+   "NY"
+  ],
+  "state_conditions": "NY deals are auto declines.",
+  "competitor_payoff_raw": null,
+  "bankruptcy_rule": "Recent or open bankruptcies are auto declines.",
+  "liens_judgments_rule": "Judgments/lawsuits/defaults auto declines. Debt relief/MCA collections auto declines.",
+  "required_docs_stips": "App + 3mo statements. DL, VC, EIN, A/R or CC statement.",
+  "submission_emails": [
+   "Submissions@cromwellcapital.com",
+   "Jessica@cromwellcapital.com",
+   "Ryan@cromwellcapital.com"
+  ],
+  "special_notes": "Auto declines: bouncing to MCAs, financial crimes/fraud on clear.",
+  "ambiguities": [
+   "'Restricted' list is actually hard prohibitions.",
+   "No min TIB."
+  ],
+  "key_quotes": [
+   "1st to 6th positions",
+   "B-D Paper",
+   "20k+ Min Revenue",
+   "Credit 500+",
+   "Min 15k / Max 5mill"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ },
+ {
+  "lender": "DLP Funding",
+  "source_files": [
+   "DLP Funding Guidelines.txt"
+  ],
+  "paper_grade": null,
+  "products": [
+   {
+    "product_type": "MCA",
+    "min_fico": null,
+    "min_tib_months": 24,
+    "min_monthly_revenue": null,
+    "min_annual_revenue": null,
+    "min_funding": null,
+    "max_funding": null,
+    "term_min": null,
+    "term_max": null,
+    "term_unit": null,
+    "rate_or_buy_rate": null,
+    "positions_raw": null,
+    "max_negative_days_per_month": null,
+    "min_deposits_per_month": 8,
+    "avg_daily_balance_req": null,
+    "product_notes": "Max Leverage 50%. Min Construction 60K. 2 Month Payment History. Straight offers.",
+    "max_nsf_per_month": null
+   },
+   {
+    "product_type": "Reverse Consolidation",
+    "min_fico": null,
+    "min_tib_months": 24,
+    "min_monthly_revenue": null,
+    "min_annual_revenue": null,
+    "min_funding": null,
+    "max_funding": null,
+    "term_min": null,
+    "term_max": null,
+    "term_unit": null,
+    "rate_or_buy_rate": null,
+    "positions_raw": null,
+    "max_negative_days_per_month": null,
+    "min_deposits_per_month": 8,
+    "avg_daily_balance_req": null,
+    "product_notes": "Max Reverse Leverage 70%. Reverses must be requested.",
+    "max_nsf_per_month": null
+   }
+  ],
+  "prohibited_industries": [],
+  "restricted_industries": [
+   "Trucking",
+   "Auto Sales"
+  ],
+  "industry_conditions": "Restricted SIC: Trucking & Auto Sales.",
+  "prohibited_states": [
+   "UT",
+   "VA",
+   "TX"
+  ],
+  "state_conditions": "Not funding UT, VA, TX.",
+  "competitor_payoff_raw": null,
+  "bankruptcy_rule": null,
+  "liens_judgments_rule": null,
+  "required_docs_stips": "2 Month Payment History. Don't process MTD.",
+  "submission_emails": [],
+  "special_notes": "Min Construction 60K.",
+  "ambiguities": [
+   "'Min Construction 60K' meaning unclear.",
+   "'Max Leverage' not defined in dollars.",
+   "No FICO/rev/funding/term."
+  ],
+  "key_quotes": [
+   "Max Leverage 50% - Max Reverse Leverage 70%",
+   "Time in business 2 Years - Min Deposits 8 Per month",
+   "Not Funding - Utah, Virginia & Texas",
+   "Restricted Sic - Trucking & Auto Sales"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ },
+ {
+  "lender": "Dependence",
+  "source_files": [
+   "Dependence Guidelines.txt"
+  ],
+  "paper_grade": null,
+  "products": [
+   {
+    "product_type": "MCA",
+    "min_fico": 500,
+    "min_tib_months": 12,
+    "min_monthly_revenue": 100000,
+    "min_annual_revenue": null,
+    "min_funding": 20000,
+    "max_funding": 2000000,
+    "term_min": 2,
+    "term_max": 7,
+    "term_unit": "months",
+    "rate_or_buy_rate": "Factor 1.30-1.499",
+    "positions_raw": "2nd - 8th",
+    "max_negative_days_per_month": 5,
+    "min_deposits_per_month": null,
+    "avg_daily_balance_req": null,
+    "product_notes": "Monthly deposits $100K+. Ownership 51%+. Prior defaults accepted with post-default payment history. Stack-friendly.",
+    "max_nsf_per_month": 5
+   }
+  ],
+  "prohibited_industries": [],
+  "restricted_industries": [
+   "Cannabis",
+   "Solar",
+   "Check Cashing",
+   "Auto Sales"
+  ],
+  "industry_conditions": "Restricted: Cannabis, Solar, Check Cashing, Auto Sales.",
+  "prohibited_states": [
+   "ND"
+  ],
+  "state_conditions": "All except ND. CA & NY require 4 statements.",
+  "competitor_payoff_raw": null,
+  "bankruptcy_rule": null,
+  "liens_judgments_rule": "Prior defaults accepted with sufficient payment history post-default.",
+  "required_docs_stips": "Signed app; 3 statements (CA/NY 4). DL, VC, merchant email/phone.",
+  "submission_emails": [
+   "uw@DependanceP.com",
+   "info@DependanceP.com"
+  ],
+  "special_notes": "Dependance Platinum. Priced within 1 hour.",
+  "ambiguities": [
+   "Name appears as 'Dependence' and 'Dependance'.",
+   "$100K deposits = min revenue."
+  ],
+  "key_quotes": [
+   "TIB 12 Months, FICO 500+",
+   "MONTHLY DEPOSITS $100K+",
+   "FUNDING $20K-$2M, 2-7 Mo",
+   "NEG DAYS/NSF Max 5/Mo",
+   "POSITIONS 2nd-8th"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ },
+ {
+  "lender": "eFinancialTree",
+  "source_files": [
+   "eFinancialTree Guidelines.txt"
+  ],
+  "paper_grade": null,
+  "products": [
+   {
+    "product_type": "MCA",
+    "min_fico": 520,
+    "min_tib_months": 6,
+    "min_monthly_revenue": 40000,
+    "min_annual_revenue": null,
+    "min_funding": 25000,
+    "max_funding": 400000,
+    "term_min": 6,
+    "term_max": 13,
+    "term_unit": "months",
+    "rate_or_buy_rate": "Start 1.29 buy, 10pt max upsell",
+    "positions_raw": "1st - 3rd",
+    "max_negative_days_per_month": 5,
+    "min_deposits_per_month": 2,
+    "avg_daily_balance_req": "Over $1,000",
+    "product_notes": "General: 520+ FICO, 6mo+ TIB, 2+ deposits, max 5 neg days, $40k+ deposits. Term by position 1st 6-13mo, 2nd 6-12mo, 3rd 6-11mo.",
+    "max_nsf_per_month": null
+   },
+   {
+    "product_type": "MCA",
+    "min_fico": 600,
+    "min_tib_months": 12,
+    "min_monthly_revenue": 40000,
+    "min_annual_revenue": null,
+    "min_funding": 25000,
+    "max_funding": 400000,
+    "term_min": 6,
+    "term_max": 13,
+    "term_unit": "months",
+    "rate_or_buy_rate": "Start 1.29 buy",
+    "positions_raw": "1st - 3rd",
+    "max_negative_days_per_month": 5,
+    "min_deposits_per_month": 7,
+    "avg_daily_balance_req": "Over $1,000",
+    "product_notes": "Construction: 600+ FICO, 1yr+ TIB, 7+ deposits. AR for Construction over $50K.",
+    "max_nsf_per_month": null
+   }
+  ],
+  "prohibited_industries": [
+   "Auto Sales",
+   "Trucking",
+   "Investment Company",
+   "Real Estate (Fix & Flip)",
+   "Gas Station",
+   "Farm",
+   "Pawn Shop",
+   "Jewelry",
+   "Gun Shop",
+   "Cell Phone Store"
+  ],
+  "restricted_industries": [],
+  "industry_conditions": "Funds: Medical, Restaurant, Retail, Specialty & General Construction, Manufacturing, Cannabis, Law Firm.",
+  "prohibited_states": [
+   "TX"
+  ],
+  "state_conditions": "No South Florida (Broward, Dade, Palm Beach). TX only 1st pos renewals. Also excludes South Florida (Broward, Dade, Palm Beach). TX: 1st-position renewals only.",
+  "competitor_payoff_raw": "Consolidations: payoff 1-3 advances.",
+  "bankruptcy_rule": "Ch7 discharged (fund day after). Ch13 discharged (dismissed min 1yr).",
+  "liens_judgments_rule": "No judgments from funders unless corrected in full within 60 days. Personal liens up to $200K OK.",
+  "required_docs_stips": "Signed app; 3mo statements. Tax Return & Financials for $125K+. Contract 51% ownership.",
+  "submission_emails": [
+   "submissions@efinancialtree.com",
+   "craig@efinancialtree.com"
+  ],
+  "special_notes": "True White-Label available.",
+  "ambiguities": [
+   "Max neg days '3-5' recorded 5.",
+   "$40k 'min monthly deposits'.",
+   "Construction split as 2nd product."
+  ],
+  "key_quotes": [
+   "520+ FICO (600+ Construction)",
+   "TIB 6mo+ (1yr+ Construction)",
+   "$40K+ min monthly deposits",
+   "$25K-$400K",
+   "TX only 1st pos renewals"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ },
+ {
+  "lender": "Emmy Funding",
+  "source_files": [
+   "Emmy Funding Guidelines.txt"
+  ],
+  "paper_grade": null,
+  "products": [
+   {
+    "product_type": "MCA",
+    "min_fico": null,
+    "min_tib_months": 10,
+    "min_monthly_revenue": 30000,
+    "min_annual_revenue": null,
+    "min_funding": 10000,
+    "max_funding": 500000,
+    "term_min": null,
+    "term_max": 160,
+    "term_unit": "days",
+    "rate_or_buy_rate": null,
+    "positions_raw": "2nd Pos+ (Hop needs 45 days history); 1st only with payment history",
+    "max_negative_days_per_month": null,
+    "min_deposits_per_month": null,
+    "avg_daily_balance_req": null,
+    "product_notes": "Up to $500k, $750k renewals. Up to 160 days/32 weeks. $30k+ avg rev (non-rev deposits excluded). No hard credit check. Declining rev 3mo = auto decline.",
+    "max_nsf_per_month": null
+   }
+  ],
+  "prohibited_industries": [
+   "Financial related legal firms"
+  ],
+  "restricted_industries": [],
+  "industry_conditions": "Restriction: Financial related legal firms.",
+  "prohibited_states": [
+   "TX"
+  ],
+  "state_conditions": "All states except TX (No PR/Canada).",
+  "competitor_payoff_raw": null,
+  "bankruptcy_rule": null,
+  "liens_judgments_rule": null,
+  "required_docs_stips": "Signed app; 3mo statements (MTD after 20th). DL & VC.",
+  "submission_emails": [
+   "john@emmycapitalgroup.com",
+   "uw@emmycapitalgroup.com",
+   "processing@emmycapitalgroup.com",
+   "william@emmycapitalgroup.com"
+  ],
+  "special_notes": "Instant Docusign. No hard credit check. Weekly commission.",
+  "ambiguities": [
+   "No FICO (no credit check).",
+   "Term in days/weeks."
+  ],
+  "key_quotes": [
+   "10k-500k, up to 750k renewals",
+   "2nd Pos+ (Hop needs 45 days history)",
+   "Up to 160 days/32 weeks",
+   "TIB 10 Months",
+   "Min 30k+ avg revenue",
+   "All states except TX"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ },
+ {
+  "lender": "Family Funding",
+  "source_files": [
+   "Family Funding Guidelines.txt"
+  ],
+  "paper_grade": null,
+  "products": [
+   {
+    "product_type": "MCA",
+    "min_fico": null,
+    "min_tib_months": null,
+    "min_monthly_revenue": 80000,
+    "min_annual_revenue": null,
+    "min_funding": 10000,
+    "max_funding": 3000000,
+    "term_min": null,
+    "term_max": 120,
+    "term_unit": "days",
+    "rate_or_buy_rate": null,
+    "positions_raw": "1st position and higher (more aggressive 2nd+)",
+    "max_negative_days_per_month": null,
+    "min_deposits_per_month": null,
+    "avg_daily_balance_req": null,
+    "product_notes": "Min $80K rev (TX $100k rev, min $20k funding). $10K-$3M. Up to 120 days. Same-day. Funds defaults within 12mo, behind debt settlement.",
+    "max_nsf_per_month": null
+   }
+  ],
+  "prohibited_industries": [],
+  "restricted_industries": [],
+  "industry_conditions": "Finances all industries including automotive.",
+  "prohibited_states": [],
+  "state_conditions": "All 50 states incl TX (TX min $100k rev, $20k funding).",
+  "competitor_payoff_raw": null,
+  "bankruptcy_rule": null,
+  "liens_judgments_rule": "Funds deals defaulted within last 12 months; funds behind debt settlement.",
+  "required_docs_stips": null,
+  "submission_emails": [],
+  "special_notes": "Same-day funding. Duplicated content in file.",
+  "ambiguities": [
+   "Text duplicated/garbled.",
+   "No FICO/TIB/term-months.",
+   "TX special condition."
+  ],
+  "key_quotes": [
+   "Min Monthly Revenue $80K",
+   "Funding $10K-$3M",
+   "1st position and higher",
+   "Up to 120 days (24 Weeks)",
+   "TX min 100k rev, 20k funding"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ },
+ {
+  "lender": "Fintap",
+  "source_files": [
+   "Fintap Guidelines.txt"
+  ],
+  "paper_grade": null,
+  "products": [
+   {
+    "product_type": "MCA",
+    "min_fico": 600,
+    "min_tib_months": 24,
+    "min_monthly_revenue": 20000,
+    "min_annual_revenue": null,
+    "min_funding": null,
+    "max_funding": 1000000,
+    "term_min": 24,
+    "term_max": 48,
+    "term_unit": null,
+    "rate_or_buy_rate": "Buy rates from 1.25, up to 15 pts",
+    "positions_raw": "1st-3rd (focus clean 2nd/3rd)",
+    "max_negative_days_per_month": null,
+    "min_deposits_per_month": null,
+    "avg_daily_balance_req": null,
+    "product_notes": "600+ Vantage (650+ new 1st pos). 2+yr TIB (4+ new 1st). <6 neg days past 3mo. $20k+ rev ($50-60k+ high risk). Weekly options.",
+    "max_nsf_per_month": null
+   }
+  ],
+  "prohibited_industries": [
+   "Auto Sales",
+   "Legal Services",
+   "Financial Services",
+   "THC"
+  ],
+  "restricted_industries": [
+   "Trucking",
+   "Construction",
+   "Farms"
+  ],
+  "industry_conditions": "High risk (Trucking, Construction, Farms) need $50-60k+ rev.",
+  "prohibited_states": [],
+  "state_conditions": "Funds VA (w/ ISO registration), NY, CA, Utah.",
+  "competitor_payoff_raw": "Buy out positions if merchant nets 50%; include balances.",
+  "bankruptcy_rule": null,
+  "liens_judgments_rule": null,
+  "required_docs_stips": "Include balances with submissions.",
+  "submission_emails": [],
+  "special_notes": "Weekly repayment. Reduced-payment files considered if returned to contracted rate 30 days.",
+  "ambiguities": [
+   "'Terms 24-48' no unit (likely weeks).",
+   "Vantage not FICO.",
+   "Neg days '<6 past 3mo' not per-month."
+  ],
+  "key_quotes": [
+   "Buy rates from 1.25",
+   "Terms 24-48",
+   "Up to $1 Million",
+   "600+ Vantage, 650+ new 1st pos",
+   "$20k+ rev, $50-60k+ high risk"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ },
+ {
+  "lender": "Fora Financial",
+  "source_files": [
+   "Fora Financial Guidelines.txt"
+  ],
+  "paper_grade": null,
+  "products": [
+   {
+    "product_type": "MCA",
+    "min_fico": 550,
+    "min_tib_months": 6,
+    "min_monthly_revenue": 25000,
+    "min_annual_revenue": null,
+    "min_funding": null,
+    "max_funding": 1500000,
+    "term_min": null,
+    "term_max": 24,
+    "term_unit": "months",
+    "rate_or_buy_rate": null,
+    "positions_raw": null,
+    "max_negative_days_per_month": 5,
+    "min_deposits_per_month": 3,
+    "avg_daily_balance_req": null,
+    "product_notes": "24mo terms, up to $1.5M. Auto decline: <=2 avg deposits, <$25k/mo ($300k annual seasonal), 6+ avg neg days OR 4+ recent month, sub-550, open BK, <6mo TIB.",
+    "max_nsf_per_month": null
+   }
+  ],
+  "prohibited_industries": [
+   "Accounting",
+   "Adult Entertainment",
+   "ATM services",
+   "Auto sales/rentals",
+   "Bail bondsmen",
+   "Cannabis",
+   "Clothing wholesale",
+   "Collection agencies",
+   "Consignment stores",
+   "Equipment sales/rentals",
+   "Financial institutions",
+   "Gambling/casinos",
+   "Gun Shops",
+   "Home Builders",
+   "Lawyers",
+   "Non-Profits",
+   "Pawn shops"
+  ],
+  "restricted_industries": [],
+  "industry_conditions": null,
+  "prohibited_states": [],
+  "state_conditions": "Online Checkout: no CA, MA, UT (Online Checkout product only).",
+  "competitor_payoff_raw": "Merchant must net 30% of funding. Pays off balances up to $200K.",
+  "bankruptcy_rule": "Open bankruptcies auto decline.",
+  "liens_judgments_rule": null,
+  "required_docs_stips": "App; 3mo statements; US citizen/PR. No financials <=$150K. >$150K tax return. >$250K P&L + BS.",
+  "submission_emails": [],
+  "special_notes": "Online Checkout for deals <=$150K.",
+  "ambiguities": [
+   "Neg days '6+ avg OR 4+ recent' recorded 3.",
+   "min TIB 6 from '<6 months' auto decline."
+  ],
+  "key_quotes": [
+   "Up to $1.5 million",
+   "24 Month Terms",
+   "<6 months in business auto decline",
+   "Deposit volume under $25,000/mo",
+   "Net 30% of funding"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ },
+ {
+  "lender": "Fuji Funding",
+  "source_files": [
+   "Fuji Funding Guidelines.txt",
+   "Fuji Funding Guidelines 2.txt"
+  ],
+  "paper_grade": "B-C paper",
+  "products": [
+   {
+    "product_type": "MCA",
+    "min_fico": null,
+    "min_tib_months": 6,
+    "min_monthly_revenue": 30000,
+    "min_annual_revenue": null,
+    "min_funding": 10000,
+    "max_funding": 3000000,
+    "term_min": null,
+    "term_max": 44,
+    "term_unit": "weeks",
+    "rate_or_buy_rate": "Min buy 1.30 typical; 1.499=10-12%, 1.399=5-7%",
+    "positions_raw": "2nd through 5th (1st only if prior MCA paid in full)",
+    "max_negative_days_per_month": null,
+    "min_deposits_per_month": null,
+    "avg_daily_balance_req": null,
+    "product_notes": "$10k-$3M. Two platforms Fuji Funding + Fiji Gold. Up to 40 weeks clean (44 behind A paper 18mo 1st). No credit run, just background. Specialty is bigger deals.",
+    "max_nsf_per_month": null
+   }
+  ],
+  "prohibited_industries": [],
+  "restricted_industries": [
+   "Adult Entertainment",
+   "Check Cashing",
+   "Cannabis"
+  ],
+  "industry_conditions": "Stricter UW: Trucking $250k rev, Construction $200k rev, Auto Sales $500k rev, Solar $250k rev. Dislikes uncollectable revenue (factoring, zelle).",
+  "prohibited_states": [],
+  "state_conditions": null,
+  "competitor_payoff_raw": "Hop if rev $250k+, else wait 60 days. Early renewal 30% paid in.",
+  "bankruptcy_rule": null,
+  "liens_judgments_rule": null,
+  "required_docs_stips": "3 statements (4 CA) + signed app. DL/VC; AR if requested. $250k+ additional financials. $30k/mo min deposits.",
+  "submission_emails": [],
+  "special_notes": "Competes with EBF, Fundworks, Spartan, Velocity. Aggressive early pay discounts (as low as 1.06).",
+  "ambiguities": [
+   "Position language differs across 2 files.",
+   "B-C grade only in file 2.",
+   "44 weeks conditional."
+  ],
+  "key_quotes": [
+   "$10,000 to $3,000,000",
+   "minimum of six months operation",
+   "2nd through 5th positions",
+   "Minimum revenue is $30,000",
+   "FICO isn't important, do not run credit"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ },
+ {
+  "lender": "Fundkite",
+  "source_files": [
+   "Fundkite Guidelines.txt"
+  ],
+  "paper_grade": null,
+  "products": [
+   {
+    "product_type": "MCA",
+    "min_fico": 550,
+    "min_tib_months": 6,
+    "min_monthly_revenue": 60000,
+    "min_annual_revenue": null,
+    "min_funding": null,
+    "max_funding": 2000000,
+    "term_min": null,
+    "term_max": 14,
+    "term_unit": "months",
+    "rate_or_buy_rate": "low buy rates",
+    "positions_raw": "Up to 3 positions",
+    "max_negative_days_per_month": 5,
+    "min_deposits_per_month": null,
+    "avg_daily_balance_req": null,
+    "product_notes": "Best on $100k-$2M deals. Up to 14mo weekly. ACH Split/Flex Pay. No defaults. Online banking required. NO SOLE PROP.",
+    "max_nsf_per_month": null
+   }
+  ],
+  "prohibited_industries": [
+   "Auto Sales",
+   "Solar"
+  ],
+  "restricted_industries": [
+   "General Construction",
+   "Other construction specialty"
+  ],
+  "industry_conditions": "General Construction: 500K rev, good vantage, 3yr TIB. Other construction specialty: 100K rev. No sole prop.",
+  "prohibited_states": [],
+  "state_conditions": "No home based in CA and NY.",
+  "competitor_payoff_raw": "Buy outs up to 3rd position. Net 50% of funding.",
+  "bankruptcy_rule": null,
+  "liens_judgments_rule": null,
+  "required_docs_stips": "Bank verification: online banking required.",
+  "submission_emails": [],
+  "special_notes": "ACH Split / Flex Pay.",
+  "ambiguities": [
+   "'Current MCA Positions: 3' interpreted as up to 3.",
+   "Construction restricted.",
+   "$100k is a 'most competitive' range, not a hard minimum."
+  ],
+  "key_quotes": [
+   "Most competitive on $100k-$2 million",
+   "Up to 14 months weekly, low buy rates",
+   "Min Monthly Sales $60,000",
+   "Neg Days 5 max",
+   "Credit 550, TIB 6 months",
+   "Net 50% of funding"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ },
+ {
+  "lender": "Fundworks",
+  "source_files": [
+   "Fundworks Guidelines.txt"
+  ],
+  "paper_grade": null,
+  "products": [
+   {
+    "product_type": "MCA",
+    "min_fico": 550,
+    "min_tib_months": 12,
+    "min_monthly_revenue": 10000,
+    "min_annual_revenue": null,
+    "min_funding": 5000,
+    "max_funding": 500000,
+    "term_min": null,
+    "term_max": 56,
+    "term_unit": "weeks",
+    "rate_or_buy_rate": "Buy 1.23-1.32; max upsell 16pts",
+    "positions_raw": "First and second positions only",
+    "max_negative_days_per_month": 7,
+    "min_deposits_per_month": 4,
+    "avg_daily_balance_req": "> $1,000",
+    "product_notes": "$5k-$500k, max 12mo (56 weeks strong deals), 1st/2nd only. All states except Arkansas. Neg days <8 recent or <5 for 2 consecutive months. Ownership 51%. Soft pulls.",
+    "max_nsf_per_month": 7
+   }
+  ],
+  "prohibited_industries": [
+   "Adult Entertainment",
+   "Attorneys",
+   "Auction Houses",
+   "Bail Bonds",
+   "Bloggers/Influencers",
+   "Collection Agencies",
+   "Credit Counseling",
+   "Debt Consolidation",
+   "Firearm Dealers",
+   "Marijuana and CBD",
+   "Money Service Businesses",
+   "Real Estate Investment",
+   "Repossession",
+   "Trucking",
+   "Used Auto Dealerships"
+  ],
+  "restricted_industries": [
+   "New Auto Dealerships",
+   "Construction",
+   "Gas Stations",
+   "Import/Export",
+   "Wholesale",
+   "Security",
+   "Appliances",
+   "Furniture",
+   "Solar",
+   "Fix N Flips"
+  ],
+  "industry_conditions": "Enhanced UW: New Auto (site visit), Construction, Gas Stations, Import/Export. CAN fund HVAC, Plumbing, Electric, Landscaping, Hospitality, Non-Profits, Churches, Farms.",
+  "prohibited_states": [
+   "AR"
+  ],
+  "state_conditions": "All 50 states except Arkansas. Loan offers in 22 states.",
+  "competitor_payoff_raw": "Net 0 - No Net 50% Rule. True Consolidation, no max payoff. 1st/2nd only. Can pay off any funder except EBF/Vader. 40% to refinance.",
+  "bankruptcy_rule": "No open BK. Discharged 6+ months. No BK with funding companies.",
+  "liens_judgments_rule": "No judgments from funders. Tax liens paid/released/payment plan (OK if <$25,000). No Datamerch. No past defaults.",
+  "required_docs_stips": "Signed app & 3mo statements. DL, VC, bank verification. $126k+: 1yr statements, site visit, Tax Guard, P&L/BS, AR/AP.",
+  "submission_emails": [
+   "newdeals@thefundworks.com",
+   "renewals@thefundworks.com"
+  ],
+  "special_notes": "Decisions in 3 hours. Renewals 40% paid down. Fees flat 3.5%.",
+  "ambiguities": [
+   "Two docs merged (2021+2024).",
+   "Neg days <8 recent recorded 8.",
+   "Restricted lists differ across docs."
+  ],
+  "key_quotes": [
+   "$5,000-$500,000",
+   "Buy rates 1.23-1.32",
+   "First and second positions only",
+   "TIB 12 months",
+   "Deposits over $10,000/month",
+   "Min 4 deposits",
+   "Neg days under 8 recent",
+   "All 50 states except Arkansas"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ },
+ {
+  "lender": "Fyncap",
+  "source_files": [
+   "Fyncap Guidelines.txt"
+  ],
+  "paper_grade": null,
+  "products": [
+   {
+    "product_type": "MCA",
+    "min_fico": null,
+    "min_tib_months": 12,
+    "min_monthly_revenue": 30000,
+    "min_annual_revenue": null,
+    "min_funding": 15000,
+    "max_funding": 750000,
+    "term_min": 1,
+    "term_max": 12,
+    "term_unit": "months",
+    "rate_or_buy_rate": "Buy 1.15-1.40, upsell 8-12pts",
+    "positions_raw": "Any position assuming affordability (35% max holdback). 1st $30k, 2nd $50k, 3rd+ $75k rev",
+    "max_negative_days_per_month": 5,
+    "min_deposits_per_month": 5,
+    "avg_daily_balance_req": "positive",
+    "product_notes": "$15K-$750K, 1-12mo. Max NSF 5. Max retrieval 1st 18%, 2nd 23%, 3rd+ 35%. Renewals 50% paid in; add-ons 35%. FICO not determinant. Must be current on child support.",
+    "max_nsf_per_month": 5
+   }
+  ],
+  "prohibited_industries": [
+   "Non-Profit",
+   "Churches",
+   "Gambling/Casinos",
+   "Financial Institution Services",
+   "Pawn Shops",
+   "Adult Entertainment",
+   "Non-US Businesses",
+   "Collection Agencies",
+   "Auto Sales",
+   "Auction/Consignment",
+   "Law Firms",
+   "Live Animals/Pet Adoption",
+   "Real Estate",
+   "Credit Repair"
+  ],
+  "restricted_industries": [
+   "Trucking",
+   "Farms",
+   "Nail Salons",
+   "Taxis/Transportation",
+   "Tire Sales",
+   "Wholesale Produce",
+   "Flooring",
+   "Recycling",
+   "Gas Stations w/ C-Store",
+   "Gas & Oil",
+   "Garment",
+   "Wireless Stores",
+   "Home Healthcare",
+   "Auto Detailing",
+   "Residential Construction",
+   "Commercial Construction"
+  ],
+  "industry_conditions": "Higher-risk matrix (TIB mo / min monthly rev / positions): Trucking 24/$75k/1st-3rd (SAFER, 3 trucks); Farms 24/$75k/1st-5th; Nail Salons 12/$50k/1st-4th; Taxis-Transportation 12/$100k/1st-2nd; Tire Sales 12/$50k/1st-4th; Wholesale Produce 12/$100k/1st-4th; Flooring 24/$75k/1st-4th; Recycling 12/$100k/1st-4th; Gas Station w/C-Store 24/$250k/1st-2nd; Gas & Oil 12/$200k/1st-4th; Garment 12/$50k/1st-4th; Wireless Stores 12/$50k/1st-4th; Home Healthcare 12/$75k/1st-3rd; Auto Detailing 12/$100k/1st-2nd; Residential Construction 24/$75k/1st-3rd; Commercial Construction 12/$75k/1st-3rd (WIP/AR over $75k).",
+  "prohibited_states": [],
+  "state_conditions": "4 statements in certain states.",
+  "competitor_payoff_raw": "Renewals 50% paid in; add-ons 35%. Buyout agreement required where applicable.",
+  "bankruptcy_rule": "Ch7/11/12/13: discharged/dismissed 2 years.",
+  "liens_judgments_rule": "Unsatisfied judgment/prior default with funder auto decline. Unreleased sales tax liens auto decline.",
+  "required_docs_stips": "Signed app (51% offer, 70% agreements); 3 statements (4 certain states). Over $100k: tax return or P&L/BS/AR/AP + collectibility.",
+  "submission_emails": [
+   "submissions@fyncap.com"
+  ],
+  "special_notes": "Auto decline: Corporate Turnaround/MCA Recovery in statements, child support, non-citizen without Green Card, 5+ ISOs in 30 days. 2026 guidelines.",
+  "ambiguities": [
+   "Min rev $30k for 1st, higher for other positions.",
+   "Term min 1 month unusual."
+  ],
+  "key_quotes": [
+   "$15K-$750K",
+   "Buy-Rate 1.15-1.40, upsell 8-12pts",
+   "Term 1-12 months",
+   "Min ownership 12 months",
+   "5 deposits, max 5 negative",
+   "Min revenue $30,000"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ },
+ {
+  "lender": "GFE",
+  "source_files": [
+   "GFE Guidelines.txt"
+  ],
+  "paper_grade": null,
+  "products": [
+   {
+    "product_type": "MCA",
+    "min_fico": 500,
+    "min_tib_months": 6,
+    "min_monthly_revenue": null,
+    "min_annual_revenue": null,
+    "min_funding": null,
+    "max_funding": null,
+    "term_min": null,
+    "term_max": 100,
+    "term_unit": "days",
+    "rate_or_buy_rate": "Short @1.349 sell (12pts, 70 days); Long @1.399 (100 days); @1.42+ (40 weeks)",
+    "positions_raw": null,
+    "max_negative_days_per_month": 6,
+    "min_deposits_per_month": 4,
+    "avg_daily_balance_req": null,
+    "product_notes": "Short/Long position sell rates. Zero orig fees. Max 6 NSF/OD/neg days. No previous defaults regardless of satisfaction letter.",
+    "max_nsf_per_month": 6
+   },
+   {
+    "product_type": "Reverse Consolidation",
+    "min_fico": 500,
+    "min_tib_months": 6,
+    "min_monthly_revenue": null,
+    "min_annual_revenue": null,
+    "min_funding": null,
+    "max_funding": null,
+    "term_min": null,
+    "term_max": 64,
+    "term_unit": "weeks",
+    "rate_or_buy_rate": "@1.399 (50 weeks); @1.449 (64 weeks)",
+    "positions_raw": null,
+    "max_negative_days_per_month": 6,
+    "min_deposits_per_month": 4,
+    "avg_daily_balance_req": null,
+    "product_notes": "Reverse Consolidation. Zero orig fees.",
+    "max_nsf_per_month": 6
+   }
+  ],
+  "prohibited_industries": [
+   "Bail Bond Services",
+   "Check Cashing",
+   "Debt Collection",
+   "Auto Sales",
+   "Credit Repair"
+  ],
+  "restricted_industries": [
+   "Construction",
+   "Transportation"
+  ],
+  "industry_conditions": "Construction: 1 active position, $70,000+ deposits. Transportation: 1 position, $100k+ rev, no factoring.",
+  "prohibited_states": [
+   "HI",
+   "PR"
+  ],
+  "state_conditions": "No Hawaii, Puerto Rico, Canada.",
+  "competitor_payoff_raw": null,
+  "bankruptcy_rule": null,
+  "liens_judgments_rule": null,
+  "required_docs_stips": "Lowered/missed payments must be returned to original amounts.",
+  "submission_emails": [],
+  "special_notes": "ZERO origination fees. No previous defaults.",
+  "ambiguities": [
+   "PR/Canada with HI in prohibited states.",
+   "Mixed day/week units.",
+   "No general min rev."
+  ],
+  "key_quotes": [
+   "Minimum 500 FICO",
+   "Minimum 4 Deposits/month",
+   "TIB at least 6 months",
+   "Max 6 NSF/OD/Negative Days/month",
+   "No Hawaii, Puerto Rico, Canada"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ },
+ {
+  "lender": "Greenbox",
+  "source_files": [
+   "Greenbox Guidelines.txt"
+  ],
+  "paper_grade": null,
+  "products": [
+   {
+    "product_type": "MCA",
+    "min_fico": 500,
+    "min_tib_months": 5,
+    "min_monthly_revenue": 10000,
+    "min_annual_revenue": null,
+    "min_funding": 5000,
+    "max_funding": 250000,
+    "term_min": 3,
+    "term_max": 15,
+    "term_unit": "months",
+    "rate_or_buy_rate": null,
+    "positions_raw": "Pay off up to three positions",
+    "max_negative_days_per_month": null,
+    "min_deposits_per_month": 2,
+    "avg_daily_balance_req": null,
+    "product_notes": "USA: 5mo TIB, 500 FICO, $10k rev, ownership >50%, 2+ deposits, neg days <20 in 3mo, NSF <25 in 3mo. $5k-$250k, 4% setup. PR/Canada FICO 400. Michigan 1yr TIB.",
+    "max_nsf_per_month": null
+   }
+  ],
+  "prohibited_industries": [
+   "Financial Institution",
+   "Bail bonds",
+   "Credit repair",
+   "Collection Agencies",
+   "Debt Reduction",
+   "Places of Worship",
+   "Cannabis",
+   "Trucking"
+  ],
+  "restricted_industries": [
+   "Agriculture",
+   "Landscaping",
+   "Real Estate",
+   "Home Health Care",
+   "Wholesale Trade",
+   "Used Auto",
+   "Construction (excl Specialty)"
+  ],
+  "industry_conditions": "High Risk (TIB/FICO/Balance%): Home Health 2yr/600; Agriculture 3yr/600/10%; Construction 1yr/600/10%; Real Estate 3yr/650/10%; Used Auto 7yr/650/10%. High Risk need P&L/BS. Automotive Dealers & Gasoline Service Stations (except Used Auto) 1yr/600; Automotive Repair, Services & Parking 1yr/600; Wholesale Trade 2yr/600/10%. Canada high-risk: Trucking 4yr/600, Used Auto 2yr/600, Real Estate 2yr/600; Nova Scotia/New Brunswick/Newfoundland 5mo/500.",
+  "prohibited_states": [],
+  "state_conditions": "Michigan 1yr TIB/500. PR 5mo/400. Canada 5mo/400.",
+  "competitor_payoff_raw": "Pay off up to three positions. Net: 1st 50%, 2nd 70%. Renewals after 50% paid down.",
+  "bankruptcy_rule": null,
+  "liens_judgments_rule": "Tax liens over $50,000 need payment plan; max $300,000.",
+  "required_docs_stips": "<=$110k: app, 3 statements (CA 4), DL, MTD, Bank Connect. >$110k: tax return. >$150k: interview + 8821. High Risk: P&L/BS.",
+  "submission_emails": [],
+  "special_notes": "Setup 4%. Retention pricing over $50k. Covers USA/PR/Canada.",
+  "ambiguities": [
+   "Neg days/NSFs over 'last 3 months' not per-month.",
+   "Trucking prohibited USA but high-risk Canada.",
+   "Construction both prohibited-excl-specialty and high-risk."
+  ],
+  "key_quotes": [
+   "TIB >= 5 months",
+   "FICO >= 500",
+   "Monthly Revenue >= $10,000",
+   "Term 3-15 months, $5,000-$250,000",
+   "Pay off up to three positions",
+   "1st 50%, 2nd 70%"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ },
+ {
+  "lender": "Highland Hill",
+  "source_files": [
+   "Highland Hill Guidelines.txt"
+  ],
+  "paper_grade": null,
+  "products": [
+   {
+    "product_type": "Reverse Consolidation",
+    "min_fico": 500,
+    "min_tib_months": 12,
+    "min_monthly_revenue": 30000,
+    "min_annual_revenue": null,
+    "min_funding": 10000,
+    "max_funding": 5000000,
+    "term_min": 260,
+    "term_max": 260,
+    "term_unit": "days",
+    "rate_or_buy_rate": "Offers at 1.499 (12pts) default; 1.459=10, 1.429=8, 1.399=6, 1.369=3",
+    "positions_raw": "Reverse Consolidations",
+    "max_negative_days_per_month": 5,
+    "min_deposits_per_month": 6,
+    "avg_daily_balance_req": null,
+    "product_notes": "Reverse Term 260d. Daily/Weekly/Twice Weekly. Max 5 NSF/neg pending strong ADBs.",
+    "max_nsf_per_month": 5
+   },
+   {
+    "product_type": "MCA",
+    "min_fico": 500,
+    "min_tib_months": 12,
+    "min_monthly_revenue": 30000,
+    "min_annual_revenue": null,
+    "min_funding": 10000,
+    "max_funding": 5000000,
+    "term_min": 160,
+    "term_max": 160,
+    "term_unit": "days",
+    "rate_or_buy_rate": "Offers at 1.499 (12pts) default",
+    "positions_raw": "Straight: 2nd-8th (No 1st Positions)",
+    "max_negative_days_per_month": 5,
+    "min_deposits_per_month": 6,
+    "avg_daily_balance_req": null,
+    "product_notes": "Straight Term 160d. Positions 2nd-8th, no 1st.",
+    "max_nsf_per_month": 5
+   }
+  ],
+  "prohibited_industries": [
+   "Investors",
+   "Bail Bonds"
+  ],
+  "restricted_industries": [],
+  "industry_conditions": null,
+  "prohibited_states": [
+   "VA",
+   "TX"
+  ],
+  "state_conditions": "Restricted States: VA/TX.",
+  "competitor_payoff_raw": null,
+  "bankruptcy_rule": "No Open BKs - 2+ Case-by-Case.",
+  "liens_judgments_rule": "No Open/Recent Judgements or Defaults - Priors Must Be Satisfied. FICO 500+ case-by-case.",
+  "required_docs_stips": "Signed app, 3mo statements (4 for NY). DL/VC, Proof of Ownership, A/R or CC statement.",
+  "submission_emails": [
+   "Submissions@highlandhillcap.com"
+  ],
+  "special_notes": "Funded in as little as 4 hours. 5 business day ISO exclusivity.",
+  "ambiguities": [
+   "Deposits '>5/month' recorded 5.",
+   "VA/TX hard-no vs case-by-case unclear.",
+   "Max NSF conditional on strong ADB."
+  ],
+  "key_quotes": [
+   "$10k-$5MM",
+   "Reverse Term 260d / Straight Term 160d",
+   "Straight Positions: 2nd-8th (No 1st)",
+   "Avg Monthly Revenue $30K min, >5 Deposits/month",
+   "All offers at 1.499 unless stated"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ },
+ {
+  "lender": "IOU",
+  "source_files": [
+   "IOU Guidelines.txt"
+  ],
+  "paper_grade": null,
+  "products": [
+   {
+    "product_type": "Term Loan",
+    "min_fico": 650,
+    "min_tib_months": 12,
+    "min_monthly_revenue": null,
+    "min_annual_revenue": null,
+    "min_funding": 15000,
+    "max_funding": 150000,
+    "term_min": 6,
+    "term_max": 18,
+    "term_unit": "months",
+    "rate_or_buy_rate": "Buy 6m 1.14 to 18m 1.25 (+1 for 2nd pos), max comm 10%",
+    "positions_raw": "1st or 2nd position",
+    "max_negative_days_per_month": null,
+    "min_deposits_per_month": 8,
+    "avg_daily_balance_req": "$3,000",
+    "product_notes": "CORE $15k-$150k. 650+ FICO. 2yr since BK. 40% Net Rule. Operational website. Avg 8 deposits/3mo.",
+    "max_nsf_per_month": null
+   },
+   {
+    "product_type": "Term Loan",
+    "min_fico": 650,
+    "min_tib_months": 24,
+    "min_monthly_revenue": null,
+    "min_annual_revenue": null,
+    "min_funding": 150001,
+    "max_funding": 300000,
+    "term_min": 6,
+    "term_max": 18,
+    "term_unit": "months",
+    "rate_or_buy_rate": "Buy 1.14-1.25",
+    "positions_raw": "1st; 2nd case-by-case",
+    "max_negative_days_per_month": null,
+    "min_deposits_per_month": 8,
+    "avg_daily_balance_req": "$15,000",
+    "product_notes": "MID-MARKET $150k-$300k. 2yr TIB. 50% Net Rule.",
+    "max_nsf_per_month": null
+   },
+   {
+    "product_type": "Term Loan",
+    "min_fico": 700,
+    "min_tib_months": 60,
+    "min_monthly_revenue": null,
+    "min_annual_revenue": null,
+    "min_funding": 300001,
+    "max_funding": 850000,
+    "term_min": 6,
+    "term_max": 18,
+    "term_unit": "months",
+    "rate_or_buy_rate": "Buy 1.14-1.25",
+    "positions_raw": "1st; 2nd case-by-case",
+    "max_negative_days_per_month": null,
+    "min_deposits_per_month": 8,
+    "avg_daily_balance_req": "$50,000",
+    "product_notes": "PREMIER $300k-$850k. 5yr TIB. No prior BK. 50% Net Rule.",
+    "max_nsf_per_month": null
+   },
+   {
+    "product_type": "Term Loan",
+    "min_fico": null,
+    "min_tib_months": 60,
+    "min_monthly_revenue": null,
+    "min_annual_revenue": null,
+    "min_funding": 500000,
+    "max_funding": 1500000,
+    "term_min": 6,
+    "term_max": 18,
+    "term_unit": "months",
+    "rate_or_buy_rate": "Buy 1.14-1.25",
+    "positions_raw": "1st; 2nd case-by-case",
+    "max_negative_days_per_month": null,
+    "min_deposits_per_month": 8,
+    "avg_daily_balance_req": "$50,000",
+    "product_notes": "PREMIER PLUS $500k-$1.5M. 5yr TIB. Blanket UCC-1. Brick and mortar.",
+    "max_nsf_per_month": null
+   }
+  ],
+  "prohibited_industries": [
+   "Adult Entertainment",
+   "Addiction Rehab",
+   "Ambulance",
+   "ATM",
+   "Attorneys",
+   "Bail Bonding",
+   "Banks/Credit Unions/Mortgage",
+   "Collection Agencies",
+   "Colleges/Schools",
+   "Construction (Ground-up)",
+   "Debt/Tax Reduction",
+   "Factoring",
+   "Farming",
+   "Fitness Centers/Gym",
+   "Flea Markets",
+   "Herbal Supplements",
+   "Home-Based Trucking",
+   "Home Healthcare",
+   "Investment Advice",
+   "Logistics/Freight",
+   "Gambling",
+   "Marijuana",
+   "Marketing Companies",
+   "Media Publishing",
+   "Mining",
+   "Money Services",
+   "Multi-Level Marketing",
+   "Non-Profit",
+   "Notaries",
+   "Oil & Gas",
+   "Payday/Check Cashing",
+   "Real Estate",
+   "Roofing",
+   "RV/Trailer Dealer",
+   "Solar",
+   "Stock Brokerage",
+   "Tax Preparer",
+   "Taxi/Limo",
+   "Towing",
+   "Transportation",
+   "Travel Agencies",
+   "Trucking",
+   "Used Car Dealerships",
+   "Vape Shops",
+   "Video Rental",
+   "Wireless Stores",
+   "Precious Metal Sales",
+   "Printing Services",
+   "Pyramid Schemes",
+   "Personal Trainers",
+   "Payroll Companies",
+   "Title Companies/Escrow Agents",
+   "Vehicle Manufacturing",
+   "Non-Bank Finance Companies",
+   "Non-Truck Based Freight Transportation",
+   "Blood/Organ Banks",
+   "Call Centers & Answering Services",
+   "Energy Generation & Distribution",
+   "Holistic Doctors",
+   "Hookah Lounges",
+   "Horoscope/Fortune Telling",
+   "Hospice (For Profit)",
+   "Magazine Subscriptions",
+   "Mail Order Coin Sales",
+   "Mailing Companies",
+   "Mobile Home Manufacturers & Parks",
+   "Bankrupt Franchises",
+   "Telephone Carriers & Resellers"
+  ],
+  "restricted_industries": [
+   "Contract Management",
+   "Funeral Services",
+   "Guns & Ammo",
+   "Hotels/Motels",
+   "In-Home Daycare",
+   "Insurance Companies",
+   "Marinas",
+   "Motorcycle/Boat/ATV Dealers",
+   "Pawn Shops",
+   "Property Managers",
+   "Real Estate Appraisers",
+   "Recycling/Scrap Metal",
+   "Staffing",
+   "Ticket Brokers"
+  ],
+  "industry_conditions": "Case-by-case with loan amount limits.",
+  "prohibited_states": [
+   "MT",
+   "NV",
+   "SD",
+   "VT",
+   "HI",
+   "ND",
+   "RI"
+  ],
+  "state_conditions": "Not in MT,NV,SD,VT,HI,ND,RI. Licensed in California.",
+  "competitor_payoff_raw": null,
+  "bankruptcy_rule": "2yr since BK (CORE/MID); no prior BK (PREMIER/PREMIER PLUS).",
+  "liens_judgments_rule": "No UCCs (except Premier Plus Blanket UCC-1).",
+  "required_docs_stips": "CORE: 3mo statements, DL, PG. MID+: tax return, 8821. PREMIER PLUS: 6mo statements, balance sheet, UCC-1.",
+  "submission_emails": [],
+  "special_notes": "Term Loans (CORE/MID/PREMIER/PREMIER PLUS). Renewals 40% paid down. Soft pull.",
+  "ambiguities": [
+   "Premier Plus no FICO stated.",
+   "CORE 650+ for $50k and above."
+  ],
+  "key_quotes": [
+   "CORE $15k-$150k; PREMIER PLUS $500k-$1.5m",
+   "650+ FICO ($50k+)",
+   "Min $3,000 ADB, 8 deposits/month",
+   "2nd position add +1 buy rate",
+   "Renewals at 40% paid down"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ },
+ {
+  "lender": "Idea Financial",
+  "source_files": [
+   "Idea Financial Guidelines.txt"
+  ],
+  "paper_grade": null,
+  "products": [
+   {
+    "product_type": "General",
+    "min_fico": 650,
+    "min_tib_months": 36,
+    "min_monthly_revenue": 15000,
+    "min_annual_revenue": null,
+    "min_funding": null,
+    "max_funding": null,
+    "term_min": null,
+    "term_max": null,
+    "term_unit": null,
+    "rate_or_buy_rate": null,
+    "positions_raw": "No more than 2 current positions - UW discretion if payoff needed",
+    "max_negative_days_per_month": 3,
+    "min_deposits_per_month": 8,
+    "avg_daily_balance_req": "$5,000",
+    "product_notes": "50% ownership. No sole props/non-profits. NSF max 6/mo, 24/6mo. Neg days max 3/mo, 9/6mo.",
+    "max_nsf_per_month": 6
+   }
+  ],
+  "prohibited_industries": [
+   "Non-Profit"
+  ],
+  "restricted_industries": [
+   "Farming and mining",
+   "New home construction/residential remodeling",
+   "Used cars",
+   "Telecommunications/media",
+   "Real estate",
+   "Government support",
+   "Natural gas/power generation",
+   "Gun stores",
+   "Oil/gas/air/water/rail transportation",
+   "Banking/securities/commodities",
+   "Elementary schools/performing arts",
+   "Cannabis"
+  ],
+  "industry_conditions": "Preferred: Health Care, Retail, Manufacturing, Landscaping, Wholesale, Law firms, Food Services.",
+  "prohibited_states": [
+   "VT",
+   "ND",
+   "SD"
+  ],
+  "state_conditions": "National except VT, ND, SD.",
+  "competitor_payoff_raw": "No more than 2 current positions - UW discretion if payoff needed.",
+  "bankruptcy_rule": "None in last 3 years of disposition date.",
+  "liens_judgments_rule": null,
+  "required_docs_stips": "Business/owner info, SSN/DOB, tax ID. Bank integration or 3+ PDF statements. K-1 may be required.",
+  "submission_emails": [],
+  "special_notes": "Product type not specified (recorded General).",
+  "ambiguities": [
+   "Product/funding/terms/rates not stated.",
+   "'Restricted' list no conditions."
+  ],
+  "key_quotes": [
+   "3 years in business",
+   "650 FICO",
+   "$15,000 monthly revenue",
+   "Neg days max 3/month, 9/6 months",
+   "No more than 2 current positions"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ },
+ {
+  "lender": "Kalamata",
+  "source_files": [
+   "Kalamata Guidelines.txt"
+  ],
+  "paper_grade": null,
+  "products": [
+   {
+    "product_type": "MCA",
+    "min_fico": 600,
+    "min_tib_months": 12,
+    "min_monthly_revenue": 50000,
+    "min_annual_revenue": null,
+    "min_funding": 50000,
+    "max_funding": 500000,
+    "term_min": 6,
+    "term_max": 15,
+    "term_unit": "months",
+    "rate_or_buy_rate": "Buy 15mo 1.23, 12mo 1.20, 6mo 1.14; max upsell 10%",
+    "positions_raw": "Buyouts up to 2 positions, max $150K, net 50%, no advances past 90 days",
+    "max_negative_days_per_month": null,
+    "min_deposits_per_month": null,
+    "avg_daily_balance_req": null,
+    "product_notes": "PRIME: 600 FICO & 1yr TIB for terms <=12mo; 675 FICO & 4yr TIB required for >12mo terms. PRIME A-paper. 600 FICO (675 for >12mo). TIB 1yr (4yr for >12mo). $50k deposits. Up to $300K no financials. Weekly on A paper.",
+    "max_nsf_per_month": null
+   },
+   {
+    "product_type": "MCA",
+    "min_fico": 600,
+    "min_tib_months": 12,
+    "min_monthly_revenue": 20000,
+    "min_annual_revenue": null,
+    "min_funding": 10000,
+    "max_funding": 350000,
+    "term_min": 6,
+    "term_max": 12,
+    "term_unit": "months",
+    "rate_or_buy_rate": "Buy from 1.26; max upsell 16%",
+    "positions_raw": "1st to 3rd position",
+    "max_negative_days_per_month": 5,
+    "min_deposits_per_month": null,
+    "avg_daily_balance_req": null,
+    "product_notes": "SELECT min deposit volume by position: 1st $20k, 2nd $30k, 3rd $35k. 3rd position only on 6-9mo terms; 10-12mo terms are 1st-2nd only. SELECT. 600 FICO, 12mo TIB. Min deposit volume 1st $20k, 2nd $30k, 3rd $35k. No financials under $300K.",
+    "max_nsf_per_month": null
+   }
+  ],
+  "prohibited_industries": [
+   "Adult Entertainment",
+   "Gas & Oil",
+   "Gas Stations without convenience",
+   "Precious Metals",
+   "Marijuana",
+   "Guns",
+   "Legal Services",
+   "Places of Worship",
+   "Non-Profit",
+   "Pawn Shops",
+   "Auto Sales",
+   "Transportation",
+   "Education",
+   "Agriculture",
+   "Real Estate",
+   "Veterinary Offices",
+   "Farming"
+  ],
+  "restricted_industries": [
+   "Insurance",
+   "Property Management",
+   "Staffing",
+   "Steel",
+   "Gas Station with convenience",
+   "Home based businesses",
+   "Construction"
+  ],
+  "industry_conditions": "Preferred: Medical, Restaurants, Manufacturing, Retail, E-commerce.",
+  "prohibited_states": [],
+  "state_conditions": null,
+  "competitor_payoff_raw": "Buyouts up to 2 positions, max $150K, net 50%, no advances past 90 days.",
+  "bankruptcy_rule": null,
+  "liens_judgments_rule": null,
+  "required_docs_stips": "PRIME up to $300K no financials. SELECT no financials under $300K.",
+  "submission_emails": [
+   "deals@kalamatacapitalgroup.com"
+  ],
+  "special_notes": "PRIME (A-paper $50K-$500K) and SELECT ($10K-$350K, 1st-3rd). No landlord/site inspection.",
+  "ambiguities": [
+   "PRIME $50k = min deposits.",
+   "600 FICO to 675 for >12mo; TIB 1yr to 4yr.",
+   "SELECT deposit varies by position."
+  ],
+  "key_quotes": [
+   "PRIME $50K-$500K, 6-15mo",
+   "600 FICO (675 >12mo), TIB 1yr (4yr >12mo)",
+   "Min monthly deposits $50,000",
+   "SELECT $10K-$350K, 1st-3rd, max neg 5",
+   "Buyouts up to 2 positions, net 50%"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ },
+ {
+  "lender": "Kapitus",
+  "source_files": [
+   "Kapitus Guidelines.txt"
+  ],
+  "paper_grade": null,
+  "products": [
+   {
+    "product_type": "MCA",
+    "min_fico": 625,
+    "min_tib_months": 12,
+    "min_monthly_revenue": 10000,
+    "min_annual_revenue": 120000,
+    "min_funding": null,
+    "max_funding": null,
+    "term_min": 6,
+    "term_max": 36,
+    "term_unit": "months",
+    "rate_or_buy_rate": "Max upsell 12pts (6 retention). Orig 2.5%.",
+    "positions_raw": "2nd Position: Yes - Max $100k/12mo with buy rate adder",
+    "max_negative_days_per_month": 3,
+    "min_deposits_per_month": 5,
+    "avg_daily_balance_req": null,
+    "product_notes": "Min TIB 1-2yrs ONLY with 700+ FICO & overlays; otherwise 3+ yrs (Restaurants 3+, Construction 4+, Trucking 10+). Term to 48mo for preferred healthcare. Min ownership 0-50% for <=$100k, 50%+ above. Min TIB 1-2yr (700+ FICO & overlays) or 3+yr; Restaurants 3+, Construction 4+, Trucking 10+. Neg days <10/3mo (avg 3/mo). Payoff net 50%, max 2/$150k. Sole prop TIB<10yr max $50k.",
+    "max_nsf_per_month": null
+   },
+   {
+    "product_type": "Term Loan",
+    "min_fico": 700,
+    "min_tib_months": 24,
+    "min_monthly_revenue": null,
+    "min_annual_revenue": null,
+    "min_funding": 15000,
+    "max_funding": null,
+    "term_min": 60,
+    "term_max": 60,
+    "term_unit": "months",
+    "rate_or_buy_rate": "9.95%-11.5%",
+    "positions_raw": null,
+    "max_negative_days_per_month": null,
+    "min_deposits_per_month": null,
+    "avg_daily_balance_req": null,
+    "product_notes": "Equipment Finance Tier I. Min asset $15k. Financials at $350k.",
+    "max_nsf_per_month": null
+   },
+   {
+    "product_type": "Term Loan",
+    "min_fico": 675,
+    "min_tib_months": 24,
+    "min_monthly_revenue": null,
+    "min_annual_revenue": null,
+    "min_funding": 15000,
+    "max_funding": null,
+    "term_min": 48,
+    "term_max": 60,
+    "term_unit": "months",
+    "rate_or_buy_rate": "11%-15%",
+    "positions_raw": null,
+    "max_negative_days_per_month": null,
+    "min_deposits_per_month": null,
+    "avg_daily_balance_req": null,
+    "product_notes": "Equipment Finance Tier II. Financials at $175k.",
+    "max_nsf_per_month": null
+   },
+   {
+    "product_type": "Term Loan",
+    "min_fico": 650,
+    "min_tib_months": 24,
+    "min_monthly_revenue": null,
+    "min_annual_revenue": null,
+    "min_funding": 15000,
+    "max_funding": null,
+    "term_min": 36,
+    "term_max": 60,
+    "term_unit": "months",
+    "rate_or_buy_rate": "15%-25%",
+    "positions_raw": null,
+    "max_negative_days_per_month": null,
+    "min_deposits_per_month": null,
+    "avg_daily_balance_req": null,
+    "product_notes": "Equipment Finance Tier III. Down payment up to 20%. Financials at $150k.",
+    "max_nsf_per_month": null
+   }
+  ],
+  "prohibited_industries": [],
+  "restricted_industries": [
+   "Insurance",
+   "Credit Repair",
+   "Land/Water Vehicle Dealers",
+   "Finance/Investment",
+   "Government Services",
+   "Non-Profits accepting donations",
+   "Non-US Companies",
+   "Cell Phone Stores",
+   "CBD/Marijuana",
+   "Online Supplements",
+   "Auto Rental",
+   "Colleges/Universities"
+  ],
+  "industry_conditions": "Preferred: Healthcare, Specialty Trade Construction, Manufacturing, Automotive. High-Risk capped: Restaurants $150k, General Contractors $150k, Trucking $125k.",
+  "prohibited_states": [],
+  "state_conditions": null,
+  "competitor_payoff_raw": "Must net 50%; max 2 payoffs/$150k. 2nd Position: Max $100k/12mo with buy rate adder.",
+  "bankruptcy_rule": "Dismissed > 1 year.",
+  "liens_judgments_rule": "UCC on all deals.",
+  "required_docs_stips": "Tax Return >$100k. Financials/8821 >$200k. Equipment: app, invoice, 3mo statements.",
+  "submission_emails": [
+   "partner@kapitus.com",
+   "partnersupport@kapitus.com"
+  ],
+  "special_notes": "Sweet spot '7&7' (700+ FICO/7+yr). 2025: FICO lowered to 625 for 3+yr with overlays.",
+  "ambiguities": [
+   "TIB 12mo only with 700+ FICO/overlays; else 3+yr.",
+   "Neg days <10/3mo recorded 3/mo.",
+   "Main product buy rate not given."
+  ],
+  "key_quotes": [
+   "Min TIB 1-2yr (700+ overlays) or 3+yr",
+   "Min FICO 625+",
+   "Min Annual Sales $120k ($10k/mo)",
+   "Max Neg Days <10/3mo (avg 3/mo)",
+   "2nd Position Max $100k/12mo"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ },
+ {
+  "lender": "Libertas",
+  "source_files": [
+   "Libertas Guidelines.txt"
+  ],
+  "paper_grade": null,
+  "products": [
+   {
+    "product_type": "MCA",
+    "min_fico": 630,
+    "min_tib_months": 36,
+    "min_monthly_revenue": 150000,
+    "min_annual_revenue": null,
+    "min_funding": null,
+    "max_funding": 10000000,
+    "term_min": null,
+    "term_max": 12,
+    "term_unit": "months",
+    "rate_or_buy_rate": null,
+    "positions_raw": null,
+    "max_negative_days_per_month": null,
+    "min_deposits_per_month": 6,
+    "avg_daily_balance_req": null,
+    "product_notes": "Revenue-Based Financing (RBF). Revenue-Based Financing (RBF). Min deposit volume $150,000. No PG required. Max liens/rev 10%.",
+    "max_nsf_per_month": null
+   },
+   {
+    "product_type": "Term Loan",
+    "min_fico": 630,
+    "min_tib_months": 36,
+    "min_monthly_revenue": 250000,
+    "min_annual_revenue": null,
+    "min_funding": null,
+    "max_funding": 10000000,
+    "term_min": null,
+    "term_max": 24,
+    "term_unit": "months",
+    "rate_or_buy_rate": null,
+    "positions_raw": null,
+    "max_negative_days_per_month": null,
+    "min_deposits_per_month": 7,
+    "avg_daily_balance_req": null,
+    "product_notes": "Term Loan (WebBank). Min deposit volume $250,000. PG required. Min EBITDA 3%+, current ratio 0.7x.",
+    "max_nsf_per_month": null
+   }
+  ],
+  "prohibited_industries": [],
+  "restricted_industries": [],
+  "industry_conditions": "Funds almost all industries.",
+  "prohibited_states": [],
+  "state_conditions": null,
+  "competitor_payoff_raw": null,
+  "bankruptcy_rule": null,
+  "liens_judgments_rule": "Max Judgements and Tax Liens / Revenue 10% annual.",
+  "required_docs_stips": null,
+  "submission_emails": [],
+  "special_notes": "As of 06/24/2025. Up to $10 million. RBF and Term Loans.",
+  "ambiguities": [
+   "'Min Deposit Volume' monthly vs annual unclear.",
+   "Min per-deal funding not stated."
+  ],
+  "key_quotes": [
+   "Funding up to $10 million",
+   "RBF: FICO 630, TIB 3yr, 12mo term, deposit vol $150k, no PG",
+   "TL: 24mo, deposit vol $250k, PG, EBITDA 3%+",
+   "Max liens/rev 10% annual"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ },
+ {
+  "lender": "Lifetime",
+  "source_files": [
+   "Lifetime Guidelines.txt"
+  ],
+  "paper_grade": null,
+  "products": [
+   {
+    "product_type": "MCA",
+    "min_fico": null,
+    "min_tib_months": null,
+    "min_monthly_revenue": null,
+    "min_annual_revenue": null,
+    "min_funding": null,
+    "max_funding": null,
+    "term_min": null,
+    "term_max": null,
+    "term_unit": null,
+    "rate_or_buy_rate": null,
+    "positions_raw": "Max positions within last 30 days: 3. Min MCA history to fund 2nd+: 30 days",
+    "max_negative_days_per_month": null,
+    "min_deposits_per_month": null,
+    "avg_daily_balance_req": null,
+    "product_notes": "Max withhold varies: General 55%/preferred 35%, Construction 35%, Restaurant 55%, Healthcare 55%. High Risk requires MIN 300K AVG and 2nd position+. Restricted receivables: Residential A/R, Zelle/P2P, Factoring. No online banks.",
+    "max_nsf_per_month": null
+   }
+  ],
+  "prohibited_industries": [],
+  "restricted_industries": [
+   "Auto Sales",
+   "Residential Construction",
+   "Financial Services",
+   "Equine/Agricultural sales",
+   "Cannabis",
+   "Title agencies",
+   "Brokerage services",
+   "Solar",
+   "Non-Profits",
+   "Law Firms",
+   "Insurance",
+   "Real Estate Brokerages",
+   "Transportation"
+  ],
+  "industry_conditions": "High Risk require MIN 300K AVG and 2nd position+. Preferred: contractors (200K rev), Restaurants, Auto Repair, Healthcare, Manufacturing.",
+  "prohibited_states": [
+   "PR",
+   "HI"
+  ],
+  "state_conditions": "Restricted Locations: PR, Hawaii.",
+  "competitor_payoff_raw": "No funding behind active reverse. Max positions within 30 days: 3. Min MCA history to fund 2nd+: 30 days.",
+  "bankruptcy_rule": null,
+  "liens_judgments_rule": "Default must be >1 year with >1 Month satisfactory MCA history.",
+  "required_docs_stips": null,
+  "submission_emails": [],
+  "special_notes": "No funding behind active reverse consolidations. No online banks.",
+  "ambiguities": [
+   "No FICO/TIB/funding/term/rev minimums (except industry-specific 200K/300K).",
+   "PR/HI restricted.",
+   "Restricted receivable types not industries."
+  ],
+  "key_quotes": [
+   "HIGH RISK (MIN 300K AVG, 2nd position+)",
+   "Funding behind active reverse - No",
+   "Max Positions within 30 days - 3",
+   "Min MCA History to fund 2nd+ - 30 Days"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ },
+ {
+  "lender": "Merchant First",
+  "source_files": [
+   "Merchant First Guidelines.txt",
+   "Merchant First Guidelines 2.txt"
+  ],
+  "paper_grade": "C",
+  "products": [
+   {
+    "product_type": "MCA",
+    "min_fico": null,
+    "min_tib_months": 12,
+    "min_monthly_revenue": 50000,
+    "min_annual_revenue": null,
+    "min_funding": null,
+    "max_funding": null,
+    "term_min": null,
+    "term_max": 32,
+    "term_unit": "weeks",
+    "rate_or_buy_rate": null,
+    "positions_raw": "2nd & up (1st with MCA history, sweet spot 3rd+)",
+    "max_negative_days_per_month": 5,
+    "min_deposits_per_month": 5,
+    "avg_daily_balance_req": "1-3x daily payment",
+    "product_notes": "TIB 12-18 months. 5-7 deposits & $50k min rev. 30-120 payments. Weekly deal-by-deal, never weekly behind daily.",
+    "max_nsf_per_month": null
+   }
+  ],
+  "prohibited_industries": [],
+  "restricted_industries": [
+   "Non-Profits",
+   "Lawyers",
+   "CBD",
+   "Auto Sales",
+   "Auto Sales with floor plan",
+   "Real Estate Title Accounts",
+   "Trucking"
+  ],
+  "industry_conditions": "Trucking case-by-case: if not FedEx/Amazon, $500k/mo rev & 15+ trucks. Texas $100k min rev.",
+  "prohibited_states": [],
+  "state_conditions": "NOW FUNDING TEXAS ($100k min rev). FL,NY,GA,CA,KS: 4 months statements.",
+  "competitor_payoff_raw": null,
+  "bankruptcy_rule": null,
+  "liens_judgments_rule": null,
+  "required_docs_stips": "FL,NY,GA,CA,KS: 4 months statements.",
+  "submission_emails": [
+   "uw@merchantfirst.net",
+   "bmontesano@merchantfirst.net"
+  ],
+  "special_notes": "Direct Lender. Restricted lists differ across files.",
+  "ambiguities": [
+   "Restricted lists differ across 2 files.",
+   "TIB '1yr' vs '12-18 months'."
+  ],
+  "key_quotes": [
+   "Paper: C",
+   "Terms 32 weeks max",
+   "$50k minimum revenue",
+   "max 5 negative days/month",
+   "5-7 deposits & $50k min rev"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ },
+ {
+  "lender": "Merit BF",
+  "source_files": [
+   "Merit BF Guidelines.txt"
+  ],
+  "paper_grade": null,
+  "products": [
+   {
+    "product_type": "MCA",
+    "min_fico": 575,
+    "min_tib_months": 12,
+    "min_monthly_revenue": 25000,
+    "min_annual_revenue": null,
+    "min_funding": 10000,
+    "max_funding": 250000,
+    "term_min": 4,
+    "term_max": 12,
+    "term_unit": "months",
+    "rate_or_buy_rate": null,
+    "positions_raw": "1st & 2nd (occasional 3rds)",
+    "max_negative_days_per_month": null,
+    "min_deposits_per_month": null,
+    "avg_daily_balance_req": null,
+    "product_notes": "Ownership 51%. Over $100k additional stips. Tax Returns/AR deal-by-deal.",
+    "max_nsf_per_month": null
+   }
+  ],
+  "prohibited_industries": [
+   "Adult Entertainment",
+   "Attorneys/Law Firms",
+   "Auto Dealerships",
+   "Class 3 Weapon Dealers",
+   "Collection Agencies",
+   "Credit Repair",
+   "Event Ticket Sales",
+   "Investment Advisors",
+   "Financial Products",
+   "Gas Stations",
+   "Telemarketers",
+   "Non-Profit",
+   "Tax Agencies",
+   "Mortgage Lenders",
+   "Multi-Level Marketing",
+   "Oil Drilling",
+   "Pawn Shops",
+   "Publicly Traded",
+   "Real Estate",
+   "Stockbrokers",
+   "Title Loans",
+   "Travel Agencies",
+   "Online Home Based",
+   "Bail Bonds",
+   "Casino/Gambling",
+   "Auction Companies"
+  ],
+  "restricted_industries": [],
+  "industry_conditions": null,
+  "prohibited_states": [
+   "CA"
+  ],
+  "state_conditions": "California Business = Auto-Decline. California business = auto-decline.",
+  "competitor_payoff_raw": null,
+  "bankruptcy_rule": "Discharge at least 1 year. Multiple BK = Auto-Decline.",
+  "liens_judgments_rule": null,
+  "required_docs_stips": "Signed app 51% within 30 days. 3mo statements. Over $100k additional stips. Proof of ownership.",
+  "submission_emails": [],
+  "special_notes": "Homebased/Sole Prop/Non-Profit/3+ Current Advances = Auto-Decline.",
+  "ambiguities": [],
+  "key_quotes": [
+   "Min $10,000 / Max $250,000",
+   "Term 4-12 Months",
+   "Min TIB 1 year, Min rev $25,000",
+   "Min FICO 575",
+   "Positions 1st & 2nd (occasional 3rds)"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ },
+ {
+  "lender": "Newport Capital",
+  "source_files": [
+   "Newport Capital Guidelines.txt"
+  ],
+  "paper_grade": null,
+  "products": [
+   {
+    "product_type": "MCA",
+    "min_fico": null,
+    "min_tib_months": 9,
+    "min_monthly_revenue": 20000,
+    "min_annual_revenue": null,
+    "min_funding": null,
+    "max_funding": 250000,
+    "term_min": 7,
+    "term_max": 12,
+    "term_unit": "months",
+    "rate_or_buy_rate": "Risk-based. 3.5% orig, up to 10% commission",
+    "positions_raw": "1st position only (exceptions for 2nd on strong files)",
+    "max_negative_days_per_month": 3,
+    "min_deposits_per_month": 5,
+    "avg_daily_balance_req": "$2,000",
+    "product_notes": "Max 3 negative days/mo WITH overdraft protection; only 1/mo without. Soft pulls. Max 3 neg days/mo with overdraft protection; 1/mo without. No sole props. Construction capped $85k/9mo. Weekly ACH.",
+    "max_nsf_per_month": null
+   }
+  ],
+  "prohibited_industries": [
+   "Sole Proprietors",
+   "Consulting",
+   "Farms",
+   "Gas Stations",
+   "Adult Entertainment",
+   "Cannabis",
+   "Trucking/Logistics",
+   "Financial Services",
+   "Marketing Services",
+   "Real Estate",
+   "Nail Salons",
+   "Law Firms",
+   "Collection Agencies",
+   "Insurance",
+   "Auto Sales",
+   "Event Planners/Venues",
+   "Security",
+   "Entertainment",
+   "Funeral Homes",
+   "Home-Based Businesses"
+  ],
+  "restricted_industries": [],
+  "industry_conditions": "Construction capped $85k/9mo. No 2nds/payoffs on construction/contracting/landscaping/plumbing.",
+  "prohibited_states": [
+   "VA",
+   "UT"
+  ],
+  "state_conditions": null,
+  "competitor_payoff_raw": "Max 1 competitor consolidated. Stacked/history of stacking auto declined. Funded past 60 days auto declined. Net at least 65% after payoff.",
+  "bankruptcy_rule": "No open BK. Satisfied 6+ months.",
+  "liens_judgments_rule": null,
+  "required_docs_stips": "Contract requests via original approval thread.",
+  "submission_emails": [
+   "submissions@newportbc.com",
+   "kborth@newportbc.com"
+  ],
+  "special_notes": "Soft pulls. 3 prepay options. Commission same day.",
+  "ambiguities": [],
+  "key_quotes": [
+   "MCA 1st position only, 7-12mo, up to $250,000",
+   "Min TIB 9 months",
+   "Min monthly gross $20,000",
+   "ADB min $2,000",
+   "Net at least 65% after payoff"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ },
+ {
+  "lender": "Nexi",
+  "source_files": [
+   "Nexi Guidelines.txt"
+  ],
+  "paper_grade": null,
+  "products": [
+   {
+    "product_type": "MCA",
+    "min_fico": 550,
+    "min_tib_months": 12,
+    "min_monthly_revenue": 25000,
+    "min_annual_revenue": null,
+    "min_funding": 10000,
+    "max_funding": 75000,
+    "term_min": null,
+    "term_max": 250,
+    "term_unit": "days",
+    "rate_or_buy_rate": null,
+    "positions_raw": "1st-3rd",
+    "max_negative_days_per_month": 5,
+    "min_deposits_per_month": null,
+    "avg_daily_balance_req": null,
+    "product_notes": "MCA $10k-$75k. Stips: CC processing. Neg days no more than 15/3mo.",
+    "max_nsf_per_month": null
+   },
+   {
+    "product_type": "Reverse Consolidation",
+    "min_fico": 550,
+    "min_tib_months": 12,
+    "min_monthly_revenue": 25000,
+    "min_annual_revenue": null,
+    "min_funding": null,
+    "max_funding": null,
+    "term_min": null,
+    "term_max": 400,
+    "term_unit": "days",
+    "rate_or_buy_rate": null,
+    "positions_raw": "2-8",
+    "max_negative_days_per_month": 5,
+    "min_deposits_per_month": null,
+    "avg_daily_balance_req": null,
+    "product_notes": "Reverse Consolidation. No max funding. Min balances $20k. Wrap-in positions.",
+    "max_nsf_per_month": null
+   }
+  ],
+  "prohibited_industries": [
+   "Cannabis",
+   "Debt settlement",
+   "Trucking",
+   "Nail salons"
+  ],
+  "restricted_industries": [],
+  "industry_conditions": null,
+  "prohibited_states": [],
+  "state_conditions": "None restricted. Texas funded as LOC, min 675 credit.",
+  "competitor_payoff_raw": "Reverse positions 2-8. Wrap-in positions: Yes.",
+  "bankruptcy_rule": null,
+  "liens_judgments_rule": null,
+  "required_docs_stips": "MCA: CC processing. Reverse: Balance confirmation, CC processing.",
+  "submission_emails": [],
+  "special_notes": "Credit min 550, Texas (LOC) min 675.",
+  "ambiguities": [
+   "Neg days only '15/3mo' aggregate, no per-month."
+  ],
+  "key_quotes": [
+   "Credit Min 550",
+   "Neg Days no more than 15/3 months",
+   "Texas as LOC, 675 credit",
+   "MCA 1st-3rd, 250 days, $10k-$75k",
+   "Reverse min balances $20k, 2-8"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ },
+ {
+  "lender": "Ocean",
+  "source_files": [
+   "Ocean Guidelines.txt",
+   "Ocean Guidelines 2.txt"
+  ],
+  "paper_grade": null,
+  "products": [
+   {
+    "product_type": "MCA",
+    "min_fico": null,
+    "min_tib_months": null,
+    "min_monthly_revenue": 30000,
+    "min_annual_revenue": null,
+    "min_funding": 10000,
+    "max_funding": 4000000,
+    "term_min": null,
+    "term_max": 40,
+    "term_unit": "weeks",
+    "rate_or_buy_rate": "Buy as low as 1.30; 1.499=12pts down to 1.399=6pts",
+    "positions_raw": "2nd position+ (do not count SBFS/OnDeck/Idea/Bluevine as MCA). No 1st. Sweet spot 2nd-6th",
+    "max_negative_days_per_month": null,
+    "min_deposits_per_month": null,
+    "avg_daily_balance_req": null,
+    "product_notes": "Max $4M+ (up to $5MM+ trusted brokers). Daily/Weekly. Min 6 weeks current MCA payments. Fresh stacks (90 days) high risk.",
+    "max_nsf_per_month": null
+   }
+  ],
+  "prohibited_industries": [],
+  "restricted_industries": [
+   "Auto Sales",
+   "Religious Based Entities",
+   "Non-Profits"
+  ],
+  "industry_conditions": null,
+  "prohibited_states": [
+   "TX"
+  ],
+  "state_conditions": "Restricted: Texas.",
+  "competitor_payoff_raw": "2nd position+. No 1st accepted. Sweet spot 2nd-6th. Fresh stacks (90 days)=high risk. Last funding 75 days=higher risk.",
+  "bankruptcy_rule": null,
+  "liens_judgments_rule": null,
+  "required_docs_stips": null,
+  "submission_emails": [
+   "submissions@ocean-funding.com"
+  ],
+  "special_notes": "Competitive Matching offered.",
+  "ambiguities": [
+   "Max $4M+ recorded 4000000.",
+   "No hard upper position cap."
+  ],
+  "key_quotes": [
+   "Min Monthly Revenue $30,000",
+   "Min $10,000 / Max $4,000,000+",
+   "Up to 40 weeks",
+   "MCA Payment History 6 weeks = 2nd position+",
+   "Buy rates as low as 1.30"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ },
+ {
+  "lender": "Palisades Advance",
+  "source_files": [
+   "Palisades Advance - Guidelines.txt"
+  ],
+  "paper_grade": null,
+  "products": [
+   {
+    "product_type": "MCA",
+    "min_fico": null,
+    "min_tib_months": 12,
+    "min_monthly_revenue": 45000,
+    "min_annual_revenue": null,
+    "min_funding": 10000,
+    "max_funding": 2000000,
+    "term_min": null,
+    "term_max": 150,
+    "term_unit": "days",
+    "rate_or_buy_rate": "Up to 12 points",
+    "positions_raw": "2nd - 10th",
+    "max_negative_days_per_month": null,
+    "min_deposits_per_month": 5,
+    "avg_daily_balance_req": null,
+    "product_notes": "Max term 150 days. No credit checks/no FICO. Max NSF 5. Funds defaults with post-default history (not within 30 days). HOP case-by-case (max 60 days). Can fund with Reverses in place.",
+    "max_nsf_per_month": 5
+   }
+  ],
+  "prohibited_industries": [],
+  "restricted_industries": [
+   "Auto Sales w/o repair",
+   "Consulting/Marketing (case-by-case)",
+   "Visa/Passport Services",
+   "Law Firms (case-by-case)",
+   "Financial Services",
+   "Non-Profits",
+   "All Cash/Zelle Deposits",
+   "1 Truck Transportation"
+  ],
+  "industry_conditions": "Consulting/Marketing, Law Firms case-by-case. Auto Sales restricted w/o repair.",
+  "prohibited_states": [
+   "HI",
+   "AK",
+   "PR"
+  ],
+  "state_conditions": "Restricted: HI, AK, PR, Canada.",
+  "competitor_payoff_raw": "Can fund with Reverses in place. Indicate open advance balances.",
+  "bankruptcy_rule": null,
+  "liens_judgments_rule": null,
+  "required_docs_stips": "Signed app (30 days). 3mo statements PDF. MTD past 15th. Payback months on rev drop.",
+  "submission_emails": [
+   "UW@Palisadesadvance.com"
+  ],
+  "special_notes": "No FICO/no credit checks. Funds previous defaults.",
+  "ambiguities": [
+   "'TIB 1 Year' and 'Max NSF 5' run together in source."
+  ],
+  "key_quotes": [
+   "Positions 2nd - 10th",
+   "$10,000-$2,000,000",
+   "Min Monthly Revenue $45,000",
+   "Max Term 150 days, TIB 1 Year, Max NSF 5",
+   "No Credit Checks"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ },
+ {
+  "lender": "Purple Tree Funding",
+  "source_files": [
+   "Purple Tree Funding Guidelines.txt"
+  ],
+  "paper_grade": null,
+  "products": [
+   {
+    "product_type": "MCA",
+    "min_fico": 550,
+    "min_tib_months": 12,
+    "min_monthly_revenue": 20000,
+    "min_annual_revenue": null,
+    "min_funding": null,
+    "max_funding": null,
+    "term_min": null,
+    "term_max": null,
+    "term_unit": null,
+    "rate_or_buy_rate": "12 Points Commission",
+    "positions_raw": "1st to 4th Position",
+    "max_negative_days_per_month": 5,
+    "min_deposits_per_month": 5,
+    "avg_daily_balance_req": null,
+    "product_notes": "Ownership 51%. No prior defaults. No open BK. Same day funding. NSF/neg days 5/month.",
+    "max_nsf_per_month": 5
+   }
+  ],
+  "prohibited_industries": [
+   "Auto Sales",
+   "Attorneys/Law Firms",
+   "Gas Stations",
+   "Bail Bonds",
+   "Casinos",
+   "Trucking",
+   "Roofing/Solar Sale",
+   "Auction Companies"
+  ],
+  "restricted_industries": [],
+  "industry_conditions": null,
+  "prohibited_states": [
+   "VA",
+   "CA",
+   "UT",
+   "PR",
+   "TX"
+  ],
+  "state_conditions": null,
+  "competitor_payoff_raw": null,
+  "bankruptcy_rule": "No Open Bankruptcies.",
+  "liens_judgments_rule": null,
+  "required_docs_stips": "DL, VC, Proof of Ownership, Signed Contract, Decision Logic. App + 3mo statements.",
+  "submission_emails": [
+   "submissions@purpletreefunding.com"
+  ],
+  "special_notes": "No prior defaults. 'If we like a deal, we'll make an offer.'",
+  "ambiguities": [],
+  "key_quotes": [
+   "1st to 4th Position",
+   "Min TIB 1 Year",
+   "Min FICO 550",
+   "Monthly Revenue $20,000",
+   "NSFs/Neg Days 5 Per Month"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ },
+ {
+  "lender": "QFS",
+  "source_files": [
+   "QFS Guidelines.txt",
+   "QFS Guidelines 2.txt"
+  ],
+  "paper_grade": null,
+  "products": [
+   {
+    "product_type": "Reverse Consolidation",
+    "min_fico": 500,
+    "min_tib_months": 12,
+    "min_monthly_revenue": 30000,
+    "min_annual_revenue": null,
+    "min_funding": 30000,
+    "max_funding": 5000000,
+    "term_min": null,
+    "term_max": 16,
+    "term_unit": "months",
+    "rate_or_buy_rate": "as low as 1.25 buy",
+    "positions_raw": "Consolidate 2+ positions; no max positions",
+    "max_negative_days_per_month": 5,
+    "min_deposits_per_month": null,
+    "avg_daily_balance_req": "$1,000+",
+    "product_notes": "Cashflow Relief Consolidation (CRC). $30K-$5M. Up to 15-16mo. $30k min debt. Weekly. Discounts up to 60%. No waiting period after recent funding.",
+    "max_nsf_per_month": null
+   },
+   {
+    "product_type": "MCA",
+    "min_fico": 500,
+    "min_tib_months": 12,
+    "min_monthly_revenue": 30000,
+    "min_annual_revenue": null,
+    "min_funding": 5000,
+    "max_funding": 250000,
+    "term_min": 3,
+    "term_max": 10,
+    "term_unit": "months",
+    "rate_or_buy_rate": null,
+    "positions_raw": "Side By Side Funding",
+    "max_negative_days_per_month": 5,
+    "min_deposits_per_month": null,
+    "avg_daily_balance_req": "$1,000+",
+    "product_notes": "MCA $5K-$250K, 3-10mo. 10 points. <5 neg days 3mo avg and recent month.",
+    "max_nsf_per_month": null
+   }
+  ],
+  "prohibited_industries": [
+   "Gambling/Casinos",
+   "Pornography/Escorts",
+   "Jewelry",
+   "Law Firms/Legal",
+   "Auto Sales",
+   "Weapon Sales",
+   "Adult Entertainment"
+  ],
+  "restricted_industries": [
+   "Trucking (min 5 trucks, no home-based)"
+  ],
+  "industry_conditions": "Preferred: Medical, Trade Contractors, IT, Engineering, Manufacturing. Trucking min 5 trucks. No homebased.",
+  "prohibited_states": [],
+  "state_conditions": "Funds California and Texas.",
+  "competitor_payoff_raw": "Consolidate 2+ positions; no max. Locks in offer on original debt sheet.",
+  "bankruptcy_rule": "No open filings. Dismissed at least 1 year.",
+  "liens_judgments_rule": "No competitor judgment. <$200K tax liens.",
+  "required_docs_stips": "Signed app; 5 statements; EIN/SSN/address; debt schedule. Over $500K tax return. Manual login before first funding.",
+  "submission_emails": [
+   "customerservice@qfscapital.com",
+   "josh@qfscapital.com"
+  ],
+  "special_notes": "US citizen/PR; 51% ownership. Approval <3hr, funds 24hr.",
+  "ambiguities": [
+   "Term max 15mo (deck) vs 16mo (sheet).",
+   "Buy 1.25 CRC only.",
+   "Name QFS vs OFS (OCR)."
+  ],
+  "key_quotes": [
+   "Funding $30K-$5M, up to 15-16 Months, buy 1.25",
+   "MCA $5K-$250K, 3-10 Months",
+   "FICO at least 500",
+   "Operate at least 1 year",
+   "$30K min revenue/month"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ },
+ {
+  "lender": "Rapid Finance",
+  "source_files": [
+   "Rapid Finance Guidelines.txt"
+  ],
+  "paper_grade": null,
+  "products": [
+   {
+    "product_type": "Term Loan",
+    "min_fico": 600,
+    "min_tib_months": 24,
+    "min_monthly_revenue": 10000,
+    "min_annual_revenue": null,
+    "min_funding": 5001,
+    "max_funding": 600000,
+    "term_min": 4,
+    "term_max": 18,
+    "term_unit": "months",
+    "rate_or_buy_rate": null,
+    "positions_raw": "No more than 2 competitor payoffs",
+    "max_negative_days_per_month": null,
+    "min_deposits_per_month": null,
+    "avg_daily_balance_req": null,
+    "product_notes": "Loans 4-18mo. Min TIB 2yr (4yr for 15-18mo). Min sales $10k. No orig fee. Not in NJ,MT,NV,RI,VT,ND,SD.",
+    "max_nsf_per_month": null
+   },
+   {
+    "product_type": "MCA",
+    "min_fico": 600,
+    "min_tib_months": 24,
+    "min_monthly_revenue": 10000,
+    "min_annual_revenue": null,
+    "min_funding": 5001,
+    "max_funding": 600000,
+    "term_min": 4,
+    "term_max": 12,
+    "term_unit": "months",
+    "rate_or_buy_rate": null,
+    "positions_raw": "No more than 2 competitor payoffs",
+    "max_negative_days_per_month": null,
+    "min_deposits_per_month": null,
+    "avg_daily_balance_req": null,
+    "product_notes": "MCAs 4-12mo. Min sales $10k (credit card processing volume). Not in CT or VA.",
+    "max_nsf_per_month": null
+   },
+   {
+    "product_type": "LOC",
+    "min_fico": 600,
+    "min_tib_months": 24,
+    "min_monthly_revenue": 10000,
+    "min_annual_revenue": null,
+    "min_funding": 5001,
+    "max_funding": 55000,
+    "term_min": 6,
+    "term_max": 12,
+    "term_unit": "months",
+    "rate_or_buy_rate": "4% Draw Fee",
+    "positions_raw": "Up to 2 competitor balances may stay in place",
+    "max_negative_days_per_month": null,
+    "min_deposits_per_month": null,
+    "avg_daily_balance_req": null,
+    "product_notes": "LOC 6/9/12mo. Max $55k. No payoffs required.",
+    "max_nsf_per_month": null
+   }
+  ],
+  "prohibited_industries": [
+   "Adult Entertainment",
+   "Auto Dealers",
+   "Bail Bonds",
+   "Car Services",
+   "Casinos",
+   "Churches/Religious",
+   "Law Firms",
+   "Lending Services",
+   "Marijuana",
+   "Money Services/Virtual Currency",
+   "Nightclubs",
+   "Non-Profit",
+   "Collection Agencies",
+   "Debt Counseling",
+   "Multi-Level Marketing",
+   "Firearms",
+   "Flea Markets",
+   "Influencers",
+   "Property Management",
+   "Real Estate Agents",
+   "Real Estate Investors",
+   "Sanctioned Business",
+   "Trucking",
+   "Vape Shops"
+  ],
+  "restricted_industries": [
+   "Gas Stations",
+   "Insurance Agencies",
+   "Kiosks",
+   "Staffing Companies",
+   "Travel Agencies",
+   "Wireless Phone/Accessories"
+  ],
+  "industry_conditions": "Restricted need tax returns. Kiosks min 3yr TIB. Wireless need P&L/BS. Construction now accepted (flooring, contractors, roofing, plumbing, HVAC).",
+  "prohibited_states": [
+   "NJ",
+   "MT",
+   "NV",
+   "RI",
+   "VT",
+   "ND",
+   "SD",
+   "CT",
+   "VA"
+  ],
+  "state_conditions": "Loans not in NJ,MT,NV,RI,VT,ND,SD. MCAs not in CT,VA. CA/NY need 4mo processing statements. Product-specific: Loans excluded in NJ/MT/NV/RI/VT/ND/SD; MCAs excluded in CT/VA.",
+  "competitor_payoff_raw": "Loans/MCAs: no more than 2 competitor payoffs. Up to 65% proceeds to payoff (net 35%). LOCs: up to 2 balances stay. Renewal at 50% paid.",
+  "bankruptcy_rule": "No open BK; discharged 1yr+ with active trade line.",
+  "liens_judgments_rule": "Personal liens <=$150k. Business liens: <$105k no paperwork; $105-150k payment plan; >$150k unqualified.",
+  "required_docs_stips": "Signed app (30 days). Soft pulls. 3mo bank (+3mo processing for MCA). Client/landlord interviews >$200k. Financials >$200,001 new / >$250,001 renewal.",
+  "submission_emails": [],
+  "special_notes": "Partner Product Reference Guide 1/6/2025.",
+  "ambiguities": [
+   "TIB 2yr base, 4yr for 15-18mo loan.",
+   "Kiosks 3yr TIB."
+  ],
+  "key_quotes": [
+   "Min TIB 2yr (4yr 15-18mo)",
+   "Min FICO 600",
+   "Min Monthly Sales $10,000",
+   "Max Financing $600k (LOC $55k)",
+   "Net 35% of approved amount"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ },
+ {
+  "lender": "Reliance Funding",
+  "source_files": [
+   "Reliance Funding Guidelines.txt"
+  ],
+  "paper_grade": null,
+  "products": [
+   {
+    "product_type": "MCA",
+    "min_fico": 500,
+    "min_tib_months": 12,
+    "min_monthly_revenue": 100000,
+    "min_annual_revenue": null,
+    "min_funding": 25000,
+    "max_funding": 10000000,
+    "term_min": 3,
+    "term_max": 12,
+    "term_unit": "months",
+    "rate_or_buy_rate": "Starting at 1.28x",
+    "positions_raw": "MAX POSITION 7th",
+    "max_negative_days_per_month": null,
+    "min_deposits_per_month": null,
+    "avg_daily_balance_req": null,
+    "product_notes": "$25k-$10M, 3-12mo. Buy from 1.28x. Min rev $100k. FICO 500. Max position 7th. 5% orig fee.",
+    "max_nsf_per_month": null
+   }
+  ],
+  "prohibited_industries": [
+   "Cannabis",
+   "Check Cashing",
+   "Factored Trucking",
+   "Auto Sales",
+   "Specialty Law",
+   "Debt Consolidation",
+   "Bail Bond"
+  ],
+  "restricted_industries": [],
+  "industry_conditions": null,
+  "prohibited_states": [
+   "ND"
+  ],
+  "state_conditions": "NY/CA need 4 months statements.",
+  "competitor_payoff_raw": "MAX POSITION 7th.",
+  "bankruptcy_rule": null,
+  "liens_judgments_rule": null,
+  "required_docs_stips": "3mo statements (4 NY/CA), signed app. DL, VC.",
+  "submission_emails": [
+   "uw@reliancef.com"
+  ],
+  "special_notes": "As of 07/01/2026. LLC/Corp/LLP/Partnership/Sole Prop (if incorporated).",
+  "ambiguities": [],
+  "key_quotes": [
+   "ADVANCE $25,000-$10,000,000",
+   "3-12 months",
+   "BUY RATES from 1.28x",
+   "MIN MONTHLY REVENUE $100,000",
+   "FICO Min 500, MAX POSITION 7th, TIB 12 months"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ },
+ {
+  "lender": "Retro Advance",
+  "source_files": [
+   "Retro Advance Guidelines.txt"
+  ],
+  "paper_grade": null,
+  "products": [
+   {
+    "product_type": "MCA",
+    "min_fico": 525,
+    "min_tib_months": null,
+    "min_monthly_revenue": 20000,
+    "min_annual_revenue": null,
+    "min_funding": null,
+    "max_funding": 1000000,
+    "term_min": 28,
+    "term_max": 44,
+    "term_unit": "weeks",
+    "rate_or_buy_rate": null,
+    "positions_raw": "1st - 4th",
+    "max_negative_days_per_month": 5,
+    "min_deposits_per_month": null,
+    "avg_daily_balance_req": null,
+    "product_notes": "Min rev 20k. Max neg 5/mo. Up to $1mm. 28-44 week terms. Up to 12% commission.",
+    "max_nsf_per_month": null
+   }
+  ],
+  "prohibited_industries": [
+   "Auto sales",
+   "Bail bonds",
+   "Financial services",
+   "Real-estate",
+   "Gambling",
+   "Lawyers"
+  ],
+  "restricted_industries": [
+   "Trucking"
+  ],
+  "industry_conditions": "Trucking OK with UPS/FedEx/Amazon contracts.",
+  "prohibited_states": [],
+  "state_conditions": "All 50 states + Puerto Rico.",
+  "competitor_payoff_raw": "Pay off up to 3 balances up to 75k. Renewals/add-ons 25% paid in.",
+  "bankruptcy_rule": null,
+  "liens_judgments_rule": null,
+  "required_docs_stips": null,
+  "submission_emails": [],
+  "special_notes": "Funds satisfied defaults with ZBL/Satisfaction letter.",
+  "ambiguities": [
+   "'up to 75k balance' - per balance or total unclear."
+  ],
+  "key_quotes": [
+   "Min rev 20k",
+   "Max negatives 5 a month",
+   "1st - 4th",
+   "525 min fico",
+   "Pay off up to 3 balances up to 75k"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ },
+ {
+  "lender": "Rowan Advance",
+  "source_files": [
+   "Rowan Advance Guidelines.txt"
+  ],
+  "paper_grade": "B/C/D Paper",
+  "products": [
+   {
+    "product_type": "MCA",
+    "min_fico": null,
+    "min_tib_months": 36,
+    "min_monthly_revenue": 100000,
+    "min_annual_revenue": null,
+    "min_funding": 50000,
+    "max_funding": 1500000,
+    "term_min": 40,
+    "term_max": 54,
+    "term_unit": "weeks",
+    "rate_or_buy_rate": "1.27-1.32 buy",
+    "positions_raw": "2nd and 3rd positions",
+    "max_negative_days_per_month": 5,
+    "min_deposits_per_month": null,
+    "avg_daily_balance_req": null,
+    "product_notes": "B Paper. 40-54 weeks. 2nd/3rd positions. 50K-1.5MM. 3+ years.",
+    "max_nsf_per_month": null
+   },
+   {
+    "product_type": "MCA",
+    "min_fico": null,
+    "min_tib_months": 12,
+    "min_monthly_revenue": 100000,
+    "min_annual_revenue": null,
+    "min_funding": 50000,
+    "max_funding": 1000000,
+    "term_min": 20,
+    "term_max": 34,
+    "term_unit": "weeks",
+    "rate_or_buy_rate": "1.30-1.35 buy",
+    "positions_raw": "4th and 5th positions",
+    "max_negative_days_per_month": 5,
+    "min_deposits_per_month": null,
+    "avg_daily_balance_req": null,
+    "product_notes": "C Paper. 20-34 weeks. 4th/5th positions. 50K-1MM. 1+ years.",
+    "max_nsf_per_month": null
+   },
+   {
+    "product_type": "MCA",
+    "min_fico": null,
+    "min_tib_months": null,
+    "min_monthly_revenue": 100000,
+    "min_annual_revenue": null,
+    "min_funding": null,
+    "max_funding": 1000000,
+    "term_min": 12,
+    "term_max": 24,
+    "term_unit": "weeks",
+    "rate_or_buy_rate": "1.35 buy",
+    "positions_raw": null,
+    "max_negative_days_per_month": 5,
+    "min_deposits_per_month": null,
+    "avg_daily_balance_req": null,
+    "product_notes": "D Paper case-by-case. 12-24 weeks. Strong rev & AR.",
+    "max_nsf_per_month": null
+   }
+  ],
+  "prohibited_industries": [],
+  "restricted_industries": [
+   "Nail Salon",
+   "Financial",
+   "Legal",
+   "Auto Sales"
+  ],
+  "industry_conditions": "Preferred: Doctors/Dentist, Healthcare, Pharmacies, Restaurants, Gov't Contractors, Manufacturing.",
+  "prohibited_states": [],
+  "state_conditions": "All states welcome including NY.",
+  "competitor_payoff_raw": "Targeting clean 2nd positions and recently paid-off 1st. Follows Backd, Credibly, IOU, Kalamata, Kapitus, Itria, Libertas, Mulligan, Fora.",
+  "bankruptcy_rule": null,
+  "liens_judgments_rule": null,
+  "required_docs_stips": "EPA-ready welcome. Strong AR and consistent deposits.",
+  "submission_emails": [
+   "eli@rowanadvance.com"
+  ],
+  "special_notes": "Preferred $100K+ rev & 12+ months. Max 5 negative days. Avg deal $239,000.",
+  "ambiguities": [
+   "$100K rev stated as 'Preferred' and 'MINIMUM' - ambiguous.",
+   "No FICO stated.",
+   "D paper case-by-case."
+  ],
+  "key_quotes": [
+   "B Paper 1.27-1.32, 40-54 weeks, 2nd/3rd, 50K-1.5MM, 3+ years",
+   "C Paper 1.30-1.35, 20-34 weeks, 4th/5th, 1+ years",
+   "MINIMUM REVENUE $100,000",
+   "Max 5 negative days",
+   "Funding up to $1.5MM"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ },
+ {
+  "lender": "Smart Step",
+  "source_files": [
+   "Smart Step Guidelines.txt"
+  ],
+  "paper_grade": null,
+  "products": [
+   {
+    "product_type": "MCA",
+    "min_fico": null,
+    "min_tib_months": 24,
+    "min_monthly_revenue": null,
+    "min_annual_revenue": null,
+    "min_funding": null,
+    "max_funding": null,
+    "term_min": null,
+    "term_max": null,
+    "term_unit": null,
+    "rate_or_buy_rate": "1.33-1.37 sell (10 pts incl for new deals)",
+    "positions_raw": "No more than 2 open cash advances; cumulative balance <$100k",
+    "max_negative_days_per_month": null,
+    "min_deposits_per_month": 8,
+    "avg_daily_balance_req": "Avg deposits at least $10,000",
+    "product_notes": "Requires average bank DEPOSIT of $10,000+ with 8+ deposits/month (implies roughly $80k+/mo volume) and 1+ year of business ownership. Total Deposits Advance (TDA) and Credit Card Advance. Setup fee 1.5% (3% over $250k). TIB 2yr (cleaning 10yr). Avg deposits $10k+, 8+ deposits. No excessive overdrafts.",
+    "max_nsf_per_month": null
+   }
+  ],
+  "prohibited_industries": [
+   "Accounting/financial services/insurance",
+   "Advertising/marketing",
+   "Associations (nonprofit/political/religious)",
+   "Auto dealerships",
+   "Brokers",
+   "Building managers",
+   "Construction contractors",
+   "Consulting",
+   "Homebased AND Sole Prop",
+   "Internet-based only",
+   "Manufacturing (industrial)",
+   "Movie/video production",
+   "Nail Salons",
+   "Oil/gas/gas stations",
+   "Real estate/building managers",
+   "Security services",
+   "Staffing",
+   "Telecommunications",
+   "Trucking & Transportation"
+  ],
+  "restricted_industries": [
+   "Cleaning services"
+  ],
+  "industry_conditions": "Cleaning services must be in business at least 10 years.",
+  "prohibited_states": [],
+  "state_conditions": "U.S. businesses only.",
+  "competitor_payoff_raw": "No more than 2 open cash advances; cumulative balance <$100k.",
+  "bankruptcy_rule": null,
+  "liens_judgments_rule": null,
+  "required_docs_stips": "Each entity separate email. App (SSN/DOB/EIN/start date), 4 statements/processing statements PDF. Signed within 30 days.",
+  "submission_emails": [
+   "submissions@smartstepfunding.com",
+   "sales@smartstepfunding.com"
+  ],
+  "special_notes": "July 2026. No excessive overdraft days.",
+  "ambiguities": [
+   "No FICO stated.",
+   "No funding range or term."
+  ],
+  "key_quotes": [
+   "TIB at least 2 years (cleaning 10 years)",
+   "Avg deposits at least $10,000; 8+ deposits",
+   "No more than 2 open cash advances; <$100k",
+   "Yields 1.33-1.37 sell (10 pts incl)",
+   "Setup fee 3% over $250k"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ },
+ {
+  "lender": "Smarter Merchant",
+  "source_files": [
+   "Smarter Merchant Guidelines.txt"
+  ],
+  "paper_grade": "Prime & Subprime",
+  "products": [
+   {
+    "product_type": "MCA",
+    "min_fico": 600,
+    "min_tib_months": 60,
+    "min_monthly_revenue": 50000,
+    "min_annual_revenue": null,
+    "min_funding": 10000,
+    "max_funding": 350000,
+    "term_min": 6,
+    "term_max": 12,
+    "term_unit": "months",
+    "rate_or_buy_rate": "1.25-1.45",
+    "positions_raw": "Max 2 active advances",
+    "max_negative_days_per_month": null,
+    "min_deposits_per_month": 10,
+    "avg_daily_balance_req": "Max Holdback 25%",
+    "product_notes": "PRIME. $10k-$350k, 6-12mo. Up to 12pts. Max 2 advances. $50k rev. 5yr TIB. 600+ hard min. 10+ deposits. Max NSF/90 days 5, no consecutive.",
+    "max_nsf_per_month": null
+   },
+   {
+    "product_type": "MCA",
+    "min_fico": null,
+    "min_tib_months": 12,
+    "min_monthly_revenue": 75000,
+    "min_annual_revenue": null,
+    "min_funding": 5000,
+    "max_funding": 75000,
+    "term_min": 3,
+    "term_max": 6,
+    "term_unit": "months",
+    "rate_or_buy_rate": "1.35-1.55",
+    "positions_raw": "Max 4 active advances",
+    "max_negative_days_per_month": null,
+    "min_deposits_per_month": 10,
+    "avg_daily_balance_req": "Max Holdback 40%",
+    "product_notes": "SUBPRIME. $5k-$75k, 3-6mo. 8-10pts. Max 4 advances. $75k rev. 1yr TIB. No FICO min (manual review). Daily ACH only.",
+    "max_nsf_per_month": null
+   }
+  ],
+  "prohibited_industries": [
+   "Cannabis/CBD",
+   "Adult Entertainment",
+   "Crypto/Fintech",
+   "Legal/Attorney",
+   "Pawn Shops",
+   "Travel Agencies",
+   "Check Cashing",
+   "Auto Dealerships",
+   "Gas Stations",
+   "Real Estate",
+   "Recycling",
+   "Staffing Agencies",
+   "Insurance Agencies",
+   "Security Companies",
+   "Home-Based Sole Props"
+  ],
+  "restricted_industries": [
+   "Gyms/Fitness",
+   "Nail Salons",
+   "Bars & Nightclubs",
+   "Flooring",
+   "Daycare/Childcare",
+   "Construction & Contractors",
+   "Trucking & Transportation",
+   "Electricians & Plumbers"
+  ],
+  "industry_conditions": "Subprime-only: Gyms, Nail Salons, Bars, Flooring, Daycare. Construction/Trucking: $100k+ verified deposits, license/contracts required. Trucking needs Amazon/FedEx contracts.",
+  "prohibited_states": [],
+  "state_conditions": null,
+  "competitor_payoff_raw": "Prime max 2 active advances; Subprime max 4.",
+  "bankruptcy_rule": "Active bankruptcies not eligible.",
+  "liens_judgments_rule": null,
+  "required_docs_stips": "App + 3mo statements. DL, VC, bank verification. Tax returns/P&L at UW discretion.",
+  "submission_emails": [
+   "submissions@thesmartermerchant.com"
+  ],
+  "special_notes": "Direct funder est 2013. Effective 2026.",
+  "ambiguities": [
+   "Max NSFs per 90 days not per-month.",
+   "Subprime no hard FICO."
+  ],
+  "key_quotes": [
+   "PRIME $10k-$350k, 1.25-1.45, 6-12mo",
+   "SUBPRIME $5k-$75k, 1.35-1.55, 3-6mo",
+   "TIB 5+ yrs / 1+ yr",
+   "FICO 600+ hard / no minimum",
+   "Max NSFs/90 days 5"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ },
+ {
+  "lender": "Spartan",
+  "source_files": [
+   "Spartan Guidelines.txt"
+  ],
+  "paper_grade": null,
+  "products": [
+   {
+    "product_type": "MCA",
+    "min_fico": 500,
+    "min_tib_months": 12,
+    "min_monthly_revenue": 10000,
+    "min_annual_revenue": null,
+    "min_funding": null,
+    "max_funding": null,
+    "term_min": null,
+    "term_max": 15,
+    "term_unit": "months",
+    "rate_or_buy_rate": "Max upsell 12pts (15 qualified). Prepay 30d 1.06 to 210d 1.23",
+    "positions_raw": "Sweet Spot 1st, 2nd, 3rd, 600+ FICO",
+    "max_negative_days_per_month": null,
+    "min_deposits_per_month": null,
+    "avg_daily_balance_req": null,
+    "product_notes": "Min ownership 50%. Daily/Weekly/Bi-Weekly. Soft pull. Add-Ons >35% paid in. Funding hours to 6pm EST.",
+    "max_nsf_per_month": null
+   }
+  ],
+  "prohibited_industries": [
+   "Non-Profit & Civic",
+   "Religious Activities",
+   "Marijuana & Drug Dispensaries",
+   "Adult Services",
+   "Gambling & Gaming",
+   "Occult & Psychic",
+   "Firearms & Weapons",
+   "High-Risk Financial Services",
+   "Auction & Resale",
+   "Small Retail & Specialty Stores",
+   "Pool Services",
+   "Art Dealers",
+   "Gas Stations & Fuel",
+   "Transportation & Automotive Dealers",
+   "Vape & Tobacco Shops"
+  ],
+  "restricted_industries": [],
+  "industry_conditions": "Preferred: Medical, Manufacturing, Wine & Liquor Stores. Broad accepted list.",
+  "prohibited_states": [],
+  "state_conditions": null,
+  "competitor_payoff_raw": "Merchant netting at least 40% of advance.",
+  "bankruptcy_rule": "Bankruptcy > 2 years.",
+  "liens_judgments_rule": null,
+  "required_docs_stips": "DL, VC, Bank Verification.",
+  "submission_emails": [],
+  "special_notes": "Sole props allowed. OCR partially garbled.",
+  "ambiguities": [
+   "'Positions We Fund' garbled in OCR; only sweet spot legible.",
+   "Direct MCA buy rate not stated.",
+   "Total Withhold Reserve unreadable."
+  ],
+  "key_quotes": [
+   "Min TIB 12 months",
+   "Min FICO 500+",
+   "Min Revenue $10k/month",
+   "Up to 15 months",
+   "Netting at least 40% of advance",
+   "Bankruptcy > 2 years"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ },
+ {
+  "lender": "Specialty Capital",
+  "source_files": [
+   "Specialty Capital Guidelines.txt"
+  ],
+  "paper_grade": null,
+  "products": [
+   {
+    "product_type": "MCA",
+    "min_fico": 550,
+    "min_tib_months": 12,
+    "min_monthly_revenue": 25000,
+    "min_annual_revenue": null,
+    "min_funding": null,
+    "max_funding": 1250000,
+    "term_min": null,
+    "term_max": 15,
+    "term_unit": "months",
+    "rate_or_buy_rate": "Factor 1.15-1.45 (avg 1.39); std buy 1.30",
+    "positions_raw": "Up to 5 (prefer 1st-3rd)",
+    "max_negative_days_per_month": 3,
+    "min_deposits_per_month": null,
+    "avg_daily_balance_req": "~10% of monthly revenue",
+    "product_notes": "51% ownership. 12pt upsell. Zelle/Cash App not accepted for revenue. Max neg 3/mo (9/3mo). Prepay 15/10/5% at 30/60/90 days.",
+    "max_nsf_per_month": 3
+   },
+   {
+    "product_type": "LOC",
+    "min_fico": 550,
+    "min_tib_months": 18,
+    "min_monthly_revenue": 25000,
+    "min_annual_revenue": null,
+    "min_funding": null,
+    "max_funding": 200000,
+    "term_min": null,
+    "term_max": 14,
+    "term_unit": "months",
+    "rate_or_buy_rate": null,
+    "positions_raw": null,
+    "max_negative_days_per_month": 3,
+    "min_deposits_per_month": null,
+    "avg_daily_balance_req": null,
+    "product_notes": "'Specialty Flex' revolving credit. Max neg 2-3/mo. Other requirements shared with MCA.",
+    "max_nsf_per_month": 3
+   }
+  ],
+  "prohibited_industries": [],
+  "restricted_industries": [
+   "Nail Salons",
+   "Barbershops",
+   "Jewelry Stores",
+   "Car Dealerships",
+   "Law Firms (TIB >10yr only)",
+   "Adult Entertainment",
+   "Cannabis",
+   "Cell Phone Repair",
+   "Electrical Stores",
+   "Banking Institutions",
+   "Non-Profits",
+   "Real Estate Sales/Brokerage"
+  ],
+  "industry_conditions": "High Risk: Trucking (3+yr, $75k+, 3 power units, Amazon/FedEx/UPS); Construction (2+yr, $50k+, 5-6 deposits). Law firms TIB >10yr only.",
+  "prohibited_states": [],
+  "state_conditions": "Licensed in all 50 states.",
+  "competitor_payoff_raw": "Buyouts up to $50K ($75K Tier 1). No UCC upfront.",
+  "bankruptcy_rule": "Auto decline: recent BK (active or within 12mo).",
+  "liens_judgments_rule": "Auto decline: tax liens >20% monthly rev; open lawsuits/judgements/MCA defaults. No DataMerch.",
+  "required_docs_stips": "Streamlined <$100K: DL, VC, interview, 12mo bank verification. Advanced $150K+: tax returns, AR, financials $200K+.",
+  "submission_emails": [
+   "isosupport@specialtycapital.com"
+  ],
+  "special_notes": "Founded 2021. Approval 2-4 hrs. Credit below 525 auto decline. Sole Prop auto decline.",
+  "ambiguities": [
+   "Stips gap $100K-$150K.",
+   "Max neg '2-3' vs '3/mo'.",
+   "Min FICO 550 but auto-decline below 525.",
+   "Flex FICO/rev shared with MCA."
+  ],
+  "key_quotes": [
+   "Min Revenue $25K+ (Zelle/Cash App not accepted)",
+   "Factor 1.15-1.45 (avg 1.39)",
+   "Max Positions Up to 5 (prefer 1st-3rd)",
+   "Max neg 2-3 days",
+   "Max approval $1.25M",
+   "Credit Below 525 auto decline"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ },
+ {
+  "lender": "Trofeo Capital",
+  "source_files": [
+   "Trofeo Capital Guidelines.txt"
+  ],
+  "paper_grade": null,
+  "products": [
+   {
+    "product_type": "MCA",
+    "min_fico": null,
+    "min_tib_months": null,
+    "min_monthly_revenue": 25000,
+    "min_annual_revenue": null,
+    "min_funding": null,
+    "max_funding": null,
+    "term_min": null,
+    "term_max": 12,
+    "term_unit": "months",
+    "rate_or_buy_rate": null,
+    "positions_raw": null,
+    "max_negative_days_per_month": 5,
+    "min_deposits_per_month": null,
+    "avg_daily_balance_req": null,
+    "product_notes": "No max funding. Deals don't need pre-scrubbing.",
+    "max_nsf_per_month": null
+   }
+  ],
+  "prohibited_industries": [],
+  "restricted_industries": [
+   "used auto sales",
+   "credit repair",
+   "financial services"
+  ],
+  "industry_conditions": "Restricted: used auto sales, credit repair, financial services.",
+  "prohibited_states": [],
+  "state_conditions": "Funds Texas and New York deal-by-deal.",
+  "competitor_payoff_raw": "No defaults/judgments/lawsuits from other MCA companies. No debt relief.",
+  "bankruptcy_rule": "No open/recent bankruptcies.",
+  "liens_judgments_rule": "No defaults/judgments/lawsuits from other MCA companies.",
+  "required_docs_stips": null,
+  "submission_emails": [
+   "anthony@trofeocap.com",
+   "nick@trofeocap.com",
+   "erika@trofeocap.com"
+  ],
+  "special_notes": "All three contacts must be on all emails.",
+  "ambiguities": [],
+  "key_quotes": [
+   "Min monthly revenue $25,000",
+   "Max negative days/month 5",
+   "No maximum funding amount",
+   "Max term 12 months",
+   "Texas and New York deal-by-deal"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ },
+ {
+  "lender": "Velocity",
+  "source_files": [
+   "Velocity Guidelines.txt"
+  ],
+  "paper_grade": null,
+  "products": [
+   {
+    "product_type": "MCA",
+    "min_fico": 500,
+    "min_tib_months": 12,
+    "min_monthly_revenue": 20000,
+    "min_annual_revenue": null,
+    "min_funding": null,
+    "max_funding": 2000000,
+    "term_min": null,
+    "term_max": 12,
+    "term_unit": "months",
+    "rate_or_buy_rate": null,
+    "positions_raw": "1st - 4th Positions",
+    "max_negative_days_per_month": 3,
+    "min_deposits_per_month": 3,
+    "avg_daily_balance_req": null,
+    "product_notes": "51% ownership. Max withhold 30%. Max neg 2-3. Daily/Weekly/Custom. BK/Judgments/liens OK with docs. Home-based OK. Renewals 50% paid off.",
+    "max_nsf_per_month": null
+   }
+  ],
+  "prohibited_industries": [
+   "Bail Bonds",
+   "Gas Stations",
+   "Investment Firms",
+   "Law Firms",
+   "Travel Agencies",
+   "Logistics",
+   "Moving",
+   "Trucking",
+   "Nail/Salons",
+   "Lending Platforms",
+   "Real Estate",
+   "Staffing",
+   "Vape Shops",
+   "Pawn Shops",
+   "Construction (1st Position)",
+   "Religious Organizations",
+   "Vehicle/Auto Dealer"
+  ],
+  "restricted_industries": [],
+  "industry_conditions": "Construction prohibited in 1st position (allowed non-1st). Broad previously-funded list.",
+  "prohibited_states": [],
+  "state_conditions": "All 50 states; US businesses only.",
+  "competitor_payoff_raw": "Negative history with other MCA providers auto decline. Open BK with other MCAs auto decline.",
+  "bankruptcy_rule": "BK OK with documentation; Open BK with other MCAs auto decline.",
+  "liens_judgments_rule": "Judgment/Tax liens OK with documentation.",
+  "required_docs_stips": "VCG App, 3mo statements. DL, VC. $100,000+ additional financials.",
+  "submission_emails": [
+   "info@velocitycg.com"
+  ],
+  "special_notes": "Auto declines: <3 deposits, <$20k/mo, excessive returns/NSFs, below min FICO, excessive transfers, negative MCA history. Same-day. Up to 15% commission.",
+  "ambiguities": [
+   "Submission email not explicit (info@velocitycg.com).",
+   "Construction prohibited 1st pos but allowed otherwise."
+  ],
+  "key_quotes": [
+   "Up to $2 Million",
+   "1st - 4th Positions",
+   "Min 12 Months in Business",
+   "Min $20,000 Monthly Revenue",
+   "Min 500 FICO",
+   "Min 3 Deposits",
+   "Max Negative Days 2-3",
+   "Min 51% Ownership"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ },
+ {
+  "lender": "Vital Cap",
+  "source_files": [
+   "Vital Cap Guidelines.txt"
+  ],
+  "paper_grade": "B-C paper (focus 2nd-3rd position)",
+  "products": [
+   {
+    "product_type": "MCA",
+    "min_fico": 620,
+    "min_tib_months": 36,
+    "min_monthly_revenue": 15000,
+    "min_annual_revenue": null,
+    "min_funding": null,
+    "max_funding": 100000,
+    "term_min": null,
+    "term_max": 10,
+    "term_unit": "months",
+    "rate_or_buy_rate": null,
+    "positions_raw": "1st Position",
+    "max_negative_days_per_month": null,
+    "min_deposits_per_month": 5,
+    "avg_daily_balance_req": null,
+    "product_notes": "Preferred industries min $15k/mo; non-preferred (Construction, Landscaping, Auto Repair, Insurance, Law) min $70k/mo and no 1st position. 1st position: max $100K, 10mo, FICO 620, 3yr TIB, max NSF 3, 5 deposits, max remit 20%.",
+    "max_nsf_per_month": 3
+   },
+   {
+    "product_type": "MCA",
+    "min_fico": 520,
+    "min_tib_months": 12,
+    "min_monthly_revenue": 15000,
+    "min_annual_revenue": null,
+    "min_funding": null,
+    "max_funding": 400000,
+    "term_min": null,
+    "term_max": 12,
+    "term_unit": "months",
+    "rate_or_buy_rate": null,
+    "positions_raw": "2nd Position",
+    "max_negative_days_per_month": null,
+    "min_deposits_per_month": 5,
+    "avg_daily_balance_req": null,
+    "product_notes": "Preferred industries min $15k/mo; non-preferred (Construction, Landscaping, Auto Repair, Insurance, Law) min $70k/mo and no 1st position. 2nd position: max $400K, 12mo, FICO 520, 1yr TIB, max NSF 5, max remit 32%.",
+    "max_nsf_per_month": 5
+   },
+   {
+    "product_type": "MCA",
+    "min_fico": 520,
+    "min_tib_months": 12,
+    "min_monthly_revenue": 15000,
+    "min_annual_revenue": null,
+    "min_funding": null,
+    "max_funding": 400000,
+    "term_min": null,
+    "term_max": 12,
+    "term_unit": "months",
+    "rate_or_buy_rate": null,
+    "positions_raw": "3rd Position",
+    "max_negative_days_per_month": null,
+    "min_deposits_per_month": 5,
+    "avg_daily_balance_req": null,
+    "product_notes": "Preferred industries min $15k/mo; non-preferred (Construction, Landscaping, Auto Repair, Insurance, Law) min $70k/mo and no 1st position. 3rd position: max $400K, 12mo, FICO 520, 1yr TIB, max NSF 5, max remit 35%.",
+    "max_nsf_per_month": 5
+   }
+  ],
+  "prohibited_industries": [],
+  "restricted_industries": [
+   "Financial Institutions",
+   "Collection Agencies",
+   "Gas Stations",
+   "Used/New Auto Sales",
+   "Trucking",
+   "Non-for-Profit",
+   "Bail Bonds",
+   "Check-Cashing",
+   "Religious Entities",
+   "Real Estate Investment",
+   "Staffing",
+   "Traveling Agencies",
+   "Childcare",
+   "Oil Drilling"
+  ],
+  "industry_conditions": "Preferred: Restaurants, Wholesalers, Liquor, Retail, Medical, Manufacturers - min $15k avg. Non-preferred: Construction, Landscaping, Auto Repair, Insurance, Law Firm - min $70k avg, no 1st position.",
+  "prohibited_states": [
+   "UT",
+   "AK",
+   "HI"
+  ],
+  "state_conditions": "Restricted: UT, AK, HI (TX case-by-case). Restricted cities: NYC, LA, Miami.",
+  "competitor_payoff_raw": "Funding behind reputable funders. Info on outstanding balances required.",
+  "bankruptcy_rule": null,
+  "liens_judgments_rule": null,
+  "required_docs_stips": "Signed app, 3 statements + balances. DL, VC, bank verification, proof of ownership.",
+  "submission_emails": [
+   "submissions@vitalcapfund.com",
+   "lkhats@vitalcapfund.com"
+  ],
+  "special_notes": "51% ownership. ISO syndication up to 50%. Focus 2nd-3rd position B-C paper.",
+  "ambiguities": [
+   "FICO for non-preferred vs restricted not broken out.",
+   "Min rev $15k preferred / $70k non-preferred given as conditions."
+  ],
+  "key_quotes": [
+   "MAX FUNDED $100K/$400K/$400K",
+   "MAX TERM 10/12/12 MONTHS",
+   "MIN FICO 620/520/520",
+   "MIN TIB 3YR/1YR/1YR",
+   "MAX NSF 3/5/5",
+   "MAX REMIT 20%/32%/35%",
+   "Restricted: UT, AK, HI (TX case by case)"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ },
+ {
+  "lender": "Vox Funding",
+  "source_files": [
+   "Vox Funding Guidelines.txt"
+  ],
+  "paper_grade": "A-C risk class",
+  "products": [
+   {
+    "product_type": "MCA",
+    "min_fico": null,
+    "min_tib_months": 12,
+    "min_monthly_revenue": 10000,
+    "min_annual_revenue": null,
+    "min_funding": null,
+    "max_funding": 1500000,
+    "term_min": null,
+    "term_max": 24,
+    "term_unit": "months",
+    "rate_or_buy_rate": null,
+    "positions_raw": "1st position: up to 24 months",
+    "max_negative_days_per_month": 5,
+    "min_deposits_per_month": null,
+    "avg_daily_balance_req": null,
+    "product_notes": "1st position up to 24mo. Soft pull. Aggressive prepays. Daily/Weekly/Semi-Monthly. Negatives up to 5 days.",
+    "max_nsf_per_month": null
+   },
+   {
+    "product_type": "MCA",
+    "min_fico": null,
+    "min_tib_months": 12,
+    "min_monthly_revenue": 10000,
+    "min_annual_revenue": null,
+    "min_funding": null,
+    "max_funding": 1500000,
+    "term_min": null,
+    "term_max": 18,
+    "term_unit": "months",
+    "rate_or_buy_rate": null,
+    "positions_raw": "2nd position: up to 18 months",
+    "max_negative_days_per_month": 5,
+    "min_deposits_per_month": null,
+    "avg_daily_balance_req": null,
+    "product_notes": "2nd position up to 18mo. Will fund with 30-day gap.",
+    "max_nsf_per_month": null
+   },
+   {
+    "product_type": "MCA",
+    "min_fico": null,
+    "min_tib_months": 12,
+    "min_monthly_revenue": 10000,
+    "min_annual_revenue": null,
+    "min_funding": null,
+    "max_funding": 1500000,
+    "term_min": null,
+    "term_max": 15,
+    "term_unit": "months",
+    "rate_or_buy_rate": null,
+    "positions_raw": "3rd position: up to 15 months",
+    "max_negative_days_per_month": 5,
+    "min_deposits_per_month": null,
+    "avg_daily_balance_req": null,
+    "product_notes": "3rd position up to 15mo. Will fund with 30-day gap.",
+    "max_nsf_per_month": null
+   }
+  ],
+  "prohibited_industries": [],
+  "restricted_industries": [],
+  "industry_conditions": "Min rev $10K/month (higher industry-specific).",
+  "prohibited_states": [],
+  "state_conditions": null,
+  "competitor_payoff_raw": null,
+  "bankruptcy_rule": null,
+  "liens_judgments_rule": null,
+  "required_docs_stips": "Under $75K: ID, app, 4mo statements, bank login. $75K-$300K: 2nd/3rd with 30-day gap. Over $300K case-by-case: license, CC statements, financials, tax guard.",
+  "submission_emails": [],
+  "special_notes": "Aggressive custom prepays. A-C risk class, soft pull.",
+  "ambiguities": [
+   "Min FICO blank/cut off in source.",
+   "Min rev partially cut off.",
+   "Funding not broken out by position."
+  ],
+  "key_quotes": [
+   "Up to $1.5M",
+   "TIB 1 year",
+   "A-C risk class, soft pull",
+   "1st up to 24mo, 2nd up to 18mo, 3rd up to 15mo",
+   "Min revenue $10K/month",
+   "Negatives up to 5 days"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ },
+ {
+  "lender": "Wall",
+  "source_files": [
+   "Wall Guidelines.txt",
+   "Wall Guidelines 2.txt"
+  ],
+  "paper_grade": "A paper preferred with room for some B",
+  "products": [
+   {
+    "product_type": "MCA",
+    "min_fico": 600,
+    "min_tib_months": 12,
+    "min_monthly_revenue": 50000,
+    "min_annual_revenue": 600000,
+    "min_funding": 15000,
+    "max_funding": 2500000,
+    "term_min": 6,
+    "term_max": 15,
+    "term_unit": "months",
+    "rate_or_buy_rate": "Buy 1.17-1.35; ISO upsell 1-12%",
+    "positions_raw": "First Position: max 5 NSF/neg, 6-15mo",
+    "max_negative_days_per_month": 5,
+    "min_deposits_per_month": 5,
+    "avg_daily_balance_req": null,
+    "product_notes": "1st position. FICO 600. Min adjusted deposit vol $50k. Max 5 neg. Wall 2 states 1st pos term 16mo (conflict). 6-mo/180-day prepay.",
+    "max_nsf_per_month": 5
+   },
+   {
+    "product_type": "MCA",
+    "min_fico": 600,
+    "min_tib_months": 12,
+    "min_monthly_revenue": 50000,
+    "min_annual_revenue": 600000,
+    "min_funding": 15000,
+    "max_funding": 2500000,
+    "term_min": 6,
+    "term_max": 12,
+    "term_unit": "months",
+    "rate_or_buy_rate": "Buy 1.17-1.35",
+    "positions_raw": "Second Position: max 4 NSF/neg, 6-12mo. Do not fund past 2nd",
+    "max_negative_days_per_month": 4,
+    "min_deposits_per_month": 5,
+    "avg_daily_balance_req": null,
+    "product_notes": "2nd position. Do not fund past 2nd.",
+    "max_nsf_per_month": 4
+   }
+  ],
+  "prohibited_industries": [
+   "Non-Profit",
+   "Collection Agencies",
+   "Gambling",
+   "Financial Institutions",
+   "Jewelry Stores",
+   "Adult Entertainment",
+   "Check Cashing",
+   "Firearms",
+   "Staffing",
+   "Wholesalers of Electronics"
+  ],
+  "restricted_industries": [
+   "Petroleum",
+   "Travel",
+   "Garment",
+   "Furniture",
+   "Wireless Stores",
+   "Nutritional Supplements",
+   "Trucking",
+   "Auto Repair",
+   "Transportation",
+   "Used Auto Sales",
+   "Home Healthcare",
+   "Auto Parts",
+   "Wholesale Produce",
+   "Cannabis",
+   "New Auto Sales",
+   "Flooring",
+   "Recycling",
+   "Gas Stations",
+   "Construction"
+  ],
+  "industry_conditions": "Restricted-industry matrix (TIB / FICO / min monthly revenue): Petroleum 1.5yr/600/$250k; Travel 1.5yr/600/$200k; Garment 1.5yr/600/$150k; Furniture 1.5yr/600/$150k; Wireless Stores 1.5yr/600/$100k; Nutritional Supplements 1.5yr/600/$150k; Trucking 2yr/700/$150k (SAFER); Auto Repair 1yr/600/$75k; Transportation 2yr/650/$250k; Used Auto Sales 3yr/650/$400k; Home Healthcare 2yr/650/$125k; Auto Parts 1.5yr/600/$100k; Wholesale Produce 1.5yr/650/$250k; Cannabis 2yr/650/$500k (license + storefront, 1st position ONLY); New Auto Sales 3yr/650/$500k; Flooring 2yr/650/$250k (1st ONLY); Recycling 1.5yr/650/$250k (1st ONLY); Gas Stations 2yr/650/$250k (1st ONLY); Construction 1.5yr/625/$150k (AR aging >=$50k, AP >=$250k, WIP >=$500k). All other restricted industries: 1st & 2nd position.",
+  "prohibited_states": [
+   "TX"
+  ],
+  "state_conditions": "All 50 states incl AK/HI (Wall 2); TX back shortly. CA/NY require 4mo statements. CFDF thresholds various states. Texas paused (\"will be back shortly\").",
+  "competitor_payoff_raw": "Decline if debt collection/reverse consolidation relationships. Decline if revised payment schedule. No stacking funders who paid off our balance. Renewals 50% to review, 55% to fund.",
+  "bankruptcy_rule": "Ch7 1yr; Ch11 2yr; Ch12 auto decline; Ch13 1yr.",
+  "liens_judgments_rule": "Tax liens need payment plan/tax returns. Judgments higher risk; satisfaction may be requested.",
+  "required_docs_stips": "Signed app (30 days), 25% ownership (51% contracts), 3 statements (CA/NY 4). Business bank account only. Financials >=$300K. Debt schedule >=$500K.",
+  "submission_emails": [
+   "iso@wallfunding.com"
+  ],
+  "special_notes": "Commission by size 12%-5%. >3 ISOs in 30 days = decline. Funded within 45 days likely declined.",
+  "ambiguities": [
+   "Max term conflict 15mo vs 16mo (Wall 2).",
+   "Ownership 25% submissions/51% contracts.",
+   "'Max 15%/20%' notations unexplained."
+  ],
+  "key_quotes": [
+   "Min $15,000 / Max $2,500,000",
+   "6-15 months",
+   "Min FICO 600 (Experian)",
+   "1st Pos $50k/5 NSF/6-15mo; 2nd $50k/4 NSF/6-12mo",
+   "Do not fund past 2nd",
+   "Min Adjusted Deposit Vol $50,000; 600K annual"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ },
+ {
+  "lender": "Whitestone",
+  "source_files": [
+   "Whitestone Guidelines.txt"
+  ],
+  "paper_grade": "B-D Paper",
+  "products": [
+   {
+    "product_type": "MCA",
+    "min_fico": null,
+    "min_tib_months": null,
+    "min_monthly_revenue": 50000,
+    "min_annual_revenue": null,
+    "min_funding": 10000,
+    "max_funding": 5000000,
+    "term_min": null,
+    "term_max": 32,
+    "term_unit": "weeks",
+    "rate_or_buy_rate": null,
+    "positions_raw": "2nd Position+",
+    "max_negative_days_per_month": 6,
+    "min_deposits_per_month": null,
+    "avg_daily_balance_req": null,
+    "product_notes": "Up to 24/32 weeks (bigger longer). Min rev $50k (Trucking $300k+, Construction $200k+). 6 NSF/neg days.",
+    "max_nsf_per_month": 6
+   },
+   {
+    "product_type": "Reverse Consolidation",
+    "min_fico": null,
+    "min_tib_months": null,
+    "min_monthly_revenue": null,
+    "min_annual_revenue": null,
+    "min_funding": null,
+    "max_funding": 5000000,
+    "term_min": null,
+    "term_max": null,
+    "term_unit": null,
+    "rate_or_buy_rate": null,
+    "positions_raw": "Up to 10 positions",
+    "max_negative_days_per_month": 6,
+    "min_deposits_per_month": null,
+    "avg_daily_balance_req": null,
+    "product_notes": "Reverses up to $5M, up to 10 positions. Must include balances.",
+    "max_nsf_per_month": 6
+   }
+  ],
+  "prohibited_industries": [],
+  "restricted_industries": [],
+  "industry_conditions": "No restricted industries. Trucking $300k+; Construction $200k+.",
+  "prohibited_states": [],
+  "state_conditions": "Funds Texas on bigger deals.",
+  "competitor_payoff_raw": "Reverses must include balances.",
+  "bankruptcy_rule": null,
+  "liens_judgments_rule": null,
+  "required_docs_stips": null,
+  "submission_emails": [],
+  "special_notes": "B-D paper. MCA (2nd+) and reverses (up to 10 positions, up to $5M).",
+  "ambiguities": [
+   "Term '24/32 weeks' two values.",
+   "Reverse terms/rev not specified."
+  ],
+  "key_quotes": [
+   "B-D Paper",
+   "10k- 5 Million",
+   "Terms Up To 24/32 weeks",
+   "Min Revenue 50k (Trucking 300k+; Construction 200k+)",
+   "2nd Position+",
+   "6 NSF/Negative Days",
+   "We fund Texas on bigger deals"
+  ],
+  "position_tag": null,
+  "audit": {
+   "reviewed": true,
+   "pass_count": 2
+  }
+ }
+]
