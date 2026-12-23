@@ -40,7 +40,7 @@ svg{flex:none}
 .head h1{font-size:clamp(28px,4.2vw,44px);font-weight:700;overflow-wrap:anywhere}.head .sub{margin-top:9px;color:var(--mut)}
 .head .num{font-size:clamp(36px,5.4vw,60px);font-weight:700;font-variant-numeric:tabular-nums}.head .r{text-align:right}
 .facts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:var(--up);border-radius:12px;overflow:hidden}
-.fact{padding:14px 16px;text-align:left;border:0;border-radius:0;min-height:76px;font-weight:400;display:block;width:100%}
+.fact{padding:14px 16px;text-align:left;border:0;border-radius:0;min-height:76px;font-weight:400;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;width:100%}
 .fact span{display:block;font-size:13px;color:var(--mut);line-height:1.35;margin-bottom:3px}.fact b{font-weight:600;font-size:17px;overflow-wrap:anywhere}
 div.fact{cursor:default}.fact.blank b{color:var(--warn)}
 .edit{display:flex;gap:8px;align-items:end;margin-top:12px;flex-wrap:wrap}.edit label{flex:0 1 300px;font-size:14px;color:var(--mut)}.edit input{margin-top:4px;color:var(--ink)}
@@ -58,7 +58,7 @@ div.fact{cursor:default}.fact.blank b{color:var(--warn)}
 .det dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 14px;margin-top:12px}.det dt{font-size:13px;color:var(--mut)}.det dd{font-weight:600}
 .q{border-top:1px solid var(--ln);padding:15px 0}.q:first-of-type{border-top:0;padding-top:2px}.q h3{font-size:16px;font-weight:600;line-height:1.35}.q p{color:var(--mut);font-size:15px;margin:3px 0 11px}
 .q .in{display:flex;gap:8px;flex-wrap:wrap}.q .in input{width:170px}
-.kv{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid var(--ln)}.kv:first-of-type{border-top:0}.kv b{font-weight:500}.kv span{text-align:right}
+.kv{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid var(--ln)}.kv:first-of-type{border-top:0}.kv b{font-weight:500}.kv span{text-align:right}.kv small{display:block;font-size:14px;color:var(--mut);font-weight:400}.kv button{align-self:center;flex:none}.sub3{font-size:15px;margin-top:22px;color:var(--mut)}
 .len{list-style:none}.len li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:1px 12px;padding:12px 0;border-top:1px solid var(--ln);align-items:center}.len li:first-child{border-top:0;padding-top:2px}
 .len label{display:contents;cursor:pointer}.len input{width:19px;height:19px;margin:0;accent-color:var(--ac)}.len b{font-weight:600}.len .why{grid-column:2/-1;color:var(--mut);font-size:14px}
 .said{min-height:1.5em;font-size:14px;margin-top:8px;color:var(--ok)}
@@ -154,14 +154,15 @@ function sheet(p){const mx=Math.max(1,...p.months.map(m=>(m.total??m.so_far??0)+
   const nb=[p.months_counted?`Average of ${p.months_counted} month${p.months_counted>1?'s':''}`:'',p.own_transfers?`${usd(p.own_transfers)} a month of it moved in from their own accounts`:''].filter(Boolean).join('. ');
   return `<main class="w"><div class="head"><div><h1>${inl('name',p.name,'Unnamed deal')}</h1><p class="sub">${sub}</p></div>
 <div class="r"><div class="num">${p.revenue==null?'Not confirmed':usd(p.revenue)}</div><p class="m s">Average monthly revenue</p></div></div>
-<div class="facts">${fact('fico',p.fico)}${fact('open_for',p.open_for)}${fact('position_text',p.position_text)}${still('Average balance',p.average_balance==null?null:usd(p.average_balance))}${still('Days negative, worst month',p.worst_negative_days)}${still('Returned payments a month',p.returned_payments)}</div>
+<div class="facts">${fact('fico',p.fico)}${fact('open_for',p.open_for)}${fact('position_text',p.position_text)}${still('Average balance',p.average_balance==null?null:usd(p.average_balance))}${still('Negative days',p.worst_negative_days?`${p.worst_negative_days} at worst`:p.worst_negative_days)}${still('Returned payments',p.returned_payments?`${p.returned_payments} a month`:p.returned_payments)}</div>
 ${S.edit?`<form class="edit" data-f="edit"><label>${FACT[S.edit][0]}<input type="text" id="ed" value="${esc(p[S.edit==='position_text'&&!p.position_typed?'':S.edit]??'')}" placeholder="${FACT[S.edit][1]}"></label><button class="pri">Save</button><button type="button" data-a="noedit">Cancel</button></form>`:''}
 ${S.err?`<div class="strip"><span class="bad" role="alert">${esc(S.err)}</span></div>`:''}${S.note?`<div class="strip"><span>${esc(S.note)}</span></div>`:''}
 ${p.old_read?`<div class="strip"><span>An older version read this deal, so some numbers may be wrong.</span><button data-a="again" ${S.busy?'disabled':''}>${S.busy?'Reading it again':'Read it again'}</button></div>`:''}
 <div class="cols"><div><section><h2>Revenue by month</h2><div>${p.months.length?p.months.map(m=>month(m,mx)).join(''):'<p class="m">No statements yet.</p>'}</div>${nb?`<p class="s m" style="margin-top:10px">${esc(nb)}.</p>`:''}</section>
 ${p.todo.length?`<section><h2 class="warn">${p.todo.length} to check</h2><div>${p.todo.map(todo).join('')}</div></section>`:''}
 ${p.ask_note?`<section><h2>Ask the rep</h2><p class="m">${esc(p.ask_note)}</p><div class="acts" style="margin-top:12px"><button data-a="copy" data-k="ask_note">Copy the note</button></div>${said('ask_note')}</section>`:''}
-<section><h2>Advances already out</h2><div>${p.advances.length?p.advances.map(a=>`<div class="kv ${a.active?'':'m'}"><b>${esc(a.name)}</b><span class="n">${esc(a.pays)}${a.active?'':`, last seen in ${esc(a.last)}`}</span></div>`).join(''):'<p class="m">None seen on these statements.</p>'}</div></section></div>
+<section><h2>Advances already out</h2><div>${p.advances.length?p.advances.map(a=>`<div class="kv ${a.active?'':'m'}"><b>${esc(a.name)}${a.funded?`<small>${esc(a.funded)}</small>`:''}</b><span class="n">${esc(a.pays)}${a.active?'':`, last seen in ${esc(a.last)}`}</span></div>`).join(''):'<p class="m">None seen on these statements.</p>'}</div>
+${p.steady?.length?`<h3 class="sub3">Other steady payments</h3><div>${p.steady.map(a=>`<div class="kv"><b>${esc(a.name)}<small>${esc(a.pays)}</small></b><button data-a="ans" data-id="${esc(a.key)}" data-v="advance">Count as an advance</button></div>`).join('')}</div>`:''}</section></div>
 <div>${lenders(p)}<section><h2>Before it goes out</h2><p class="m s">${esc(p.still_check)}</p><div class="acts" style="margin-top:12px"><button data-a="copy" data-k="text">Copy the numbers</button>${p.answered?'<button data-a="clear">Undo my answers</button>':''}</div>${said('text')}
 <p class="s m">${[p.banks.join(' and '),p.accounts.length?`account${p.accounts.length>1?'s':''} ending ${p.accounts.join(', ')}`:''].filter(Boolean).map(esc).join(', ')}</p></section></div></div></main>`}
 

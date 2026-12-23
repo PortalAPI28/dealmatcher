@@ -76,14 +76,14 @@ def join(xs):
 
 def tidy(name):
     """'Panther Rock Capital Llc' -> 'Panther Rock Capital LLC'"""
-    s = re.sub(r'\b(Llc|Lp|Llp|Usa|Na|Sq|Ii|Iii)\b', lambda m: m.group(1).upper(), str(name or ''))
+    s = re.sub(r'\b(Llc|Lp|Llp|Usa|Na|Sq|Ii|Iii|Mcaf|Mca|Cfg)\b', lambda m: m.group(1).upper(), str(name or ''))
     return re.sub(r'(?<=\w )(Of|And|The|For)\b', lambda m: m.group(1).lower(), s).strip()
 
 def clean_payee(name):
     """'WEEKLY SQ ADVANCE Date Page 5 of 14 ACCOUNT #' -> 'Weekly SQ Advance'"""
     s = re.split(r'(?i)\s+(?:date page|id #|id trace|trace\b|id\b|des:|account #)', str(name or ''))[0]
     s = re.sub(r'(?i)^(?:business to business ach debit\s*-\s*|payment\s+|debits?\s+|ach\s+|purchase\s+)', '', s)
-    s = re.sub(r'\s+', ' ', s).strip(' -#*,.')
+    s = re.sub(r'(?:\s+(?:PPD|CCD|WEB|CTX|TEL))+$', '', re.sub(r'\s+', ' ', s)).strip(' -#*,.')
     if s and (s == s.upper() or s == s.lower()):
         s = ' '.join(w if len(w) <= 3 and w.isupper() and w not in ('THE', 'AND') else w.capitalize()
                      for w in s.split())
@@ -103,14 +103,14 @@ def _num(v):
 
 # ------------------------------- advances -------------------------------------
 def _advances(groups, marks, latest_full):
-    """-> (advances on the books, pulls to ask about)"""
+    """-> (advances on the books, pulls to ask about, other steady pulls)"""
     merged = {}
     for g in groups or []:
         if not isinstance(g, dict) or g.get('key') == '__checks__':
             continue
         nm = clean_payee(g.get('funder') or g.get('name'))
         h = merged.setdefault(nm.lower(), dict(name=nm, keys=[], n=0, amounts=[], freq=None,
-                                               last=0, funder=False, mark=None, months={}))
+                                               last=0, funder=False, mark=None, months={}, steady=None))
         h['keys'].append(g.get('key'))
         h['n'] += g.get('occurrences') or 0
         if g.get('avg_amount'):
@@ -119,8 +119,10 @@ def _advances(groups, marks, latest_full):
             h['months'][pk] = h['months'].get(pk, 0) + (e.get('count') or 0)
             h['last'] = max(h['last'], int(pk))
         h['funder'] = h['funder'] or bool(g.get('funder'))
+        if g.get('cadence') and g.get('usual_amount'):
+            h['steady'] = (g['cadence'], g['usual_amount'])
         h['mark'] = h['mark'] or marks.get(g.get('key'))
-    on, ask = [], []
+    on, ask, steady = [], [], []
     for h in merged.values():
         mx = max(h['months'].values() or [0])
         h['freq'] = ('daily' if mx >= 12 else 'weekly' if mx >= 3 else 'biweekly' if mx == 2
@@ -136,8 +138,27 @@ def _advances(groups, marks, latest_full):
         elif (_ADVANCEY.search(h['name']) and not _NOT_ADVANCE.search(h['name'])
               and h['n'] >= 3 and (h['amount'] or 0) >= 100):
             ask.append(h)
+        elif (h['steady'] and h['active'] and h['steady'][1] >= 100
+              and not _NOT_ADVANCE.search(h['name'])):
+            # the same amount every week or every day, to a name nobody knows:
+            # listed, so an advance under an odd name is never silent
+            h['pays'] = f"{cents(h['steady'][1])} {_PER[h['steady'][0]]}"
+            steady.append(h)
     on.sort(key=lambda h: (not h['active'], -(h['amount'] or 0)))
-    return on, ask
+    steady.sort(key=lambda h: -h['steady'][1])
+    return on, ask, steady[:5]
+
+_PLAIN = {'the', 'and', 'llc', 'inc', 'corp', 'ltd', 'capital', 'funding', 'financial', 'group',
+          'business', 'services', 'service', 'company', 'bank', 'advance', 'merchant', 'cash'}
+
+def _paid_back(credit, on):
+    """The advance on the books that this credit came from, or None: the same
+    name put money in and is taking steady payments out."""
+    words = {w for w in re.findall(r'[a-z]{4,}', str(credit.get('name') or '').lower()) if w not in _PLAIN}
+    for h in on:
+        if h['active'] and words & set(re.findall(r'[a-z]{4,}', h['name'].lower())):
+            return h
+    return None
 
 # ------------------------------- lenders --------------------------------------
 def _lender_row(r):
@@ -255,16 +276,24 @@ def build(deal, groups=None, lenders=None, answers=None, marks=None, current_eng
                 if m.get('in_headline') or (conflict and pick):
                     e['in_avg'] = True
 
+    latest_full = max((pk for pk, e in by.items() if not e['partial']), default=0)
+    advances, pulls, steady = _advances(groups, marks or {}, latest_full)
+
     # ---- large credits: left out until someone says they are sales ----
     for c in credits:
         e, k = by.get(c.get('period')), credit_key(c)
         if not e or not e['known']:
             continue
-        v = ans.get(k)
+        back = _paid_back(c, advances)
+        v = ans.get(k) or ('advance' if back else None)
         who = tidy(c.get('name')) or 'an unnamed sender'
         if v != 'sales':
             e['total'] -= c['amount']
-            e['left_out'].append(dict(name=who, amount=c['amount'], decided=(v == 'advance')))
+            e['left_out'].append(dict(name=who, amount=c['amount'], decided=(v == 'advance'),
+                                      back=(back['pays'] if back and not ans.get(k) else None)))
+        if back and v == 'advance':
+            back['funded'] = f"{money(c['amount'])} in on {c.get('date')}"
+
         if not v:
             todo.append(dict(key=k, period=c['period'], file=c.get('file'), sha=shas.get(c.get('file')),
                              title=f"Is this {money(c['amount'])} an advance?",
@@ -323,8 +352,6 @@ def build(deal, groups=None, lenders=None, answers=None, marks=None, current_eng
                             options=[[l4, f"{nm or 'No name'}, ending {l4}"] for l4, nm in names[:4]]
                                     + [['all', 'Add them all together']]))
 
-    latest_full = max((m['period'] for m in months if not m['partial']), default=0)
-    advances, pulls = _advances(groups, marks or {}, latest_full)
     for h in pulls:
         todo.append(dict(key='pull:' + '|'.join(h['keys']), title=f"Is {h['name']} a cash advance?",
                          text=f"They paid it {h['n']} times, {h['pays']}. If it is, it adds one to the position.",
@@ -464,7 +491,8 @@ def build(deal, groups=None, lenders=None, answers=None, marks=None, current_eng
             lines.append("It's older than the months in the average.")
         for x in m['left_out']:
             lines.append(f"Leaves out {money(x['amount'])} from {x['name']}"
-                         + (', which you marked as an advance.' if x['decided'] else ' until you decide.'))
+                         + (f", because it takes {x['back']} back." if x.get('back')
+                            else ', which you marked as an advance.' if x['decided'] else ' until you decide.'))
         if m['own'] >= 1:
             lines.append(f"Includes {money(m['own'])} moved in from their own accounts.")
         files, seen = [], set()
@@ -493,7 +521,9 @@ def build(deal, groups=None, lenders=None, answers=None, marks=None, current_eng
         deposits=(round(sum(deps) / len(deps)) if deps else None),
         banks=banks, accounts=accts, months=out_months,
         advances=[dict(name=h['name'], pays=h['pays'], active=h['active'], keys=h['keys'],
+                       funded=h.get('funded'),
                        last=period_name(h['last']) if h['last'] else None) for h in advances],
+        steady=[dict(name=h['name'], pays=h['pays'], key='pull:' + '|'.join(h['keys'])) for h in steady],
         todo=todo, stops=stops, override=override, pass_note=note, ask_note=ask_note,
         still_check="Judgments, past defaults and background aren't in the statements, so the rep still checks those.",
         lenders=(fit if show else []), close=(close if show else []), lenders_total=total,

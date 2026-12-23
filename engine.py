@@ -17,7 +17,7 @@ import re, os, subprocess, tempfile, shutil, hashlib
 import datetime as _dt
 from collections import defaultdict, Counter
 
-ENGINE_VERSION = "3.9.0"
+ENGINE_VERSION = "3.9.1"
 
 # ============================ text extraction + OCR ============================
 # v3.7.9 — some banks (the NWFCU credit-union family) print every amount with
@@ -30,8 +30,22 @@ ENGINE_VERSION = "3.9.0"
 # reader — scans, boxes, itemizer, daily tables — sees one canonical form.
 _CURRENCY_GAP = re.compile(r'([-−(]?\$)[ \t]{1,3}(?=[\d.])')
 
+# v3.9.1 - one family of community-bank cores letter-spaces its section titles
+# between rules: "____  D E P O S I T S   A N D   A D D I T I O N S  ____"
+# (Bank Independent, Southern Rock 2026-12-23). No section pattern can match
+# that, so the statement had no credit side, no debit side and no daily
+# balances: the $47,500 advance wire, both weekly pulls and the negative-day
+# count were all missing. The title is rewritten as "Deposits and additions".
+_SPACED_TITLE = re.compile(r'(?m)^[ \t]*_*[ \t]*((?:[A-Z][ \t]+){7,}[A-Z])[ \t]*_*[ \t]*$')
+
+def _close_spaced_title(m):
+    words = re.sub(r'(?<=[A-Z])[ \t](?=[A-Z])', '', m.group(1)).split()
+    return ' '.join(words).capitalize()
+
 def _glue_currency(t):
-    return _CURRENCY_GAP.sub(r'\1', t) if t else t
+    if not t:
+        return t
+    return _SPACED_TITLE.sub(_close_spaced_title, _CURRENCY_GAP.sub(r'\1', t))
 
 def _pdftotext(pdf):
     try:
@@ -189,6 +203,40 @@ def repair_shifted_labels(t):
             out.append(tok)
     return ''.join(out), n
 
+_APP_KEYS = ('business', 'industry', 'state', 'fico', 'start_date', 'requested')
+
+def _app_fields_read(t):
+    try:
+        a = parse_app(t)
+    except Exception:
+        return 0
+    return sum(1 for k in _APP_KEYS if a.get(k))
+
+def _ocr_document(pdf):
+    """Read the page as a picture; an application gets the form-tuned pass too
+    (see the v3.7.9 note in extract_text)."""
+    ocr = _ocr(pdf)
+    if ocr and app_signals(ocr):
+        ocr_form = _ocr(pdf, psm='3')
+        if ocr_form and _form_label_count(ocr_form) > _form_label_count(ocr):
+            ocr = ocr_form
+    return ocr
+
+def app_second_look(pdf, t):
+    """-> (text, True) when reading an application as a picture finds more of
+    its answers than its text layer gave, else (t, None).
+
+    v3.9.1, Southern Rock 2026-12-23: the PDF draws its labels in a font
+    shifted by 29 and the typed answers in fonts with no letter map at all.
+    repair_shifted_labels() rescued the labels, so the file passed as readable
+    and as an application, and every answer on it came back blank."""
+    if not t or not is_application(t) or _app_fields_read(t) > 2:
+        return t, None
+    ocr = _ocr_document(pdf)
+    if ocr and is_application(ocr) and _app_fields_read(ocr) > _app_fields_read(t):
+        return ocr, True
+    return t, None
+
 def extract_text(pdf):
     """Return (text, used_ocr). Chooses by QUALITY, never by length (v1 bug: a long
     garbage font layer beat short clean OCR and silently destroyed whole deals)."""
@@ -201,8 +249,9 @@ def extract_text(pdf):
         if ndec:
             t = t2
     if not _looks_gibberish(t):
-        return t, False
-    ocr = _ocr(pdf)
+        t2, seen = app_second_look(pdf, t)
+        return t2, bool(seen)
+    ocr = _ocr_document(pdf)
     # v3.7.9 — scanned APPLICATIONS get a second OCR pass in auto-layout mode.
     # The statement-tuned single-block mode (psm 6) drops whole lines from
     # multi-column forms: on the Ruby Capital application it lost the entire
@@ -212,10 +261,6 @@ def extract_text(pdf):
     # only runs when the first pass already looks like an application, and the
     # richer text (more form labels recognized) wins. Applications are 1-3
     # pages — the extra pass costs a second or two, statements never pay it.
-    if ocr and app_signals(ocr):
-        ocr_form = _ocr(pdf, psm='3')
-        if ocr_form and _form_label_count(ocr_form) > _form_label_count(ocr):
-            ocr = ocr_form
     if ocr and _quality(ocr) > _quality(t):
         return ocr, True
     # v3.7.0: pdftotext came back empty OR gibberish and OCR produced nothing
@@ -3150,6 +3195,20 @@ def _day_grouped_rows(text):
     except Exception:
         return None
 
+# v3.9.1 - the letter-spaced cores wrap a row across a page break: the wire's
+# sender is on page 1 and its reference on page 2, with the whole page heading
+# in between. When the same section simply continues, the heading is lifted out
+# so the row keeps its own words. Only these cores print this exact shape.
+_CONT_TITLE = r'(?:Deposits and additions|Withdrawals and deductions)'
+_CONT_TOP = re.compile(r'\n[ \t\n]*\f(?:[^\n]*\n){1,16}?[^\n]*\(Continued\)[ \t]*\n'
+                       r'(?:[ \t]*\n)*(' + _CONT_TITLE + r')[ \t]*\n[ \t]*Date[ \t]+Description[^\n]*\n')
+
+def _join_page_breaks(text):
+    def fix(m):
+        before = re.findall(r'(?m)^' + _CONT_TITLE + r'[ \t]*$', text[:m.start()])
+        return '\n\f' if before and before[-1].strip() == m.group(1) else m.group(0)
+    return _CONT_TOP.sub(fix, text)
+
 def itemize_transactions(text, expected_gross=None):
     """Generic deterministic transaction itemizer for the transaction table.
 
@@ -3192,6 +3251,7 @@ def itemize_transactions(text, expected_gross=None):
     try:
         if not text:
             return out
+        text = _join_page_breaks(_glue_currency(text))   # stored texts may predate v3.9.1
         # v3.7.0: the file's printed summary box rides along (single-account
         # files only — a combined statement has one box per account and the
         # per-section control totals already cover it)
@@ -6578,6 +6638,9 @@ def is_application(t):
 # Fun101825860062" +$143,906; recurring "Diversified Lend ACH Paymen"
 # credits) and neither was recognized, so the deposits looked like revenue
 # with no stacking flag at all.
+# v3.9.1: an ACH company name is 16 characters at most, so a bank prints
+# "EXPANSION CAPITA" and "FORWARD FINANCIN" - the cut forms count too. 'mcaf'
+# added (Southern Rock: $47,500 in on 11/05, $1,748.75 a week out from 11/12).
 # v3.9.0: 'fintap' added - a weekly pull on the Whitehall Hotel statements that
 # was on every page and never named.
 # fix1b: NO bare 'diversified' — the word alone is an ordinary business name
@@ -6587,12 +6650,12 @@ def is_application(t):
 # those ARE real funder names — and the originator/own-name guards in the
 # analyze() tagger handle merchants whose own name collides (deal7: DoorDash
 # payouts to EL TORRO 1 LLC carried 'torro' only in the DES:/INDN: payload).
-FUNDERS = (r'(?i)\b(ondeck|on deck capital|forward financing|fundbox|kabbage|square capital|mulligan funding|'
+FUNDERS = (r'(?i)\b(ondeck|on deck capital|forward financing?|fundbox|kabbage|square capital|mulligan funding|'
            r'credibly|kalamata|libertas|fora financial|kapitus|rapid finance|everest business|ebf holdings|'
            r'cfg merchant|fundworks|vader|byzfunder|idea financial|parkview advance|slate advance|'
            r'headway capital|bluevine|torro|reliant funding|revenued|newco capital|lendini|samson|velocity capital|'
-           r'highland ?hill ?(?:cap(?:ital)?)?|avion funding|avion|fox funding|funding metrics|expansion capital|headwaycapital|'
-           r'mca servicing|diversified\s+lend\w*|diversified\s+capital|fintap)\b')
+           r'highland ?hill ?(?:cap(?:ital)?)?|avion funding|avion|fox funding|funding metrics|expansion capital?|headwaycapital|mcaf|'
+           r'mca servicing|diversified\s+lend\w*|diversified\s+capi(?:t|ta|tal)?|fintap)\b')
 
 # ---- funder hygiene (v2.5.0): the AI's freeform "advance companies seen" list was
 # passed straight to the Alerts panel, so credit-card payments ("Capital One
@@ -6623,6 +6686,8 @@ def _canon_funder(name):
                 'avion funding' if c.startswith('avion') else
                 'on deck capital' if c == 'ondeck' else
                 'headway capital' if c == 'headwaycapital' else
+                'expansion capital' if c.startswith('expansion') else
+                'forward financing' if c.startswith('forward') else
                 # v3.7.0: "Diversified Lend" / "Diversified Lending" /
                 # "Diversified Capital" are ONE funder (fix1b: bare
                 # "Diversified" no longer matches — see FUNDERS)
@@ -6913,6 +6978,34 @@ def _recurring_funder(name, key, learned_rules=None):
             return kk
     return None
 
+def _usual(pulls):
+    """-> (the amount most of these pulls share or None, 'weekly'|'daily'|None).
+    pulls: [(period_key, printed date, amount)]. The cadence is read from the
+    gaps between the same-amount pulls, never from how many a month holds."""
+    amts = Counter(round(a, 2) for _pk, _d, a in pulls)
+    if not amts:
+        return None, None
+    amt, n = amts.most_common(1)[0]
+    if n < 2 or n < 0.5 * len(pulls):
+        return None, None
+    days = set()
+    for pk, d, a in pulls:
+        m = re.match(r'\s*(\d{1,2})[/-](\d{1,2})', str(d or ''))
+        if round(a, 2) != amt or not m or not pk:
+            continue
+        mo, dy, yr = int(m.group(1)), int(m.group(2)), int(pk) // 100
+        yr += 1 if (int(pk) % 100 == 12 and mo == 1) else -1 if (int(pk) % 100 == 1 and mo == 12) else 0
+        try:
+            days.add(_dt.date(yr, mo, dy))
+        except ValueError:
+            pass
+    days = sorted(days)
+    gaps = sorted((b - a).days for a, b in zip(days, days[1:]))
+    if len(gaps) < 2:
+        return amt, None
+    mid = gaps[len(gaps) // 2]
+    return amt, ('daily' if mid <= 3 else 'weekly' if 6 <= mid <= 8 else None)
+
 def recurring_groups(file_tables, months_by_file, learned_rules=None,
                      summary_rows=None):
     """Group recurring DEBITS across a deal's transaction tables, by month.
@@ -6986,6 +7079,7 @@ def recurring_groups(file_tables, months_by_file, learned_rules=None,
                     if _hk:
                         g['_hint'] = _hc
                 g['_amts'].append(abs(amt))
+                g.setdefault('_pulls', []).append((pk, t.get('date'), abs(amt)))
                 g['occurrences'] += 1
                 if pk:
                     e = g['months'].setdefault(str(pk), dict(count=0, total=0.0))
@@ -7046,6 +7140,7 @@ def recurring_groups(file_tables, months_by_file, learned_rules=None,
                 continue
             h['_paths'].append(g['_name'])
             h['_amts'] += g['_amts']
+            h.setdefault('_pulls', []).extend(g.get('_pulls') or [])
             h['occurrences'] += g['occurrences']
             for mk_, e in g['months'].items():
                 he = h['months'].setdefault(mk_, dict(count=0, total=0.0))
@@ -7067,12 +7162,17 @@ def recurring_groups(file_tables, months_by_file, learned_rules=None,
                 sd = (sum((x - mean) ** 2 for x in amts) / len(amts)) ** 0.5
                 if mn > 0 and mean > 0 and (mx / mn <= 3 or sd / mean <= 0.5):
                     avg = round(mean, 2)
+            # a $25 fee beside a $1,670 pull must not drag the payment down
+            usual, cadence = _usual(g.get('_pulls') or [])
+            if usual and g['_funder']:
+                avg = usual
             row = dict(
                 key=g['key'], funder=g['_funder'],
                 name=(g['_funder'] if len(g['_paths']) > 1 else g['_name']),
                 avg_amount=avg,
                 occurrences=g['occurrences'],
                 frequency=_recurring_frequency(counts, len(g['months'])),
+                usual_amount=usual, cadence=cadence,
                 months=g['months'],
                 first_seen=g['first_seen'], last_seen=g['last_seen'],
                 active=bool(latest and str(latest) in g['months']),
@@ -7485,6 +7585,7 @@ def analyze(file_paths, ai_extract=None, text_cache=None, ai_express=False,
             seen_hashes[digest] = fname
         # ---- text: flywheel cache first (never extract the same bytes twice) ----
         text, used_ocr = None, False
+        looked = False                           # already read as a picture this run
         if text_cache and digest:
             try:
                 hit = text_cache(digest)
@@ -7515,6 +7616,7 @@ def analyze(file_paths, ai_extract=None, text_cache=None, ai_express=False,
             # reader the file already gets fully OCR'd and classified below, so
             # a page-1 probe would just be a second OCR pass for nothing.
             probe = _ocr(path, max_pages=1) if ai_extract else ''
+            looked = True
             if (probe and len(probe.strip()) >= 50 and not looks_like_statement(probe)
                     and (len(app_signals(probe)) >= 4 or is_application(probe))):
                 full, _full_ocr = extract_text(path)
@@ -7532,6 +7634,11 @@ def analyze(file_paths, ai_extract=None, text_cache=None, ai_express=False,
                                              kind='unreadable', bank=None, ocr=used_ocr, text=None))
                     continue
         if is_application(text):
+            # also covers a stored read: "Read it again" must not hand back the
+            # same blank answers
+            if not looked:
+                text, _seen = app_second_look(path, text)
+                used_ocr = _seen or used_ocr
             _absorb_app(text, fname)
             file_records.append(dict(filename=fname, sha256=digest, bytes=fsize,
                                      kind='application', bank=None, ocr=used_ocr, text=text))
@@ -8602,7 +8709,9 @@ def analyze(file_paths, ai_extract=None, text_cache=None, ai_express=False,
                         continue
                     nm = re.sub(r'(?i)\b(incoming|domestic|wire|transfer|credit|deposit|from|type|in)\b', ' ', orig)
                     nm = re.sub(r'[#@]?\S*\d{3,}\S*', ' ', nm)
-                    nm = re.sub(r'\s+', ' ', nm).strip(' -:,.')[:45].title()
+                    nm = re.sub(r'\s+', ' ', nm).strip(' -:,.')
+                    _co = re.match(r'(?i)(.{2,40}?\b(?:llc|inc|corp|ltd|lp|llp))\b', nm)
+                    nm = (_co.group(1) if _co else nm)[:45].title()
                     credits_to_check.append(dict(
                         file=m['file'], period=m['period_key'], month=m.get('month'),
                         account=(m.get('last4') or a['last4'] or 'unlabeled'), date=dt,

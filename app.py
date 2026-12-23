@@ -66,7 +66,7 @@ LENDERS_PATH = os.environ.get("LENDERS_PATH", os.path.join(os.path.dirname(__fil
 # The memory/server fixes live in app.py / Dockerfile / render.yaml and never
 # touch engine.py, so /health's "engine" field could not tell two deploys
 # apart. This one changes with every server-side release.
-APP_BUILD = "3.9.0"
+APP_BUILD = "3.9.1"
 
 # ---- v3.8.0: Microsoft sign-in + roles ----
 # The tenant-specific authorize endpoint is the access gate: only accounts in
@@ -1035,7 +1035,7 @@ def rules_delete():
 # statements; scans answer needs_pull until the rep clicks "pull transactions"
 # (on-demand per Paulie 2026-08-12) ----
 _SHA_RE = re.compile(r'^[0-9a-fA-F]{64}$')
-DET_ITEMIZER_VERSION = 6   # bump when engine.itemize_transactions changes materially
+DET_ITEMIZER_VERSION = 7   # bump when engine.itemize_transactions changes materially
 # v3.7.3: bumped 5 -> 6 — the day-grouped portal capture (item 1c) and the
 # unclaimed-money honesty interlock (item 1d) change results materially, and
 # the live mtd44 17-row table (a ~80-row document served confidently, missing
