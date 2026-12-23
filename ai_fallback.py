@@ -17,6 +17,8 @@ MODEL = os.environ.get('AI_FALLBACK_MODEL', 'claude-sonnet-5')
 MAX_PDF_MB = 25          # API document limit safety margin
 PROMPT_VERSION = 5       # bump when PROMPT changes -> invalidates the read cache
 
+LAST_PROBLEM = None      # v3.9.0: the kind of the last failed scan read, for /health
+
 def _key():
     return os.environ.get('ANTHROPIC_API_KEY', '').strip()
 
@@ -397,6 +399,7 @@ _NUMS = ('gross_deposits', 'internal_transfers_in', 'returns_and_reversals', 'in
 def extract(pdf_path):
     """Return the parsed field dict, or None on any failure (caller falls back to
     the deterministic result). Never raises."""
+    global LAST_PROBLEM
     try:
         if os.path.getsize(pdf_path) > MAX_PDF_MB * 1024 * 1024:
             return None
@@ -404,19 +407,31 @@ def extract(pdf_path):
         client = anthropic.Anthropic(api_key=_key())
         with open(pdf_path, 'rb') as fh:
             data = base64.standard_b64encode(fh.read()).decode()
-        msg = client.messages.create(
-            model=MODEL, max_tokens=1200,
+        # v3.9.0: max_tokens was 1200. The model reasons before it answers and
+        # that counts against the same limit, so the JSON could be cut off or
+        # never start - and a cut-off answer was dropped without a word. Streamed,
+        # like the transaction read, because the ceiling is higher now.
+        with client.messages.stream(
+            model=MODEL, max_tokens=16000,
             messages=[{"role": "user", "content": [
                 {"type": "document",
                  "source": {"type": "base64", "media_type": "application/pdf", "data": data}},
-                {"type": "text", "text": PROMPT}]}])
+                {"type": "text", "text": PROMPT}]}]) as stream:
+            msg = stream.get_final_message()
+        if getattr(msg, 'stop_reason', None) in ('max_tokens', 'refusal'):
+            LAST_PROBLEM = 'cut off' if msg.stop_reason == 'max_tokens' else 'declined'
+            logging.warning('scan read of %s: %s', os.path.basename(pdf_path), LAST_PROBLEM)
+            return None
         txt = "".join(b.text for b in msg.content if getattr(b, 'type', '') == 'text')
         s, e = txt.find('{'), txt.rfind('}')
         if s < 0 or e <= s:
+            LAST_PROBLEM = 'no answer'
+            logging.warning('scan read of %s: no JSON in the answer', os.path.basename(pdf_path))
             return None
         d = json.loads(txt[s:e + 1])
         return _postprocess(d)
-    except Exception:
+    except Exception as exc:
+        LAST_PROBLEM = type(exc).__name__
         logging.exception('AI fallback failed for %s', os.path.basename(pdf_path))
         return None
 

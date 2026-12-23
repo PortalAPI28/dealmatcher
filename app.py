@@ -28,6 +28,8 @@ Deal Matcher API.
   GET  /admin/overview            master dashboard data (admins only)
   POST /submissions/<id>/owner    assign a deal to a rep (admins only) {email, name?}
   POST /submissions/<id>/files    add late statements; the deal re-reads in place (v3.8.1)
+  GET  /submissions/<id>/page     the one-page deal sheet (v3.9.0)
+  POST /submissions/<id>/answer   answer one question on the sheet {key, value|null}
   GET  /health
 
 Auth: set API_TOKEN in the environment to require  Authorization: Bearer <token>
@@ -52,7 +54,7 @@ import threading, gc, base64
 from flask import Flask, request, jsonify, g, send_file, redirect
 from flask_cors import CORS
 
-import engine, matcher, db, ai_fallback
+import engine, matcher, db, ai_fallback, dealpage
 
 MAX_MB = int(os.environ.get("MAX_UPLOAD_MB", "60"))
 MAX_FILES = int(os.environ.get("MAX_FILES", "30"))
@@ -64,7 +66,7 @@ LENDERS_PATH = os.environ.get("LENDERS_PATH", os.path.join(os.path.dirname(__fil
 # The memory/server fixes live in app.py / Dockerfile / render.yaml and never
 # touch engine.py, so /health's "engine" field could not tell two deploys
 # apart. This one changes with every server-side release.
-APP_BUILD = "3.8.1"
+APP_BUILD = "3.9.0"
 
 # ---- v3.8.0: Microsoft sign-in + roles ----
 # The tenant-specific authorize endpoint is the access gate: only accounts in
@@ -373,7 +375,10 @@ def health():
             "lenders": len(LENDERS),
             "auth_required": bool(API_TOKEN),
             "ms_login": _ms_configured(),      # the lock screen shows the button only when true
-            "ai_fallback": ai_fallback.available()}
+            "ai_fallback": ai_fallback.available(),
+            # v3.9.0: the KIND of the last failed scan read ("AuthenticationError",
+            # "cut off"), never its text - so a silent reader can be diagnosed
+            "scan_reader_last_problem": ai_fallback.LAST_PROBLEM}
 
 def _safe_name(name):
     base = os.path.basename(name or 'file.pdf').replace('\\', '_')
@@ -400,6 +405,16 @@ def _ai_read_cached(path):
     if out:
         db.put_ai_read(key, sha, ai_fallback.MODEL, out)
     return out
+
+def _noting_misses(missed):
+    """v3.9.0: the scan reader, remembering which files it gave nothing for. All
+    five Whitehall Hotel scans came back empty and nothing on screen said so."""
+    def read(path):
+        out = _ai_read_cached(path)
+        if not out:
+            missed.append(os.path.basename(path))
+        return out
+    return read
 
 # ---------------------------------------------------------------------------
 # v3.7.1 — honest revenue at the API layer
@@ -519,12 +534,14 @@ def analyze():
         # v3.4.0: rep-taught rules are read fresh on EVERY analyze — teaching in
         # the UI changes the very next deal, no rebuild, no redeploy
         rules = db.get_rules_keys()
+        missed = []
         result = engine.analyze(
             paths,
-            ai_extract=(_ai_read_cached if ai_on else None),
+            ai_extract=(_noting_misses(missed) if ai_on else None),
             text_cache=db.get_text_by_hash,
             learned_rules=rules)
         result['learned_rules_applied'] = rules   # lets the UI show 'taught' state
+        result['reader_failed'] = [meta.get(x, x) for x in missed]
         # engine returns per-file text/ocr/kind/bank so we never re-extract (v1 ran
         # the full OCR pass a SECOND time here - scanned deals took 2x as long)
         recs = result.pop('_file_records', [])
@@ -540,7 +557,8 @@ def analyze():
                      result.get('revenue_gaps') or [], result.get('revenue_history') or [],
                      # v3.7.3 item 6: these rep-facing rows name files too
                      result.get('multi_period_files') or [],
-                     result.get('deposit_count_sources') or []):
+                     result.get('deposit_count_sources') or [],
+                     result.get('credits_to_check') or []):
             for u in coll:
                 if isinstance(u, dict) and u.get('file'):
                     u['file'] = meta.get(u['file'], u['file'])
@@ -612,9 +630,19 @@ def analyze():
             # own their deals by email; access-code sessions share the 'team'
             # bucket; tokenless local installs stay unowned (legacy behavior).
             _owner_email, _owner_name = _owner_for(_identity())
-            result['submission_id'] = db.save_submission(
-                result, recs, match_result,
-                owner_email=_owner_email, owner_name=_owner_name)
+            # v3.9.0: the very same files again is the same deal. It used to be
+            # saved a second time (First Street Wine shows twice); now the deal
+            # already stored is re-read in place and keeps its number, its
+            # answers and its edits.
+            again = db.find_same_files([r.get('sha256') for r in recs
+                                        if r.get('kind') != 'duplicate'], _owner_email)
+            if again and db.update_submission_result(again, result, recs, match_result):
+                result['submission_id'] = again
+                result['repeat_upload'] = True
+            else:
+                result['submission_id'] = db.save_submission(
+                    result, recs, match_result,
+                    owner_email=_owner_email, owner_name=_owner_name)
             result['owner_email'] = _owner_email
         except Exception:
             logging.exception("[%s] persistence failed", rid)
@@ -668,7 +696,8 @@ def add_files(sid):
     if guard:
         return guard
     files = request.files.getlist("files")
-    if not files:
+    # v3.9.0: ?again=1 re-reads the stored files with today's reader, no upload
+    if not files and request.args.get('again') != '1':
         return jsonify(error="No files uploaded (send multipart field 'files')."), 400
     if len(files) > MAX_FILES:
         return jsonify(error=f"Too many files (max {MAX_FILES})."), 400
@@ -721,12 +750,14 @@ def add_files(sid):
         gate_held = True
         ai_on = ai_fallback.available()
         rules = db.get_rules_keys()
+        missed = []
         result = engine.analyze(
             paths,
-            ai_extract=(_ai_read_cached if ai_on else None),
+            ai_extract=(_noting_misses(missed) if ai_on else None),
             text_cache=db.get_text_by_hash,
             learned_rules=rules)
         result['learned_rules_applied'] = rules
+        result['reader_failed'] = [meta.get(x, x) for x in missed]
         recs = result.pop('_file_records', [])
         for r in recs:
             r['filename'] = meta.get(r['filename'], r['filename'])
@@ -736,7 +767,8 @@ def add_files(sid):
         for coll in (result.get('unreadable_files', []), result.get('unreconciled_files', []),
                      result.get('revenue_gaps') or [], result.get('revenue_history') or [],
                      result.get('multi_period_files') or [],
-                     result.get('deposit_count_sources') or []):
+                     result.get('deposit_count_sources') or [],
+                     result.get('credits_to_check') or []):
             for u in coll:
                 if isinstance(u, dict) and u.get('file'):
                     u['file'] = meta.get(u['file'], u['file'])
@@ -1243,6 +1275,14 @@ def recurring(sid):
     sub = db.get_submission(sid)
     if not sub:
         return jsonify(error='not found'), 404
+    groups, pks, tables, n_files = _recurring_groups(sid, sub)
+    return jsonify(status='ok', groups=groups,
+                   latest_period=(max(pks) if pks else None),
+                   coverage=dict(files_with_tables=tables, files_total=n_files))
+
+def _recurring_groups(sid, sub):
+    """-> (groups, periods, files with a table, statement files). Shared by the
+    /recurring route and the deal page (v3.9.0)."""
     months_by_file = {}
     for a in sub.get('accounts') or []:
         for m in a.get('months') or []:
@@ -1309,10 +1349,73 @@ def recurring(sid):
         if g['mark'] == 'dismiss':
             g['dismissed'] = True
     pks = [pk for pk in months_by_file.values() if pk]
-    return jsonify(status='ok', groups=groups,
-                   latest_period=(max(pks) if pks else None),
-                   coverage=dict(files_with_tables=len(file_tables),
-                                 files_total=len(stmt_files)))
+    return groups, pks, len(file_tables), len(stmt_files)
+
+# ---- the deal page (v3.9.0): one sheet per deal, drawn as is by the UI ----
+def _page_for(sid):
+    sub = db.get_submission(sid)
+    if not sub:
+        return None
+    sub['submission_id'] = sid
+    try:
+        groups = _recurring_groups(sid, sub)[0]
+    except Exception:
+        logging.exception("[page] recurring groups failed sid=%s", sid)
+        groups = None
+    prefs = sub.get('ui_prefs') or {}
+    page = dealpage.build(sub, groups, LENDERS, prefs.get('answers') or {},
+                          db.get_recurring_marks(sid), engine.ENGINE_VERSION)
+    page['text'] = dealpage.as_text(page)
+    return page
+
+@app.get("/submissions/<int:sid>/page")
+def deal_page(sid):
+    guard = _deal_guard(sid)
+    if guard:
+        return guard
+    page = _page_for(sid)
+    return jsonify(page) if page else (jsonify(error='not found'), 404)
+
+@app.post("/submissions/<int:sid>/answer")
+def deal_answer(sid):
+    """{key, value} -> the refreshed page. value null takes an answer back;
+    {clear:true} takes them all back."""
+    guard = _deal_guard(sid)
+    if guard:
+        return guard
+    body = request.get_json(force=True, silent=True) or {}
+    if not isinstance(body, dict):
+        return jsonify(error='send a JSON object'), 400
+    cur = db.get_edits(sid)
+    if cur is None:
+        return jsonify(error='not found'), 404
+    prefs = dict(cur.get('ui_prefs') or {})
+    answers = dict(prefs.get('answers') or {})
+    if body.get('clear') is True:
+        for k in answers:
+            if k.startswith('pull:'):
+                for rk in k[5:].split('|'):
+                    db.set_recurring_mark(sid, rk, None)
+        answers = {}
+    else:
+        key, value = str(body.get('key') or '').strip()[:400], body.get('value')
+        if not key or not (value is None or isinstance(value, (str, int, float))):
+            return jsonify(error='send {"key": "...", "value": "..."|null}'), 400
+        value = value[:120] if isinstance(value, str) else value
+        if key.startswith('pull:'):
+            mark = {'advance': 'mca', 'no': 'not_mca'}.get(value)
+            for rk in key[5:].split('|'):
+                db.set_recurring_mark(sid, rk, mark)
+        if value is None:
+            answers.pop(key, None)
+        else:
+            answers[key] = value
+        if len(answers) > 200:
+            return jsonify(error='too many answers on one deal'), 400
+    prefs['answers'] = answers
+    if not db.set_edits(sid, ui_prefs=prefs):
+        return jsonify(error='save failed'), 500
+    return jsonify(_page_for(sid))
 
 _MARKS = ('mca', 'not_mca', 'dismiss')   # v3.7.0: 'dismiss' = rep waved the group off
 

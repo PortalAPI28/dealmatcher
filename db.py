@@ -466,6 +466,30 @@ def save_submission(result, file_records=None, match_result=None,
     finally:
         c.close()
 
+def find_same_files(shas, owner_email=None):
+    """v3.9.0: the newest deal of this owner made of exactly these files (by
+    content, in any order), or None. A deal with one file more or less is a
+    different upload and never matches. Never raises."""
+    want = {x for x in (shas or []) if x}
+    if not want or len(want) != len([x for x in (shas or [])]):
+        return None                              # an unhashable file: never guess
+    c = _conn()
+    try:
+        owner = (str(owner_email).strip().lower() or None) if owner_email else None
+        for (sid,) in c.execute(
+                """SELECT DISTINCT f.submission_id FROM files f JOIN submissions s
+                   ON s.id=f.submission_id WHERE f.sha256=? AND s.owner_email IS ?
+                   ORDER BY f.submission_id DESC""", (next(iter(want)), owner)).fetchall():
+            have = {r[0] for r in c.execute(
+                "SELECT sha256 FROM files WHERE submission_id=? AND kind!='duplicate'", (sid,))}
+            if have == want:
+                return sid
+        return None
+    except Exception:
+        return None
+    finally:
+        c.close()
+
 # ------------------- add statements to a stored deal (v3.8.1) -------------------
 def update_submission_result(sid, result, file_records=None, match_result=None):
     """Replace a stored deal's READ in place — same deal number, same owner.

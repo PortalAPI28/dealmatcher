@@ -17,7 +17,7 @@ import re, os, subprocess, tempfile, shutil, hashlib
 import datetime as _dt
 from collections import defaultdict, Counter
 
-ENGINE_VERSION = "3.7.9"
+ENGINE_VERSION = "3.9.0"
 
 # ============================ text extraction + OCR ============================
 # v3.7.9 — some banks (the NWFCU credit-union family) print every amount with
@@ -304,6 +304,20 @@ BANK_SIGNATURES = [
     ('mt',          [r'm&t bank', r'mtb\.com', r'm&t simple checking']),
 ]
 
+# v3.9.0 - a card-settlement row is not the bank's name. Whitehall Hotel banks at
+# a community bank; its page 1 lists "SETTLEMENT AMERICAN EXPRESS 4,091.17" as a
+# deposit, which matched the Amex signature, ran the Amex reader on it and
+# published "$0" for every month. The same trap has now hit three layouts, so
+# "American Express" only counts on a line that is not a transaction row.
+_AMEX_WORD = re.compile(r'(?i)american express')
+_TXN_CONTEXT = re.compile(
+    r'(?i)^\s*\d{1,2}[/-]\d{1,2}\b|\b(?:settlement|pymt|proc|axp|trace|ach|des:|indn|'
+    r'payment|merchant|deposit|transfer|chg\s*backs?|collection)\b|#-|\d[\d,]*\.\d{2}')
+
+def _amex_named(region):
+    return any(_AMEX_WORD.search(ln) and not _TXN_CONTEXT.search(ln)
+               for ln in region.split('\n'))
+
 def detect_bank(t):
     """Detect the ISSUER from the header region only. v1 scanned the whole document
     and matched counterparty names in transaction lines (an Amex statement mentioning
@@ -311,6 +325,10 @@ def detect_bank(t):
     head = t[:HEADER_CHARS].lower()
     for bank, pats in BANK_SIGNATURES:
         for p in pats:
+            if p == r'american express':
+                if _amex_named(head):
+                    return bank
+                continue
             if re.search(p, head, re.M):
                 return bank
     # structural fallbacks (whole doc, but these strings are issuer-only formatting)
@@ -330,9 +348,47 @@ def detect_bank(t):
     low = t.lower()
     for bank, pats in BANK_SIGNATURES:          # last resort: anywhere
         for p in pats:
+            if p == r'american express':
+                if _amex_named(low):
+                    return bank
+                continue
             if re.search(p, low, re.M):
                 return bank
     return 'generic'
+
+# v3.9.0 - the bank's own printed name, for the screen. None when the statement
+# never prints it in one of these two places: a guess is worse than a blank.
+_BANK_NAME_PATS = (
+    re.compile(r'(?im)thank you for banking with\s+([A-Z][A-Za-z&.,\' ]{3,48}?)\s*$'),
+    re.compile(r'(?im)account transactions\s*-\s*([A-Z][A-Za-z&.,\' ]{3,48}?)\s*$'),
+)
+_BANK_LABELS = {'chase': 'Chase', 'wells_fargo': 'Wells Fargo', 'bofa': 'Bank of America',
+                'amex_online': 'American Express', 'comerica': 'Comerica', 'pnc': 'PNC',
+                'bmo': 'BMO', 'southern': 'Southern Bank', 'truist': 'Truist', 'mt': 'M&T Bank'}
+
+def bank_name(text, bank=None):
+    if bank in _BANK_LABELS:
+        return _BANK_LABELS[bank]
+    for p in _BANK_NAME_PATS:
+        m = p.search(text or '')
+        if m:
+            return m.group(1).strip(' .,').title()
+    return None
+
+# v3.9.0 - Paulie's rule: an online-only bank is his call, not an automatic yes.
+# Header only, and never on a transaction row ("TRANSFER BLUEVINE 500.00").
+_ONLINE_ONLY = re.compile(
+    r'(?i)\b(bluevine|mercury\.com|mercury technologies|novo platform|banknovo|novo\.co|'
+    r'relayfi|relay financial|lili\.co|lili bank|northone|chime|varo|current\.com|'
+    r'found\.com|grasshopper bank|ally bank|sofi|brex|rho technologies|square checking|'
+    r'american express national bank|cash app)\b|^\s*(mercury|novo|relay|lili|found)\s*$')
+
+def online_only_bank(text):
+    for ln in str(text or '')[:HEADER_CHARS].split('\n'):
+        m = _ONLINE_ONLY.search(ln)
+        if m and not _TXN_CONTEXT.search(ln):
+            return True
+    return False
 
 # ============================ account number (last4) ============================
 def last4(text):
@@ -345,6 +401,10 @@ def last4(text):
         r'(?i)primary\s+account\s+number\s*:\s*[\d-]*?(\d{4})\b',
         r'(?i)customer\s+number\s*:\s*X*(\d{4})',
         r'(?i)account\s*(?:number|no\.?|#)\s*[:\s#]*(\d[\d-]{4,})',
+        # v3.9.0 - "ACCOUNT # @XXXX@03026" (Whitehall Hotel): the mask carries
+        # @ signs and MORE than four digits follow it. Unread, each upload
+        # became its own account, so one account showed as seven.
+        r'(?i)account\s*(?:number|no\.?|#)\s*[:\s#]*[@*.]*X{2,}[@*.X-]*(\d{4,17})\b',
     ]
     for region in (text[:HEADER_CHARS], text):
         for p in issuer:
@@ -399,9 +459,11 @@ def last4(text):
                 if m2:
                     return m2.group(1)[-4:]
             break
-    m = re.search(r'(?i)X{3,}(\d{4})', text[:HEADER_CHARS])   # masked, header only
+    # v3.9.0: every digit after the mask, then the last four - "XXXX04471" used
+    # to answer 0447
+    m = re.search(r'(?i)X{3,}(\d{4,})', text[:HEADER_CHARS])   # masked, header only
     if m:
-        return m.group(1)
+        return m.group(1)[-4:]
     return None
 
 # ======================= statement period (from the document) =======================
@@ -986,7 +1048,11 @@ def period_of(text):
     # (Chase for Business: "Printed from Chase for Business", mtd44), and a
     # portal print is a point-in-time export, never a closed cycle
     if re.search(r'(?i)\b(month[- ]to[- ]date|mtd|account activity|account history|'
-                 r'account details|pending transactions|printed from)\b', text[:1500]):
+                 r'account details|pending transactions|printed from)\b'
+                 # v3.9.0 - the netteller print: "Account Transactions-<bank>"
+                 # over "Current Time: 12/07/26 11:55:41 AM"
+                 r'|(?i:account transactions\s*-\s*\S)|(?i:current time:\s*\d)',
+                 text[:1500]):
         if not re.search(r'(?i)statement period|statement ending', text[:1500]):
             partial = True
     # v3.7.x FIX 13 — stamp the evidence tier on the answer (see docstring).
@@ -2325,7 +2391,9 @@ def _endbal(t):
         return None
     for p in [r'(?i)ending\s+balance[^\n]{0,70}?(' + _NUM + r')\s*$',
               r'(?i)ending\s+balance[^\n]{0,70}?(' + _NUM + r')',
-              r'(?i)closing\s+balance[^\n]{0,70}?(' + _NUM + r')']:
+              r'(?i)closing\s+balance[^\n]{0,70}?(' + _NUM + r')',
+              # v3.9.0: "Resulting Balance 3,877.33"
+              r'(?i)resulting\s+balance[^\n\d]{0,40}?(' + _NUM + r'-?)\s*$']:
         for m in re.finditer(p, t, re.M):
             v = _f(m.group(1))
             if v is not None:
@@ -2347,7 +2415,9 @@ def _begbal(t):
         return None
     for p in [r'(?i)beginning\s+balance[^\n]{0,70}?(' + _NUM + r')',
               r'(?i)previous\s+balance[^\n]{0,70}?(' + _NUM + r')',
-              r'(?i)opening\s+balance[^\n]{0,70}?(' + _NUM + r')']:
+              r'(?i)opening\s+balance[^\n]{0,70}?(' + _NUM + r')',
+              # v3.9.0: "Balance Last Statement 25,982.20"
+              r'(?i)balance\s+last\s+statement\s+(' + _NUM + r'-?)(?=\s|$)']:
         m = re.search(p, t)
         if m:
             v = _f(m.group(1))
@@ -4736,7 +4806,7 @@ def _online(t):
     token on the row, balance is last. Incoming WIRES are revenue, not transfers."""
     gross = control_total(t)
     rev = tr = ret = intr = wires = 0.0
-    dc = 0
+    dc = rows_read = 0
     for l in t.split('\n'):
         if not re.match(r'^\s*\d{2}/\d{2}/\d{4}\s', l) or SUMMARY_RE.match(l):
             continue
@@ -4744,6 +4814,7 @@ def _online(t):
         if len(toks) < 2:
             continue
         v = _f(toks[0])
+        rows_read += 1
         if v is None or v <= 0:
             continue
         low = l.lower()
@@ -4760,6 +4831,11 @@ def _online(t):
         else:
             rev += v
             dc += 1
+    if not rows_read:
+        # v3.9.0 - this reader found none of the rows it knows. That is "we
+        # could not read it", never "$0 of revenue": hand over to the reader
+        # that works on any layout.
+        return _generic(t)
     nd, known = negative_days(t)
     dret = _returned_debits(t)
     return finalize(gross, rev + tr + ret + intr, true=rev - dret, transfers=tr,
@@ -6502,6 +6578,8 @@ def is_application(t):
 # Fun101825860062" +$143,906; recurring "Diversified Lend ACH Paymen"
 # credits) and neither was recognized, so the deposits looked like revenue
 # with no stacking flag at all.
+# v3.9.0: 'fintap' added - a weekly pull on the Whitehall Hotel statements that
+# was on every page and never named.
 # fix1b: NO bare 'diversified' — the word alone is an ordinary business name
 # ("DIVERSIFIED INSURANCE GROUP PREMIUM", "Diversified Energy Company" are
 # not funders); the funder always prints a qualifier ("Diversified Lend ACH",
@@ -6514,7 +6592,7 @@ FUNDERS = (r'(?i)\b(ondeck|on deck capital|forward financing|fundbox|kabbage|squ
            r'cfg merchant|fundworks|vader|byzfunder|idea financial|parkview advance|slate advance|'
            r'headway capital|bluevine|torro|reliant funding|revenued|newco capital|lendini|samson|velocity capital|'
            r'highland ?hill ?(?:cap(?:ital)?)?|avion funding|avion|fox funding|funding metrics|expansion capital|headwaycapital|'
-           r'mca servicing|diversified\s+lend\w*|diversified\s+capital)\b')
+           r'mca servicing|diversified\s+lend\w*|diversified\s+capital|fintap)\b')
 
 # ---- funder hygiene (v2.5.0): the AI's freeform "advance companies seen" list was
 # passed straight to the Alerts panel, so credit-card payments ("Capital One
@@ -7339,7 +7417,9 @@ def analyze(file_paths, ai_extract=None, text_cache=None, ai_express=False,
                 start, end, partial = period_of(_ptext)
             for l4, seg in split_accounts(_ptext):
                 r = PARSERS.get(bank, _generic)(seg) or _generic(seg)
-                r.update(dict(bank=bank, last4=l4, file=fname, ocr=used_ocr,
+                r.update(dict(bank=bank, bank_name=bank_name(text, bank),
+                              online_only=online_only_bank(text),
+                              last4=l4, file=fname, ocr=used_ocr,
                               period_key=(end or {}).get('key', 0),
                               # v3.7.x FIX 17 — 'undated' instead of '?': the month
                               # label is rep-facing and '?' reads like a rendering
@@ -7653,6 +7733,79 @@ def analyze(file_paths, ai_extract=None, text_cache=None, ai_express=False,
         it = itemize_transactions(seg, expected_gross=m.get('gross')) if seg else None
         _item_cache[ck] = it
         return it
+    # ---- v3.9.0: an activity export often prints a product code ("COM CHCK
+    # 0009") and no account number, so it landed in a column of its own beside
+    # the statements it continues. Balances settle it: when an export opens at
+    # the exact cent another account closed on, in the same or the next month,
+    # it IS that account. Zero balances prove nothing and are ignored.
+    def _edges(m):
+        """(opening, closing) balance of one month's ledger, or None each."""
+        o, c = m.get('beginning'), m.get('ending')
+        if o is None or c is None:
+            rows = [t for t in ((_get_item(m) or {}).get('transactions') or [])
+                    if t.get('balance') is not None and not t.get('pending')]
+            if rows:
+                if o is None:
+                    o = round(rows[0]['balance'] - rows[0]['amount'], 2)
+                if c is None:
+                    c = rows[-1]['balance']
+        return o, c
+
+    def _next_or_same(a, b):
+        if not a or not b:
+            return False
+        n = a + 1 if a % 100 < 12 else a + 89
+        return b in (a, n)
+
+    def _link_exports(accts):
+        try:
+            loose = [a for a in accts if not a['last4'] and a['months']
+                     and all(m.get('partial') for m in a['months'])]
+            if not loose or len(accts) < 2:
+                return accts
+            edge = {id(m): _edges(m) for a in accts for m in a['months']}
+            moved = True
+            while moved:
+                moved = False
+                for a in list(loose):
+                    first = min(a['months'], key=lambda m: m.get('period_key') or 0)
+                    o = edge[id(first)][0]
+                    if not o:
+                        continue
+                    hits = [(h, m) for h in accts if h is not a for m in h['months']
+                            if edge[id(m)][1] is not None and abs(edge[id(m)][1] - o) < 0.005
+                            and _next_or_same(m.get('period_key'), first.get('period_key'))]
+                    if len({id(h) for h, _ in hits}) != 1:
+                        continue                      # nothing, or two candidates
+                    host, prev = hits[0]
+                    if prev.get('period_key') == first.get('period_key') and prev.get('partial'):
+                        first['continues_file'] = prev['file']
+                    for m in a['months']:
+                        m['bank'], m['account_key'] = host['bank'], host['account_key']
+                        m['linked_by'] = 'balance'
+                    host['months'] = sorted(host['months'] + a['months'],
+                                            key=lambda x: x['period_key'] or 0)
+                    # list.remove() compares by value; drop by identity instead
+                    accts = [x for x in accts if x is not a]
+                    loose = [x for x in loose if x is not a]
+                    moved = True
+                    break
+            return accts
+        except Exception:
+            return accts
+    accounts = _link_exports(accounts)
+    # a part month never joins the average, but what has come in so far is worth
+    # showing. Only when the rows walk the bank's own printed balances.
+    for a in accounts:
+        for m in a['months']:
+            if m.get('partial'):
+                try:
+                    it = _get_item(m) or {}
+                    if it.get('proven') or (it.get('chain') or {}).get('status') == 'verified':
+                        m['so_far'] = (it.get('summary') or {}).get('credit_total')
+                except Exception:
+                    pass
+
     def _get_seg(m):
         """The month's own account slice of its file text (whole file when the
         file holds a single account)."""
@@ -8411,6 +8564,54 @@ def analyze(file_paths, ai_extract=None, text_cache=None, ai_express=False,
             except Exception:
                 m['funder_deposits'], m['funder_deposit_names'] = 0.0, []
 
+    # ---- v3.9.0: large credits a person should look at before they count as
+    # sales. The bank's printed total is still the headline; this list is what
+    # lets the screen ASK. Two ways in: the sender reads like a funder, or it is
+    # a wire worth a quarter of the whole month. Whitehall Hotel's November
+    # carried a $949,750 wire from a "... Capital LLC" inside its deposits.
+    credits_to_check = []
+    try:
+        _tag = {k for w in wires_detail if w.get('own_name') for k in [(w.get('file'), w.get('amount'))]}
+        for a in accounts:
+            for m in a['months']:
+                if m.get('partial') or not m.get('period_key'):
+                    continue
+                rows = ((_get_item(m) or {}).get('transactions') or [])
+                cand = [(t.get('date'), t.get('description') or '', t.get('amount') or 0, t.get('page'))
+                        for t in rows if not t.get('pending')]
+                if not rows:
+                    cand = [(w.get('date'), 'Wire ' + str(w.get('name') or ''), w.get('amount') or 0, None)
+                            for w in wires_detail if w.get('file') == m['file']]
+                tot = m.get('gross') or m.get('recon_sum') or 0
+                for dt, desc, amt, page in cand:
+                    if amt < 5000 or (m['file'], round(amt, 2)) in _tag:
+                        continue
+                    if classify_credit(desc) in ('transfer', 'return', 'interest'):
+                        # "Wire Transfer From" is a wire, not an own-account move
+                        if not re.search(r'(?i)\bwire\b', desc):
+                            continue
+                    orig = _originator(desc)
+                    canon, known = _canon_funder(orig)
+                    if _own_not_funder(orig, canon if known else None):
+                        continue
+                    if _FUNDER_BLOCK.search(orig):
+                        continue
+                    wire = bool(re.search(r'(?i)\bwire\b', desc))
+                    funderish = bool(known or _FUNDING_NAME.search(orig))
+                    if not (funderish or (wire and tot and amt >= 0.25 * tot)):
+                        continue
+                    nm = re.sub(r'(?i)\b(incoming|domestic|wire|transfer|credit|deposit|from|type|in)\b', ' ', orig)
+                    nm = re.sub(r'[#@]?\S*\d{3,}\S*', ' ', nm)
+                    nm = re.sub(r'\s+', ' ', nm).strip(' -:,.')[:45].title()
+                    credits_to_check.append(dict(
+                        file=m['file'], period=m['period_key'], month=m.get('month'),
+                        account=(m.get('last4') or a['last4'] or 'unlabeled'), date=dt,
+                        name=nm or None, amount=round(amt, 2), page=page,
+                        funder=(canon if known else None),
+                        why=('name' if funderish else 'size')))
+    except Exception:
+        credits_to_check = []
+
     # ---- learned rules (v3.4.0): rep-taught facts change THIS analyze, no
     # rebuild. Matching is substring-on-normalized (lowercase, collapsed
     # spaces). Deliberately limited blast radius:
@@ -8524,6 +8725,7 @@ def analyze(file_paths, ai_extract=None, text_cache=None, ai_express=False,
                                  and str(x).strip().lower() not in ('none', 'null')}
                                 - {a['last4'] for a in accounts if a['last4']}),
         wires_detail=wires_detail,
+        credits_to_check=credits_to_check,          # v3.9.0
         ai_reads=ai_reads,
         unreadable_files=unreadable,
         reconciliation_status=status,
